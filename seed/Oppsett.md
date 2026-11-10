@@ -124,6 +124,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 - merket | {antall} merket
 - fjern merke | Fjern {emne}
 - også | Også
+- engelsk | Engelsk
 - tilbake | Tilbake
 - tilbake til | Tilbake til {sted}
 - bli her | Bli her

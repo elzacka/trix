@@ -508,6 +508,7 @@ function entry(tab, e) {
     open && h('div', { class: 'body' },
       blocks(e.blocks, 3),
       e.aliases.length > 0 && h('p', { class: 'also' }, `${t('også')}: ${e.aliases.join(', ')}`),
+      e.english.length > 0 && h('p', { class: 'also' }, `${t('engelsk')}: ${e.english.join(', ')}`),
       tagButtons(tab, e)),
   )
 }

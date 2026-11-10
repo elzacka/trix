@@ -79,7 +79,7 @@ test('lookup finds every line that uses the combination, alternatives included',
 
 const sheet = [
   '# Jukselapp', '## KI', '### Benchmark', 'Første linje', 'fortsetter.', '', 'Nytt avsnitt.',
-  'Også: Referansetest, evaluation suite', '#ki #Analyse', '## Personvern', '### Anonymisering',
+  'Også: Referansetest, evaluation suite', '**Engelsk:** Benchmark', '#ki #Analyse', '## Personvern', '### Anonymisering',
   'Forklaring.', '#personvern', '### Åpne vekter', 'Vekter.', '#ki',
 ].join('\n')
 
@@ -88,7 +88,7 @@ test('entries with paragraphs, aliases and tags', () => {
   assert.equal(ki.title, 'KI')
   assert.deepEqual(ki.entries[0], {
     id: 0, title: 'Benchmark', blocks: [{ type: 'p', text: 'Første linje fortsetter.' }, { type: 'p', text: 'Nytt avsnitt.' }],
-    aliases: ['Referansetest', 'evaluation suite'], tags: ['ki', 'analyse'],
+    aliases: ['Referansetest', 'evaluation suite'], english: ['Benchmark'], tags: ['ki', 'analyse'],
   })
   assert.deepEqual(personvern.entries.map(e => e.id), [1, 2])
 })

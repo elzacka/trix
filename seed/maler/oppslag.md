@@ -8,6 +8,7 @@ Dette er innholdet i fanen. Endre det som du vil.
 - Linjene under oppslaget: Forklaringen. Tom linje: Nytt avsnitt.
 - #### Overskrift, - punktliste, 1. nummerert liste
 - Også: Andre navn, skilt med komma
+- Engelsk: Det engelske navnet
 - #emneknagg #flere
 - **fet**, *kursiv*, [lenke](https://…)
 - [tekst](Oppslag.md#nødvarsel): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.

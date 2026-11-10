@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Oppslag: A line `Engelsk: …` (also `**Engelsk:** …`) shows under «Også» in the same small grey text, and search finds it like an alias (text `engelsk`)
+
 ## 3.1.0 - 2026-11-10
 
 - Windows: a package for the Microsoft Store, signed by Microsoft. The data folder stays `%APPDATA%\Trix`

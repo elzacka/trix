@@ -251,9 +251,12 @@ function blockReader() {
   }
 }
 
+/** `Engelsk:`, bold or not. */
+const ENGLISH = /^(\*\*)?engelsk:\1/i
+
 const unclose = list => { for (const b of list) delete b.closed }
 
-/** `## Group`, `### Entry`, then its blocks, `Også: a, b` and `#tag` lines, in file order. */
+/** `## Group`, `### Entry`, then its blocks, `Også: a, b`, `Engelsk: a` and `#tag` lines, in file order. */
 export function parseEntries(text) {
   const sections = []
   const reader = blockReader()
@@ -262,7 +265,7 @@ export function parseEntries(text) {
     if (line === null) continue
     if (/^###\s/.test(line)) {
       if (!sections.length) sections.push({ title: '', entries: [] })
-      entry = { id: 0, title: line.slice(4).trim(), blocks: [], aliases: [], tags: [] }
+      entry = { id: 0, title: line.slice(4).trim(), blocks: [], aliases: [], english: [], tags: [] }
       reader.to(entry.blocks)
       sections.at(-1).entries.push(entry)
     } else if (/^#{1,2}\s/.test(line)) {
@@ -277,6 +280,9 @@ export function parseEntries(text) {
     } else if (/^også:/i.test(line)) {
       reader.to(entry.blocks)
       entry.aliases.push(...line.slice(5).split(',').map(a => a.trim()).filter(Boolean))
+    } else if (ENGLISH.test(line)) {
+      reader.to(entry.blocks)
+      entry.english.push(...[line.replace(ENGLISH, '').trim()].filter(Boolean))
     } else if (/^#[^\s#]/.test(line) && line.split(/\s+/).every(t => /^#[^\s#]/.test(t))) {
       reader.to(entry.blocks)
       entry.tags.push(...line.split(/\s+/).map(t => t.slice(1).toLocaleLowerCase('nb')))
@@ -339,12 +345,12 @@ export function searchEntries(sections, query, tags = []) {
     const title = e.title.toLocaleLowerCase('nb')
     if (title.startsWith(q)) return 0
     if (title.includes(q)) return 1
-    if (e.aliases.some(a => a.toLocaleLowerCase('nb').includes(q))) return 2
+    if ([...e.aliases, ...e.english].some(a => a.toLocaleLowerCase('nb').includes(q))) return 2
     return 3
   }
   return all
     .filter(e => {
-      const text = [e.title, ...e.aliases, ...e.tags, ...e.blocks.map(blockText)].join(' ').toLocaleLowerCase('nb')
+      const text = [e.title, ...e.aliases, ...e.english, ...e.tags, ...e.blocks.map(blockText)].join(' ').toLocaleLowerCase('nb')
       return words.every(w => text.includes(w))
     })
     .map(e => [rank(e), e])
@@ -600,6 +606,7 @@ export const TEXTS = {
   'merket': '{antall} merket',
   'fjern merke': 'Fjern {emne}',
   'også': 'Også',
+  'engelsk': 'Engelsk',
   'tilbake': 'Tilbake',
   'tilbake til': 'Tilbake til {sted}',
   'bli her': 'Bli her',
