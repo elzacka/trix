@@ -320,13 +320,13 @@ function renderShortcuts(tab) {
   const found = t('treff', { antall: count })
   $('tools').replaceChildren(...(id && count ? [h('span', {}, `${combo}: ${found}`)] : []))
   $('status').textContent = id ? (count ? `${combo}: ${found}` : t('ikke i lista', { taster: combo })) : query ? found : ''
+  const row = item => h('div', { class: 'shortcut', 'data-anchor': slug(item.title) },
+    h('span', { class: 'name' }, segments(linkSegments(item.title))),
+    h('span', { class: 'keys' }, item.keys.flatMap((k, i) =>
+      [i > 0 && h('span', { class: 'or' }, 'eller'), ...k.map(p => (p.keys ? h('kbd', {}, p.keys) : h('span', { class: 'or' }, p.text)))])))
   const group = (s, heading) => h('section', {},
     s.title && h(heading, { 'data-anchor': slug(s.title) }, s.title),
-    h('div', { class: 'card' }, s.items.map(item =>
-      h('div', { class: 'shortcut', 'data-anchor': slug(item.title) },
-        h('span', { class: 'name' }, segments(linkSegments(item.title))),
-        h('span', { class: 'keys' }, item.keys.flatMap((k, i) =>
-          [i > 0 && h('span', { class: 'or' }, 'eller'), ...k.map(p => (p.keys ? h('kbd', {}, p.keys) : h('span', { class: 'or' }, p.text)))]))))))
+    h('div', { class: 'card' }, boxed(s.items, row, title => segments(linkSegments(title)), Boolean(query || id))))
   $('list').replaceChildren(
     ...(sections.length
       ? lists.length > 1
@@ -434,6 +434,8 @@ function land(found, tab) {
   const scope = (found.entry && $(`entry-${found.entry.id}`)) || $('list')
   const target = found.anchor ? scope.querySelector(`[data-anchor="${CSS.escape(found.anchor)}"]`) : found.entry && scope
   if (!target) return focusTabButton()
+  const box = target.closest('details')
+  if (box) box.open = true
   target.classList.add('landed')
   target.scrollIntoView({ block: 'start' })
   if (found.anchor) target.tabIndex = -1
@@ -471,9 +473,24 @@ function renderReturn() {
   $('return-back').title = $('return-place').textContent
 }
 
-/** Paragraphs, headings at their own level or `level`, lists and tables. */
-function blocks(list, level) {
-  return list.map(b => {
+/** Each run of items in the same `:::` box inside a closed box; open while a search shows them. */
+function boxed(items, show, title, open) {
+  const out = []
+  let box = null
+  for (const item of items) {
+    if (!item.box) box = null
+    else if (box?.of !== item.box) out.push((box = { of: item.box, el: h('details', { class: 'box', open }, h('summary', {}, title(item.box.title))) }).el)
+    if (box) box.el.append(show(item))
+    else out.push(show(item))
+  }
+  return out
+}
+
+const searching = tab => tab.query.trim() !== ''
+
+/** Paragraphs, headings at their own level or `level`, lists and tables; boxes open while searching. */
+function blocks(list, level, open) {
+  return boxed(list, b => {
     if (b.type === 'p') return h('p', {}, rich(b.text))
     if (b.type === 'h') return h(`h${level}`, { class: 'subheading', 'data-anchor': slug(b.text) }, rich(b.text))
     if (b.type === 'table') {
@@ -482,7 +499,7 @@ function blocks(list, level) {
         h('tbody', {}, b.rows.map(row => h('tr', {}, b.head.map((_, i) => tableCell('td', row[i] ?? '', b.align[i]))))))
     }
     return h(b.type, {}, b.items.map(item => h('li', {}, rich(item))))
-  })
+  }, rich, open)
 }
 
 /** Alignment through CSSOM: the CSP has no 'unsafe-inline'. */
@@ -506,7 +523,7 @@ function entry(tab, e) {
       h('span', { class: 'title' }, e.title),
       !open && preview && h('span', { class: 'preview' }, preview)),
     open && h('div', { class: 'body' },
-      blocks(e.blocks, 3),
+      blocks(e.blocks, 3, searching(tab)),
       e.aliases.length > 0 && h('p', { class: 'also' }, `${t('også')}: ${e.aliases.join(', ')}`),
       e.english.length > 0 && h('p', { class: 'also' }, `${t('engelsk')}: ${e.english.join(', ')}`),
       tagButtons(tab, e)),
@@ -550,7 +567,7 @@ function flipCard(tab, e) {
       turnIcon()),
     h('div', { class: 'face back', inert: !flipped },
       h('p', { class: 'title', 'aria-hidden': 'true' }, e.title),
-      blocks(e.blocks.slice(front ? 1 : 0), 3),
+      blocks(e.blocks.slice(front ? 1 : 0), 3, searching(tab)),
       tagButtons(tab, e),
       turnIcon()),
   )
@@ -567,7 +584,7 @@ function renderGuides(tab) {
     $('list').replaceChildren(h('article', { class: 'guide' },
       h('button', { class: 'back-link', onclick: () => closeGuide(tab) }, backIcon(), t('tilbake')),
       h('h1', { tabindex: -1, id: 'guide-title' }, reading.title),
-      blocks(reading.blocks, 2),
+      blocks(reading.blocks, 2, searching(tab)),
       tagButtons(tab, reading)))
     return
   }

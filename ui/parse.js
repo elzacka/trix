@@ -159,10 +159,16 @@ function comments(lines, continued = new Set()) {
 /** `## Group` and `- Name | keys` or `- Name | Windows keys | Mac keys`, in file order. */
 export function parseShortcuts(text, os) {
   const sections = []
+  let box
   for (const line of comments(text.split(/\r?\n/))) {
     if (line === null) continue
     if (/^##(?!#)/.test(line)) {
       sections.push({ title: line.replace(/^#+/, '').trim(), items: [] })
+      box = undefined
+      continue
+    }
+    if (BOX.test(line)) {
+      box = boxOf(line)
       continue
     }
     const item = line.match(/^[-*]\s+(.*)$/)
@@ -176,6 +182,7 @@ export function parseShortcuts(text, os) {
       title: title.trim(),
       keys: alternatives(keys).map(k => keyParts(k, os)).filter(parts => parts.length),
       combos: alternatives(keys).map(k => comboId(k.replace(QUOTED, ' '), os)).filter(Boolean),
+      ...(box && { box }),
     })
   }
   return sections.filter(s => s.items.length)
@@ -189,7 +196,7 @@ export function filterShortcuts(sections, query) {
     .map(s => ({
       ...s,
       items: s.items.filter(item => {
-        const text = [s.title, linkText(item.title), ...item.keys.flat().map(p => p.keys ?? p.text)].join(' ').toLocaleLowerCase('nb')
+        const text = [s.title, linkText(item.box?.title ?? ''), linkText(item.title), ...item.keys.flat().map(p => p.keys ?? p.text)].join(' ').toLocaleLowerCase('nb')
         return words.every(w => text.includes(w))
       }),
     }))
@@ -214,25 +221,35 @@ function blockReader() {
   let paragraph = []
   let table = null
   let cells = 0
+  let box
+  const add = block => {
+    if (box) block.box = box
+    blocks.push(block)
+    return block
+  }
   const endParagraph = () => {
-    if (blocks && paragraph.length) blocks.push({ type: 'p', text: paragraph.join(' ') })
+    if (blocks && paragraph.length) add({ type: 'p', text: paragraph.join(' ') })
     paragraph = []
   }
+  const end = () => { endParagraph(); table = null }
   const listItem = (type, item) => {
     endParagraph()
     const last = blocks.at(-1)
-    if (last?.type === type && !last.closed) last.items.push(item)
-    else blocks.push({ type, items: [item] })
+    if (last?.type === type && !last.closed && last.box === box) last.items.push(item)
+    else add({ type, items: [item] })
   }
   return {
-    to(list) { endParagraph(); table = null; blocks = list },
+    to(list) { end(); box = undefined; blocks = list },
+    /** `::: Title` opens a box, `:::` closes it. */
+    box(line) { end(); box = boxOf(line) },
+    heading(text) { end(); add({ type: 'h', text }) },
     /** A line that is not part of a table ends it. */
     line(line) {
       if (!line.startsWith('|')) table = null
       if (line.startsWith('|')) {
         endParagraph()
         const row = tableCells(line)
-        if (!table) blocks.push(table = { type: 'table', head: row, align: [], rows: [] })
+        if (!table) table = add({ type: 'table', head: row, align: [], rows: [] })
         else if (!table.rows.length && !table.align.length && row.length && row.every(c => /^:?-+:?$/.test(c))) table.align = row.map(alignment)
         else if ((cells += table.head.length) <= CELL_LIMIT) table.rows.push(row)
       } else if (/^[-*]\s/.test(line)) {
@@ -249,6 +266,14 @@ function blockReader() {
     },
     end: endParagraph,
   }
+}
+
+/** `::: Title` or `:::`: content folded under the title, closed until opened. */
+const BOX = /^:::(\s|$)/
+
+const boxOf = line => {
+  const title = line.slice(3).trim()
+  return title ? { title } : undefined
 }
 
 /** `Engelsk:`, bold or not. */
@@ -275,8 +300,9 @@ export function parseEntries(text) {
     } else if (!entry) {
       continue
     } else if (/^####+\s/.test(line)) {
-      reader.to(entry.blocks)
-      entry.blocks.push({ type: 'h', text: line.replace(/^#+/, '').trim() })
+      reader.heading(line.replace(/^#+/, '').trim())
+    } else if (BOX.test(line)) {
+      reader.box(line)
     } else if (/^også:/i.test(line)) {
       reader.to(entry.blocks)
       entry.aliases.push(...line.slice(5).split(',').map(a => a.trim()).filter(Boolean))
@@ -306,17 +332,17 @@ export const slug = text => plain(text).toLocaleLowerCase('nb').replace(/[^\p{L}
 
 /** The entry's first paragraph, when nothing comes before it: a card's front, a guide's lead. */
 export function lead(entry) {
-  return entry.blocks[0]?.type === 'p' ? entry.blocks[0].text : ''
+  return entry.blocks[0]?.type === 'p' && !entry.blocks[0].box ? entry.blocks[0].text : ''
 }
 
-const blockText = b => linkText(b.text ?? b.items?.join(' ') ?? [b.head, ...b.rows].flat().join(' '))
+const blockText = b => linkText([b.box?.title ?? '', b.text ?? b.items?.join(' ') ?? [b.head, ...b.rows].flat().join(' ')].join(' '))
 
 const collator = new Intl.Collator('nb')
 
-/** Groups A–Å with their lines A–Å; lines without a group stay first. In place. */
+/** Groups A–Å with their lines A–Å; lines without a group, and lines outside a box, stay first. In place. */
 export function sortShortcuts(sections) {
   const shown = title => linkSegments(title).map(s => s.text).join('')
-  for (const s of sections) s.items.sort((a, b) => collator.compare(shown(a.title), shown(b.title)))
+  for (const s of sections) s.items.sort((a, b) => collator.compare(shown(a.box?.title ?? ''), shown(b.box?.title ?? '')) || collator.compare(shown(a.title), shown(b.title)))
   return sections.sort((a, b) => (b.title === '') - (a.title === '') || collator.compare(a.title, b.title))
 }
 
@@ -441,8 +467,8 @@ export function linkProblems(tabs) {
     if (!known.has(tab)) known.set(tab, anchors(tab))
     return known.get(tab).has(slug(anchor))
   }
-  // In Hurtigtaster only a shortcut's name shows links.
-  const links = (tab, line) => (tab.module === 'hurtigtaster' ? linkSegments(/^[-*]\s+(.*)$/.exec(line)?.[1].split(/(?<!\\)\|/)[0] ?? '') : inline(line))
+  // In Hurtigtaster only a shortcut's name and a box's title show links.
+  const links = (tab, line) => (tab.module === 'hurtigtaster' ? linkSegments(/^(?:[-*]|:::)\s+(.*)$/.exec(line)?.[1].split(/(?<!\\)\|/)[0] ?? '') : inline(line))
   return tabs.flatMap((tab, from) => comments(tab.text.split(/\r?\n/)).flatMap((line, i) => (line === null ? [] : links(tab, line)
     .filter(s => s.type === 'link' && !external(s.href) && !leads(tabs, from, s.href, has))
     .map(s => `${tab.file}, linje ${i + 1}: Finner ikke «${s.href}»`))))

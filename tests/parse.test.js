@@ -109,6 +109,30 @@ test('entries with subheadings and lists: a card\'s back, a guide\'s steps', () 
   assert.deepEqual(searchEntries(parseEntries(text), 'så').map(e => e.title), ['Kort'])
 })
 
+test('a ::: box holds the blocks up to ::: or the next line that is not content; not a front or a lead', () => {
+  const text = '### A\n::: Mer\nInni\n#### Del\n- en\n:::\n- to\nUte\n::: Igjen [x](#a)\nSist\nOgså: B\n### C\n::: Åpen\nTekst'
+  const [a, c] = parseEntries(text)[0].entries
+  const box = { title: 'Mer' }
+  assert.deepEqual(a.blocks, [
+    { type: 'p', text: 'Inni', box }, { type: 'h', text: 'Del', box }, { type: 'ul', items: ['en'], box },
+    { type: 'ul', items: ['to'] }, { type: 'p', text: 'Ute' }, { type: 'p', text: 'Sist', box: { title: 'Igjen [x](#a)' } },
+  ])
+  assert.equal(a.blocks[0].box, a.blocks[2].box)
+  assert.deepEqual(a.aliases, ['B'])
+  assert.equal(lead(c), '')
+  assert.deepEqual(searchEntries(parseEntries(text), 'igjen').map(e => e.title), ['A'])
+  assert.deepEqual(findAnchor(text, 'oppslag', 'del'), { entry: a, anchor: 'del' })
+})
+
+test('a ::: box in Hurtigtaster folds its lines; search finds its title, A–Å keeps it after the rest', () => {
+  const text = '## G\n::: Sjelden\n- Zoom | ⌘+\n:::\n- Kopier | ⌘C\n## H\n::: Mer [x](Borte.md)\n- Lim | ⌘V'
+  const [g, h] = parseShortcuts(text, 'mac')
+  assert.deepEqual([g.items.map(i => [i.title, i.box?.title]), h.items[0].box], [[['Zoom', 'Sjelden'], ['Kopier', undefined]], { title: 'Mer [x](Borte.md)' }])
+  assert.deepEqual(sortShortcuts(parseShortcuts(text, 'mac'))[0].items.map(i => i.title), ['Kopier', 'Zoom'])
+  assert.deepEqual(filterShortcuts([g], 'sjelden')[0].items.map(i => i.title), ['Zoom'])
+  assert.deepEqual(linkProblems([{ file: 'H.md', module: 'hurtigtaster', text }]), ['H.md, linje 7: Finner ikke «Borte.md»'])
+})
+
 test('tables: header, alignment, rows; a pipe inside a cell; searchable', () => {
   const text = '### Kort\nForside\n| Hvem | Nummer |\n| :-- | --: |\n| Brann | 110 |\n| a \\| b | 112\nEtter'
   const [card] = parseEntries(text)[0].entries

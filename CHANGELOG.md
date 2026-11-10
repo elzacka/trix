@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Oppslag: A line `Engelsk: …` (also `**Engelsk:** …`) shows under «Også» in the same small grey text, and search finds it like an alias (text `engelsk`)
+- Every module: `::: Tittel` … `:::` folds content under the title, closed until opened; open while searching and when a link lands inside. User guide: «Innhold i en lukket boks»
 
 ## 3.1.0 - 2026-11-10
 

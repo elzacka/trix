@@ -427,6 +427,25 @@ kbd {
 
 .entry .also { color: var(--muted); font-size: 12px; }
 
+/* `:::` box: closed until opened; the marker in the muted colour, as in «Tilpass» */
+.box > summary { cursor: pointer; font-weight: 600; }
+
+.box > summary::marker, .box > summary::-webkit-details-marker { color: var(--muted); }
+
+:is(.body, .guide) .box { margin: 0 0 8px; }
+
+:is(.body, .guide) .box[open] > summary { margin-bottom: 4px; }
+
+.card > .box > summary { padding: 7px 12px; }
+
+.card > .box > .shortcut { border-top: 1px solid var(--line-soft); }
+
+.back .box > * + * { margin-top: 6px; }
+
+.back .box > summary::marker, .back .box > summary::-webkit-details-marker { color: inherit; }
+
+.face summary { pointer-events: auto; }
+
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
 .tag {

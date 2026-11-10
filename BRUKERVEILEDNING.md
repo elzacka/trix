@@ -7,6 +7,7 @@
   - [Lenker](#lenker)
     - [Lenker til nettsider](#lenker-til-nettsider)
     - [Krysslenker mellom innhold](#krysslenker-mellom-innhold)
+  - [Innhold i en lukket boks](#innhold-i-en-lukket-boks)
   - [Filene](#filene)
     - [Finn datamappen](#finn-datamappen)
     - [Endre en fil](#endre-en-fil)
@@ -171,6 +172,21 @@ Når du følger en krysslenke, står «Tilbake til ‹sted›» nederst i vindue
 
 - Knappen eller Esc: Du kommer tilbake til samme fane og samme sted, med søket og det åpne kortet eller oppslaget slik det var. Hver krysslenke du følger videre, får sitt eget steg tilbake.
 - Krysset: Du blir der du er, og knappen forsvinner.
+
+### Innhold i en lukket boks
+
+Innhold i en boks er skjult til du trykker på tittelen. Det virker i alle moduler.
+
+```
+::: Tittel på boksen
+Tekst, lister, tabeller eller hurtigtaster.
+:::
+```
+
+- Boksen slutter ved `:::`, ved neste oppslag, kort, veiledning eller gruppe, og ved `Også:`, `Engelsk:` og emneknagger.
+- Boksene åpner seg når du søker, og når en krysslenke går til et sted i en boks.
+- På et kort står boksen alltid på baksiden.
+- Med A–Å står hurtigtastene i en boks etter de andre i gruppen.
 
 ### Filene
 
