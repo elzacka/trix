@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import {
   formatKeys, comboId, lookupId, lookupShortcuts, parseShortcuts, filterShortcuts, parseEntries, lead, alphabetical, searchEntries, inline,
   mergeShortcuts, mergeEntries, sortShortcuts, parseSetup, fill, contrast, contrastProblems, contentName, iconName, ICONS, TEXTS, TOKENS, MODULES,
-  formatSetup, setupHeader, CELL_LIMIT, slug, linkSegments, linkText, contentLink, linkedTab, findAnchor, linkProblems,
+  formatSetup, setupHeader, moveItem, CELL_LIMIT, slug, linkSegments, linkText, contentLink, linkedTab, findAnchor, linkProblems,
 } from '../ui/parse.js'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -29,11 +29,11 @@ test('one or two key columns, in file order', () => {
     '- Bare Windows | win D |', '- Felles | F1', 'Notat', '## Tom', '## B', '* Lim inn | ctrl V',
   ].join('\r\n')
   assert.deepEqual(parseShortcuts(text, 'mac'), [
-    { title: 'A', items: [
-      { title: 'Kopier', keys: [[{ keys: '⌘C' }]], combos: ['cmd C'] },
-      { title: 'Felles', keys: [[{ keys: 'F1' }]], combos: ['F1'] },
+    { title: 'A', line: 4, items: [
+      { title: 'Kopier', line: 5, keys: [[{ keys: '⌘C' }]], combos: ['cmd C'] },
+      { title: 'Felles', line: 7, keys: [[{ keys: 'F1' }]], combos: ['F1'] },
     ] },
-    { title: 'B', items: [{ title: 'Lim inn', keys: [[{ keys: '⌃V' }]], combos: ['ctrl V'] }] },
+    { title: 'B', line: 10, items: [{ title: 'Lim inn', line: 11, keys: [[{ keys: '⌃V' }]], combos: ['ctrl V'] }] },
   ])
   assert.equal(parseShortcuts(text, 'windows')[0].items[1].keys[0][0].keys, 'Win+D')
   const pipe = parseShortcuts('- Loddrett strek \\| | | ⌥7\n- Omvendt skråstrek \\ | | ⌥⇧7', 'mac')[0].items
@@ -87,7 +87,7 @@ test('entries with paragraphs, aliases and tags', () => {
   const [ki, personvern] = parseEntries(sheet)
   assert.equal(ki.title, 'KI')
   assert.deepEqual(ki.entries[0], {
-    id: 0, title: 'Benchmark', blocks: [{ type: 'p', text: 'Første linje fortsetter.' }, { type: 'p', text: 'Nytt avsnitt.' }],
+    id: 0, title: 'Benchmark', line: 2, blocks: [{ type: 'p', text: 'Første linje fortsetter.' }, { type: 'p', text: 'Nytt avsnitt.' }],
     aliases: ['Referansetest', 'evaluation suite'], english: ['Benchmark'], tags: ['ki', 'analyse'],
   })
   assert.deepEqual(personvern.entries.map(e => e.id), [1, 2])
@@ -529,4 +529,38 @@ test('an anchor of only signs names nothing', () => {
   assert.equal(findAnchor('- a | ⌘A', 'hurtigtaster', '!!!', 'mac'), null)
   assert.equal(findAnchor('### A\nTekst', 'kort', '!!!'), null)
   assert.deepEqual(linkProblems([{ file: 'H.md', module: 'hurtigtaster', text: '- a | ⌘A\n- [x](#!!!) | ⌘B' }]), ['H.md, linje 2: Finner ikke «#!!!»'])
+})
+
+test('an entry moves with its lines, within a group and to another, blank lines between', () => {
+  const text = '# Liste\n<!-- format -->\n## A\n\n### En\nTekst\n<!-- merknad -->\n::: Mer\nInni\n:::\n\n### To\nTo.\n\n## B\n\n### Tre\nTre.\n'
+  const lines = moveItem(text, 'oppslag', 4, { before: 16 })
+  assert.equal(lines.text, '# Liste\n<!-- format -->\n## A\n\n### To\nTo.\n\n## B\n\n### En\nTekst\n<!-- merknad -->\n::: Mer\nInni\n:::\n\n### Tre\nTre.\n')
+  assert.equal(lines.text.split('\n')[lines.line], '### En')
+  const last = moveItem(text, 'oppslag', 4, { end: 2 })
+  assert.equal(last.text, '# Liste\n<!-- format -->\n## A\n\n### To\nTo.\n\n### En\nTekst\n<!-- merknad -->\n::: Mer\nInni\n:::\n\n## B\n\n### Tre\nTre.\n')
+  assert.equal(last.text.split('\n')[last.line], '### En')
+  assert.equal(moveItem(text, 'oppslag', 16, { end: 2 }).text, '# Liste\n<!-- format -->\n## A\n\n### En\nTekst\n<!-- merknad -->\n::: Mer\nInni\n:::\n\n### To\nTo.\n\n### Tre\nTre.\n\n## B\n')
+  const sections = parseEntries(moveItem(text, 'kort', 16, { before: 4 }).text)
+  assert.deepEqual(sections.map(s => s.entries.map(e => e.title)), [['Tre', 'En', 'To']])
+})
+
+test('entries without a group or blank lines move; CRLF comes back as LF for save', () => {
+  assert.equal(moveItem('### A\na\n### B\nb', 'steg', 2, { before: 0 }).text, '### B\nb\n\n### A\na\n')
+  assert.equal(moveItem('### A\r\nx\r\n\r\n### B\r\ny\r\n', 'oppslag', 0, { end: -1 }).text, '### B\ny\n\n### A\nx\n')
+})
+
+test('a shortcut moves with the lines that continue it, into a box or another group', () => {
+  const text = '## A\n- En | F1\n  fortsatt\n- To | F2\n::: Boks\n- Tre | F3\n:::\n## B\n- Fire | F4\n'
+  const into = moveItem(text, 'hurtigtaster', 1, { before: 5 })
+  assert.equal(into.text, '## A\n- To | F2\n::: Boks\n- En | F1\n  fortsatt\n- Tre | F3\n:::\n## B\n- Fire | F4\n')
+  assert.equal(into.line, 3)
+  assert.equal(moveItem(text, 'hurtigtaster', 8, { end: 0 }).text, '## A\n- En | F1\n  fortsatt\n- To | F2\n::: Boks\n- Tre | F3\n- Fire | F4\n:::\n## B\n')
+  const [a, b] = parseShortcuts(moveItem(text, 'hurtigtaster', 3, { end: 7 }).text, 'windows')
+  assert.deepEqual([a.items.map(i => i.title), b.items.map(i => i.title)], [['En', 'Tre'], ['Fire', 'To']])
+})
+
+test('flytt is an option of every module', () => {
+  const setup = parseSetup(['## Moduler', ...MODULES.map(m => `- ${m} | ${m} | ${m}.md | søk, flytt`)].join('\n'))
+  assert.deepEqual(setup.problems, [])
+  assert.ok(setup.modules.every(v => v.options.includes('flytt')))
 })

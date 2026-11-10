@@ -4,7 +4,7 @@ import {
   parseSetup, formatSetup, setupHeader, fill, MODULES, MENU, ICONS, PNG_ONLY, TEXTS, WINDOW, FONT_SIZE, FONT_PATTERN, OPTIONS,
   DEFAULT_OPTIONS, TOKENS, CARD_COUNT, contentName, iconName,
 } from './parse.js'
-import { h, svg } from './dom.js'
+import { h, svg, GRIP, UP, DOWN } from './dom.js'
 
 const { invoke } = window.__TAURI__.core
 const { listen, emitTo } = window.__TAURI__.event
@@ -16,6 +16,7 @@ const MODULE_NAMES = { hurtigtaster: 'Hurtigtaster', oppslag: 'Oppslag', kort: '
 const OPTION_NAMES = {
   'søk': 'Søkefelt', tasteoppslag: 'Slå opp hurtigtaster', system: 'Maskinens egne hurtigtaster', emneknagger: 'Emneknagger',
   'a–å': 'Sorter A–Å fra start',
+  flytt: 'Flytt med dra og slipp',
 }
 // The colours by where they show, under the names «Tilpass» gives them
 const COLOR_GROUPS = [
@@ -27,13 +28,9 @@ const COLOR_GROUPS = [
 const ICON_NAMES = {
   logo: 'Logo', app: 'Vinduet (Windows)', menylinje: 'Menylinjen (Mac) og oppgavelinjen (Windows)', meny: 'Flere valg', 'søk': 'Søk',
   'tøm': 'Tøm søk', tasteoppslag: 'Slå opp hurtigtast', tilbake: 'Tilbake', valgt: 'Valgt', undermeny: 'Undermeny', fjern: 'Fjern',
-  snu: 'Snu kortet',
+  snu: 'Snu kortet', 'lås': 'Flytt innhold, låst', 'lås opp': 'Flytt innhold, låst opp',
 }
 const FONTS = ['Syne', 'Inter', 'Georgia', 'Helvetica', 'Arial', 'Verdana', 'Times New Roman', 'Segoe UI', 'Calibri']
-const GRIP = ['M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
-  'M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0']
-const UP = ['M12 5l0 14', 'M18 11l-6 -6', 'M6 11l6 -6']
-const DOWN = ['M12 5l0 14', 'M18 13l-6 6', 'M6 13l6 6']
 const REMOVE = ['M18 6l-12 12', 'M6 6l12 12']
 
 /** `Oppsett.md` as last read or written, for the changed-on-disk check. */

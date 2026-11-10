@@ -1,8 +1,8 @@
 import {
   parseShortcuts, filterShortcuts, lookupId, lookupShortcuts, comboId, parseEntries, lead, alphabetical, sortShortcuts,
-  searchEntries, formatKeys, inline, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
+  searchEntries, formatKeys, inline, moveItem, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
 } from './parse.js'
-import { h, svg } from './dom.js'
+import { h, svg, GRIP, UP, DOWN } from './dom.js'
 import { importText, importable, replaceContent, IMPORT_TYPES } from './import.js'
 
 const { invoke } = window.__TAURI__.core
@@ -47,6 +47,8 @@ const state = {
   size: '',
   mode: '',
   setupOpen: false,
+  /** The lock is open: the tab's items move. */
+  moving: false,
 }
 
 const $ = id => document.getElementById(id)
@@ -173,7 +175,7 @@ function applySetup() {
   const { texts, menu, colors, fonts, window: size } = state.setup
   document.title = texts.navn
   document.querySelectorAll('[data-text]').forEach(el => { el.textContent = t(el.dataset.text) })
-  for (const [id, key] of [['more', 'flere valg'], ['clear', 'tøm søk'], ['capture', 'slå opp'], ['return-stay', 'bli her']]) {
+  for (const [id, key] of [['more', 'flere valg'], ['clear', 'tøm søk'], ['capture', 'slå opp'], ['return-stay', 'bli her'], ['lock', 'flytt']]) {
     $(id).setAttribute('aria-label', t(key))
     $(id).title = t(key)
   }
@@ -251,7 +253,11 @@ function render() {
   renderTabs()
   $('tabpanel').setAttribute('aria-labelledby', `tab-${state.tab}`)
   const reading = tab?.module === 'steg' && tab.reading != null
-  $('search').hidden = !has(tab, 'søk') || reading
+  if (!canMove(tab)) state.moving = false
+  const moving = state.moving
+  $('lock').hidden = !canMove(tab)
+  $('lock').setAttribute('aria-pressed', moving)
+  $('search').hidden = !has(tab, 'søk') || reading || moving
   $('query').placeholder = state.capturing ? t('trykk hurtigtasten') : tab?.placeholder || t('søk')
   if (tab && $('query').value !== tab.query) $('query').value = tab.query
   $('clear').hidden = !tab?.query
@@ -276,7 +282,8 @@ function render() {
   $('tools').replaceChildren()
   $('status').textContent = ''
   renderReturn()
-  if (tab) MODULE_VIEWS[tab.module].render(tab)
+  if (moving) renderMoving(tab)
+  else if (tab) MODULE_VIEWS[tab.module].render(tab)
   else $('list').replaceChildren(h('p', { class: 'empty' }, t('tom')))
 }
 
@@ -637,15 +644,105 @@ function focusTab() {
 function selectTab(i) {
   if (!state.modules[i]) return
   state.tab = i
+  state.moving = false
   closeMenu()
   render()
   focusTab()
 }
 
+// Moving: with the lock open, the tab's items move by the grip or the buttons, each move saved at once.
+
+/** The user's own list moves, never the system's. */
+const canMove = tab => has(tab, 'flytt') && !(tab.module === 'hurtigtaster' && has(tab, 'system') && state.view === 'system')
+
+/** Every item in file order: no search, tags or A–Å while the lock is open. */
+function renderMoving(tab) {
+  const sections = tab.module === 'hurtigtaster' ? parseShortcuts(tab.text, state.os) : parseEntries(tab.text)
+  const all = sections.flatMap(group => (group.items ?? group.entries).map(item => ({ item, group })))
+  const upTo = k => (all[k - 1].group === all[k].group ? { before: all[k - 1].item.line } : { end: all[k - 1].group.line })
+  const downTo = k => {
+    const { group } = all[k]
+    if (all[k + 1].group !== group) return { before: all[k + 1].item.line }
+    return all[k + 2]?.group === group ? { before: all[k + 2].item.line } : { end: group.line }
+  }
+  let k = 0
+  const row = ({ item }) => {
+    const i = k++
+    const button = (name, paths, cls, disabled, to) => h('button', {
+      class: `icon-button ${cls}`, 'aria-label': t(name), title: t(name), disabled, onclick: () => moveTo(tab, item.line, to(i), cls),
+    }, svg(paths))
+    return h('li', { class: 'row', 'data-line': item.line },
+      h('span', { class: 'handle' }, svg(GRIP)),
+      h('span', { class: 'row-main' }, plain(item.title)),
+      h('span', { class: 'row-buttons' },
+        button('flytt opp', UP, 'up', i === 0, upTo),
+        button('flytt ned', DOWN, 'down', i === all.length - 1, downTo)))
+  }
+  $('list').replaceChildren(...(all.length
+    ? sections.map(s => h('section', {}, s.title && h('h2', {}, s.title),
+      h('ol', { class: 'rows grouped moving', 'data-group': s.line }, all.filter(a => a.group === s).map(row))))
+    : [h('p', { class: 'empty' }, t('tom'))]))
+}
+
+/** Saves the move; when the file changed on disk, nothing is written and the tab shows the file. */
+async function moveTo(tab, from, to, focus) {
+  const { text, line } = moveItem(tab.text, tab.module, from, to)
+  state.error = ''
+  try {
+    await invoke('save', { name: tab.file, original: tab.text, text })
+  } catch (error) {
+    await load()
+    return fail(error === 'changed' ? t('ikke flyttet') : String(error))
+  }
+  await load()
+  const moved = $('list').querySelector(`[data-line="${line}"]`)
+  ;(moved?.querySelector(`.${focus}:not(:disabled)`) ?? moved?.querySelector('button:not(:disabled)'))?.focus()
+}
+
+function toggleMoving() {
+  state.moving = !state.moving
+  render()
+  $('lock').focus()
+}
+
+// The grip: the row follows the pointer across the groups, and lands where it is let go.
+$('list').addEventListener('pointerdown', e => {
+  const handle = e.target.closest('.moving .handle')
+  if (!handle) return
+  e.preventDefault()
+  const dragged = handle.closest('li')
+  const from = [dragged.parentElement, dragged.nextElementSibling]
+  handle.setPointerCapture(e.pointerId)
+  dragged.classList.add('dragging')
+  const move = ev => {
+    const panel = $('tabpanel').getBoundingClientRect()
+    if (ev.clientY < panel.top + 24) $('tabpanel').scrollTop -= 12
+    else if (ev.clientY > panel.bottom - 24) $('tabpanel').scrollTop += 12
+    const lists = [...$('list').querySelectorAll('.moving')]
+    const list = lists.find(l => ev.clientY < l.parentElement.getBoundingClientRect().bottom) ?? lists.at(-1)
+    const after = [...list.children].filter(r => r !== dragged).find(r => {
+      const box = r.getBoundingClientRect()
+      return ev.clientY < box.top + box.height / 2
+    })
+    list.insertBefore(dragged, after ?? null)
+  }
+  const end = () => {
+    handle.removeEventListener('pointermove', move)
+    dragged.classList.remove('dragging')
+    const next = dragged.nextElementSibling
+    if (dragged.parentElement === from[0] && next === from[1]) return
+    moveTo(current(), Number(dragged.dataset.line), next ? { before: Number(next.dataset.line) } : { end: Number(dragged.parentElement.dataset.group) })
+  }
+  handle.addEventListener('pointermove', move)
+  handle.addEventListener('pointerup', end, { once: true })
+  handle.addEventListener('pointercancel', end, { once: true })
+})
+
 // Editor
 
 function openEditor(name, original, text = original) {
   closeMenu()
+  state.moving = false
   state.editing = { name, original }
   state.discarding = false
   $('editor-title').textContent = name
@@ -919,6 +1016,7 @@ $('query').addEventListener('input', e => {
 })
 $('clear').addEventListener('click', clearAll)
 $('capture').addEventListener('click', startCapture)
+$('lock').addEventListener('click', toggleMoving)
 $('more').addEventListener('click', toggleMenu)
 document.querySelectorAll('.submenu-toggle').forEach(b => b.addEventListener('click', () => setSubmenu(b, b.getAttribute('aria-expanded') !== 'true')))
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)))
@@ -975,6 +1073,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Escape') {
     e.preventDefault()
     if (!$('menu').hidden) { closeMenu(); $('more').focus() }
+    else if (state.moving) toggleMoving()
     else if (state.trail.length) goBack()
     else if (tab?.reading != null) closeGuide(tab)
     else if (tab?.open != null) { tab.open = null; render() }

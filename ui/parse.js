@@ -160,10 +160,10 @@ function comments(lines, continued = new Set()) {
 export function parseShortcuts(text, os) {
   const sections = []
   let box
-  for (const line of comments(text.split(/\r?\n/))) {
+  for (const [i, line] of comments(text.split(/\r?\n/)).entries()) {
     if (line === null) continue
     if (/^##(?!#)/.test(line)) {
-      sections.push({ title: line.replace(/^#+/, '').trim(), items: [] })
+      sections.push({ title: line.replace(/^#+/, '').trim(), line: i, items: [] })
       box = undefined
       continue
     }
@@ -177,9 +177,10 @@ export function parseShortcuts(text, os) {
     const [title, first = '', second] = item[1].split(/\s*(?<!\\)\|\s*/).map(part => part.replace(/\\\|/g, '|'))
     const keys = second === undefined ? first : os === 'mac' ? second : first
     if (second !== undefined && !keys) continue
-    if (!sections.length) sections.push({ title: '', items: [] })
+    if (!sections.length) sections.push({ title: '', line: -1, items: [] })
     sections.at(-1).items.push({
       title: title.trim(),
+      line: i,
       keys: alternatives(keys).map(k => keyParts(k, os)).filter(parts => parts.length),
       combos: alternatives(keys).map(k => comboId(k.replace(QUOTED, ' '), os)).filter(Boolean),
       ...(box && { box }),
@@ -286,17 +287,17 @@ export function parseEntries(text) {
   const sections = []
   const reader = blockReader()
   let entry = null
-  for (const line of comments(text.split(/\r?\n/))) {
+  for (const [i, line] of comments(text.split(/\r?\n/)).entries()) {
     if (line === null) continue
     if (/^###\s/.test(line)) {
-      if (!sections.length) sections.push({ title: '', entries: [] })
-      entry = { id: 0, title: line.slice(4).trim(), blocks: [], aliases: [], english: [], tags: [] }
+      if (!sections.length) sections.push({ title: '', line: -1, entries: [] })
+      entry = { id: 0, title: line.slice(4).trim(), line: i, blocks: [], aliases: [], english: [], tags: [] }
       reader.to(entry.blocks)
       sections.at(-1).entries.push(entry)
     } else if (/^#{1,2}\s/.test(line)) {
       reader.to(null)
       entry = null
-      if (line.startsWith('##')) sections.push({ title: line.slice(3).trim(), entries: [] })
+      if (line.startsWith('##')) sections.push({ title: line.slice(3).trim(), line: i, entries: [] })
     } else if (!entry) {
       continue
     } else if (/^####+\s/.test(line)) {
@@ -552,15 +553,70 @@ export const mergeShortcuts = (current, imported) => merge(current, imported, sh
 
 export const mergeEntries = (current, imported) => merge(current, imported, entryBlocks, [''])
 
+/** Each item's lines, [start, end), by group as the parsers read them; a group's `heading` is its line, -1 above the first. */
+function itemRanges(lines, module) {
+  const groups = []
+  const continued = new Set()
+  const group = heading => groups[groups.push({ heading, items: [] }) - 1]
+  let item = null
+  comments(lines, continued).forEach((line, i) => {
+    if (module === 'hurtigtaster') {
+      if (continued.has(i) && item) item.end = i + 1
+      if (line === null) return
+      item = null
+      if (/^##(?!#)/.test(line)) group(i)
+      else if (/^[-*]\s/.test(line)) (groups.at(-1) ?? group(-1)).items.push(item = { start: i, end: i + 1 })
+    } else if (line !== null && /^#{1,3}\s/.test(line)) {
+      item = null
+      if (/^##\s/.test(line)) group(i)
+      else if (/^###\s/.test(line)) (groups.at(-1) ?? group(-1)).items.push(item = { start: i, end: i + 1 })
+    } else if (item && lines[i].trim()) {
+      item.end = i + 1
+    }
+  })
+  return groups
+}
+
+/** The item at line `from` before the item at line `to.before`, or last in the group at line `to.end`; `\n` line ends, as `save` takes them. */
+export function moveItem(text, module, from, to) {
+  const lines = text.split(/\r?\n/)
+  const groups = itemRanges(lines, module)
+  const moved = groups.flatMap(g => g.items).find(item => item.start === from)
+  const content = lines.slice(moved.start, moved.end)
+  // Entries keep a blank line between them; shortcuts are one line each.
+  const gap = module === 'hurtigtaster' ? [] : ['']
+  let at = to.before
+  let chunk = [...content, ...gap]
+  if (to.before == null) {
+    const group = groups.find(g => g.heading === to.end)
+    const rest = group.items.filter(item => item !== moved)
+    at = rest.length ? rest.at(-1).end : group.heading + 1
+    chunk = [...gap, ...content]
+  }
+  // The blank lines after it go too, unless they are all that parts the lines around it.
+  let end = moved.end
+  if (gap.length && (moved.start === 0 || !lines[moved.start - 1].trim())) while (end < lines.length && !lines[end].trim()) end++
+  const out = []
+  let line = -1
+  const place = () => { line = out.length + (to.before == null ? gap.length : 0); out.push(...chunk) }
+  lines.forEach((text, i) => {
+    if (i === at) place()
+    if (i < moved.start || i >= end) out.push(text)
+  })
+  if (at >= lines.length) place()
+  if (out.at(-1) !== '') out.push('')
+  return { text: out.join('\n'), line }
+}
+
 // Setup: `Oppsett.md` decides the modules, the menu, the colours, the fonts, the window and the texts.
 
 export const MODULES = ['hurtigtaster', 'oppslag', 'kort', 'steg']
 
 export const OPTIONS = {
-  hurtigtaster: ['søk', 'tasteoppslag', 'system', 'a–å'],
-  oppslag: ['søk', 'emneknagger', 'a–å'],
-  kort: ['søk', 'emneknagger', 'a–å'],
-  steg: ['søk', 'emneknagger', 'a–å'],
+  hurtigtaster: ['søk', 'tasteoppslag', 'system', 'a–å', 'flytt'],
+  oppslag: ['søk', 'emneknagger', 'a–å', 'flytt'],
+  kort: ['søk', 'emneknagger', 'a–å', 'flytt'],
+  steg: ['søk', 'emneknagger', 'a–å', 'flytt'],
 }
 
 export const DEFAULT_OPTIONS = {
@@ -592,7 +648,7 @@ const DEFAULT_MENU = ['visning', 'innhold', '---', 'rediger', 'åpne mappe', 'op
 const ADDED_MENU = { oppsett: ['rediger', 'åpne mappe'], avslutt: ['brukerveiledning'] }
 
 /** Icon names in the setup; `menylinje` (tray) and `app` (window and taskbar) are PNG only. */
-export const ICONS = ['logo', 'app', 'menylinje', 'meny', 'søk', 'tøm', 'tasteoppslag', 'tilbake', 'valgt', 'undermeny', 'fjern', 'snu']
+export const ICONS = ['logo', 'app', 'menylinje', 'meny', 'søk', 'tøm', 'tasteoppslag', 'tilbake', 'valgt', 'undermeny', 'fjern', 'snu', 'lås', 'lås opp']
 
 export const PNG_ONLY = ['app', 'menylinje']
 
@@ -641,6 +697,10 @@ export const TEXTS = {
   'begge': 'Begge',
   'a–å': 'Sorter A–Å',
   'filrekkefølge': 'Rekkefølgen i fila',
+  'flytt': 'Flytt innhold',
+  'flytt opp': 'Flytt opp',
+  'flytt ned': 'Flytt ned',
+  'ikke flyttet': 'Fila er endret utenfor {navn}. Flytt på nytt.',
   'visning': 'Visning',
   'innhold': 'Importer/Eksporter',
   'rediger': 'Endre innhold i {fane}',
