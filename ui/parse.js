@@ -608,6 +608,23 @@ export function moveItem(text, module, from, to) {
   return { text: out.join('\n'), line }
 }
 
+/** The group with its heading at line `from`, with all its lines, before the group at line `to.before`, or last; `\n` line ends, as `save` takes them. */
+export function moveGroup(text, module, from, to) {
+  const lines = text.split(/\r?\n/)
+  const heads = itemRanges(lines, module).map(g => g.heading).filter(h => h >= 0)
+  const end = heads.find(h => h > from) ?? lines.length
+  const chunk = lines.slice(from, end)
+  while (!chunk.at(-1).trim()) chunk.pop()
+  const rest = [...lines.slice(0, from), ...lines.slice(end)]
+  let at = to.before == null ? rest.length : to.before - (to.before > from ? end - from : 0)
+  if (to.before == null) while (at && !rest[at - 1].trim()) at--
+  const lead = at && rest[at - 1].trim() ? [''] : []
+  const out = [...rest.slice(0, at), ...lead, ...chunk, '', ...rest.slice(at)]
+  while (out.length > 1 && !out.at(-1).trim() && !out.at(-2).trim()) out.pop()
+  if (out.at(-1).trim()) out.push('')
+  return { text: out.join('\n'), line: at + lead.length }
+}
+
 // Setup: `Oppsett.md` decides the modules, the menu, the colours, the fonts, the window and the texts.
 
 export const MODULES = ['hurtigtaster', 'oppslag', 'kort', 'steg']

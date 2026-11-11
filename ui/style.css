@@ -740,6 +740,11 @@ main:has(#return:not([hidden])) { padding-bottom: 60px; }
   border-radius: 10px;
 }
 
+/* A group's heading carries its grip and arrows */
+.group-head { display: flex; align-items: center; gap: 6px; margin-left: 9px; margin-right: 9px; }
+
+section.dragging > ol { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: var(--accent); }
+
 .row.dragging { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: var(--accent); }
 
 /* One-line rows share a frame, with a line between them */

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import {
   formatKeys, comboId, lookupId, lookupShortcuts, parseShortcuts, filterShortcuts, parseEntries, lead, alphabetical, searchEntries, inline,
   mergeShortcuts, mergeEntries, sortShortcuts, parseSetup, fill, contrast, contrastProblems, contentName, iconName, ICONS, TEXTS, TOKENS, MODULES,
-  formatSetup, setupHeader, moveItem, CELL_LIMIT, slug, linkSegments, linkText, contentLink, linkedTab, findAnchor, linkProblems,
+  formatSetup, setupHeader, moveItem, moveGroup, CELL_LIMIT, slug, linkSegments, linkText, contentLink, linkedTab, findAnchor, linkProblems,
 } from '../ui/parse.js'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -557,6 +557,19 @@ test('a shortcut moves with the lines that continue it, into a box or another gr
   assert.equal(moveItem(text, 'hurtigtaster', 8, { end: 0 }).text, '## A\n- En | F1\n  fortsatt\n- To | F2\n::: Boks\n- Tre | F3\n- Fire | F4\n:::\n## B\n')
   const [a, b] = parseShortcuts(moveItem(text, 'hurtigtaster', 3, { end: 7 }).text, 'windows')
   assert.deepEqual([a.items.map(i => i.title), b.items.map(i => i.title)], [['En', 'Tre'], ['Fire', 'To']])
+})
+
+test('a group moves with every line up to the next heading; items without a group stay first', () => {
+  const text = '# H\n<!-- c -->\n\n## A\n- En | F1\n- To | F2\n\n## B\n- Tre | F3\n::: Boks\n- Fire | F4\n:::\n\n## C\n- Fem | F5'
+  const up = moveGroup(text, 'hurtigtaster', 7, { before: 3 })
+  assert.equal(up.text, '# H\n<!-- c -->\n\n## B\n- Tre | F3\n::: Boks\n- Fire | F4\n:::\n\n## A\n- En | F1\n- To | F2\n\n## C\n- Fem | F5\n')
+  assert.equal(up.line, 3)
+  const last = moveGroup(text, 'hurtigtaster', 3, { end: true })
+  assert.equal(last.text, '# H\n<!-- c -->\n\n## B\n- Tre | F3\n::: Boks\n- Fire | F4\n:::\n\n## C\n- Fem | F5\n\n## A\n- En | F1\n- To | F2\n')
+  assert.equal(last.text.split('\n')[last.line], '## A')
+  const steg = '# Steg\n\n### Løs\nx\n\n## A\n\n### En\nTekst\n\n## B\n\n### To\nTo.\n'
+  const sections = parseEntries(moveGroup(steg, 'steg', 10, { before: 5 }).text)
+  assert.deepEqual(sections.map(s => [s.title, s.entries.map(e => e.title)]), [['', ['Løs']], ['B', ['To']], ['A', ['En']]])
 })
 
 test('flytt is an option of every module', () => {

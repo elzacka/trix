@@ -1,6 +1,6 @@
 import {
   parseShortcuts, filterShortcuts, lookupId, lookupShortcuts, comboId, parseEntries, lead, alphabetical, sortShortcuts,
-  searchEntries, formatKeys, inline, moveItem, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
+  searchEntries, formatKeys, inline, moveItem, moveGroup, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
 } from './parse.js'
 import { h, svg, GRIP, UP, DOWN } from './dom.js'
 import { importText, importable, replaceContent, IMPORT_TYPES } from './import.js'
@@ -678,15 +678,29 @@ function renderMoving(tab) {
         button('flytt opp', UP, 'up', i === 0, upTo),
         button('flytt ned', DOWN, 'down', i === all.length - 1, downTo)))
   }
+  // Groups with a heading move as a whole; items without one stay above them, where the parsers read them.
+  const titled = sections.filter(s => s.line >= 0)
+  const head = s => {
+    const j = titled.indexOf(s)
+    const button = (name, paths, cls, disabled, to) => h('button', {
+      class: `icon-button ${cls}`, 'aria-label': t(name), title: t(name), disabled, onclick: () => moveTo(tab, s.line, to, cls, moveGroup),
+    }, svg(paths))
+    return h('h2', { class: 'group-head', 'data-line': s.line },
+      h('span', { class: 'handle' }, svg(GRIP)),
+      h('span', { class: 'row-main' }, s.title),
+      h('span', { class: 'row-buttons' },
+        button('flytt opp', UP, 'up', j === 0, { before: titled[j - 1]?.line }),
+        button('flytt ned', DOWN, 'down', j === titled.length - 1, titled[j + 2] ? { before: titled[j + 2].line } : { end: true })))
+  }
   $('list').replaceChildren(...(all.length
-    ? sections.map(s => h('section', {}, s.title && h('h2', {}, s.title),
+    ? sections.map(s => h('section', {}, s.line >= 0 && head(s),
       h('ol', { class: 'rows grouped moving', 'data-group': s.line }, all.filter(a => a.group === s).map(row))))
     : [h('p', { class: 'empty' }, t('tom'))]))
 }
 
 /** Saves the move; when the file changed on disk, nothing is written and the tab shows the file. */
-async function moveTo(tab, from, to, focus) {
-  const { text, line } = moveItem(tab.text, tab.module, from, to)
+async function moveTo(tab, from, to, focus, move = moveItem) {
+  const { text, line } = move(tab.text, tab.module, from, to)
   state.error = ''
   try {
     await invoke('save', { name: tab.file, original: tab.text, text })
@@ -705,6 +719,42 @@ function toggleMoving() {
   $('lock').focus()
 }
 
+// A group's grip: the group follows the pointer among the groups with a heading.
+$('list').addEventListener('pointerdown', e => {
+  const handle = e.target.closest('.group-head .handle')
+  if (!handle) return
+  e.preventDefault()
+  const dragged = handle.closest('section')
+  const from = dragged.nextElementSibling
+  handle.setPointerCapture(e.pointerId)
+  dragged.classList.add('dragging')
+  const move = ev => {
+    scrollNear(ev)
+    const after = [...$('list').children].filter(g => g !== dragged && g.querySelector(':scope > h2')).find(g => {
+      const box = g.getBoundingClientRect()
+      return ev.clientY < box.top + box.height / 2
+    })
+    $('list').insertBefore(dragged, after ?? null)
+  }
+  const end = () => {
+    handle.removeEventListener('pointermove', move)
+    dragged.classList.remove('dragging')
+    const next = dragged.nextElementSibling
+    if (next === from) return
+    const line = g => Number(g.querySelector(':scope > h2').dataset.line)
+    moveTo(current(), line(dragged), next ? { before: line(next) } : { end: true }, 'up', moveGroup)
+  }
+  handle.addEventListener('pointermove', move)
+  handle.addEventListener('pointerup', end, { once: true })
+  handle.addEventListener('pointercancel', end, { once: true })
+})
+
+const scrollNear = ev => {
+  const panel = $('tabpanel').getBoundingClientRect()
+  if (ev.clientY < panel.top + 24) $('tabpanel').scrollTop -= 12
+  else if (ev.clientY > panel.bottom - 24) $('tabpanel').scrollTop += 12
+}
+
 // The grip: the row follows the pointer across the groups, and lands where it is let go.
 $('list').addEventListener('pointerdown', e => {
   const handle = e.target.closest('.moving .handle')
@@ -715,9 +765,7 @@ $('list').addEventListener('pointerdown', e => {
   handle.setPointerCapture(e.pointerId)
   dragged.classList.add('dragging')
   const move = ev => {
-    const panel = $('tabpanel').getBoundingClientRect()
-    if (ev.clientY < panel.top + 24) $('tabpanel').scrollTop -= 12
-    else if (ev.clientY > panel.bottom - 24) $('tabpanel').scrollTop += 12
+    scrollNear(ev)
     const lists = [...$('list').querySelectorAll('.moving')]
     const list = lists.find(l => ev.clientY < l.parentElement.getBoundingClientRect().bottom) ?? lists.at(-1)
     const after = [...list.children].filter(r => r !== dragged).find(r => {
