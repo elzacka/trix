@@ -708,12 +708,20 @@ function toggleMoving() {
   $('lock').focus()
 }
 
-// A group's grip: the group follows the pointer among the groups with a heading.
+// A group's heading: the group follows the pointer among the groups with a heading.
+// They fold to their headings meanwhile, since a group is often taller than the window.
 $('list').addEventListener('pointerdown', e => {
-  const handle = e.target.closest('.group-head .handle')
-  if (!handle) return
-  const dragged = handle.closest('section')
+  const head = e.target.closest('.group-head')
+  if (!head) return
+  const dragged = head.closest('section')
   const from = dragged.nextElementSibling
+  const { scrollTop } = $('tabpanel')
+  const top = head.getBoundingClientRect().top
+  // The heading stays under the pointer: the list keeps its height, and space above fills what scrolling cannot
+  $('list').style.minHeight = `${$('list').offsetHeight}px`
+  $('list').classList.add('folded')
+  $('tabpanel').scrollTop += head.getBoundingClientRect().top - top
+  $('list').style.paddingTop = `${top - head.getBoundingClientRect().top}px`
   const move = ev => {
     scrollNear(ev)
     const after = [...$('list').children].filter(g => g !== dragged && g.querySelector(':scope > h2')).find(g => {
@@ -723,8 +731,13 @@ $('list').addEventListener('pointerdown', e => {
     $('list').insertBefore(dragged, after ?? null)
   }
   drag(dragged, move, () => {
+    $('list').classList.remove('folded')
+    Object.assign($('list').style, { minHeight: '', paddingTop: '' })
     const next = dragged.nextElementSibling
-    if (next === from) return
+    if (next === from) {
+      $('tabpanel').scrollTop = scrollTop
+      return
+    }
     const line = g => Number(g.querySelector(':scope > h2').dataset.line)
     moveTo(current(), line(dragged), next ? { before: line(next) } : { end: true }, moveGroup)
   })
@@ -736,11 +749,10 @@ const scrollNear = ev => {
   else if (ev.clientY > panel.bottom - 24) $('tabpanel').scrollTop += 12
 }
 
-// The grip: the row follows the pointer across the groups, and lands where it is let go.
+// A row: it follows the pointer across the groups, and lands where it is let go.
 $('list').addEventListener('pointerdown', e => {
-  const handle = e.target.closest('.moving .handle')
-  if (!handle) return
-  const dragged = handle.closest('li')
+  const dragged = e.target.closest('.moving > li')
+  if (!dragged) return
   const from = [dragged.parentElement, dragged.nextElementSibling]
   const move = ev => {
     scrollNear(ev)

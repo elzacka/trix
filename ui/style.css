@@ -741,7 +741,14 @@ main:has(#return:not([hidden])) { padding-bottom: 60px; }
 /* A group's heading carries its grip */
 .group-head { display: flex; align-items: center; gap: 6px; margin-left: 9px; margin-right: 9px; }
 
-section.dragging > ol { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: var(--accent); }
+/* Unlocked, a whole row or heading drags; groups fold to their headings while one moves */
+.moving > .row, .group-head { cursor: grab; touch-action: none; }
+
+.dragging, .dragging .handle { cursor: grabbing; }
+
+.folded section > ol { display: none; }
+
+section.dragging > .group-head { color: var(--accent); }
 
 .row.dragging { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: var(--accent); }
 
@@ -758,8 +765,6 @@ section.dragging > ol { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: 
 
 
 .handle { display: inline-flex; padding: 4px 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: grab; touch-action: none; }
-
-.dragging .handle { cursor: grabbing; }
 
 /* Every one-line row as tall as the others */
 .grouped .icon-button { padding: 2px; }
