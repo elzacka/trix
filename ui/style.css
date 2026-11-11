@@ -431,10 +431,14 @@ kbd {
 
 .entry .also { color: var(--muted); font-size: 12px; }
 
-/* `:::` box: closed until opened; the marker in the muted colour, as in «Tilpass» */
+/* `:::` box: closed until opened; a short dash in the muted colour as marker, as in «Tilpass» */
 .box > summary { cursor: pointer; font-weight: 600; }
 
-.box > summary::marker, .box > summary::-webkit-details-marker { color: var(--muted); }
+.box > summary, #setup-body summary { list-style: none; }
+
+.box > summary::-webkit-details-marker, #setup-body summary::-webkit-details-marker { display: none; }
+
+.box > summary::before, #setup-body summary::before { content: "–"; content: "–" / ""; display: inline-block; width: 1.1em; color: var(--muted); }
 
 :is(.body, .guide) .box { margin: 0 0 8px; }
 
@@ -446,7 +450,7 @@ kbd {
 
 .back .box > * + * { margin-top: 6px; }
 
-.back .box > summary::marker, .back .box > summary::-webkit-details-marker { color: inherit; }
+.back .box > summary::before { color: inherit; }
 
 .face summary { pointer-events: auto; }
 
@@ -696,8 +700,6 @@ main:has(#return:not([hidden])) { padding-bottom: 60px; }
 #setup-body details { border-bottom: 1px solid var(--line); }
 
 #setup-body summary { padding: 10px 2px; font-weight: 600; cursor: pointer; }
-
-#setup-body summary::marker, #setup-body summary::-webkit-details-marker { color: var(--muted); }
 
 .setup-section { display: flex; flex-direction: column; gap: 8px; padding: 0 0 14px; }
 
