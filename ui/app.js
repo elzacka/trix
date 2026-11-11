@@ -2,7 +2,7 @@ import {
   parseShortcuts, filterShortcuts, lookupId, lookupShortcuts, comboId, parseEntries, lead, alphabetical, sortShortcuts,
   searchEntries, formatKeys, inline, moveItem, moveGroup, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
 } from './parse.js'
-import { h, svg, grip } from './dom.js'
+import { h, svg, grip, drag } from './dom.js'
 import { importText, importable, replaceContent, IMPORT_TYPES } from './import.js'
 
 const { invoke } = window.__TAURI__.core
@@ -712,11 +712,8 @@ function toggleMoving() {
 $('list').addEventListener('pointerdown', e => {
   const handle = e.target.closest('.group-head .handle')
   if (!handle) return
-  e.preventDefault()
   const dragged = handle.closest('section')
   const from = dragged.nextElementSibling
-  handle.setPointerCapture(e.pointerId)
-  dragged.classList.add('dragging')
   const move = ev => {
     scrollNear(ev)
     const after = [...$('list').children].filter(g => g !== dragged && g.querySelector(':scope > h2')).find(g => {
@@ -725,17 +722,12 @@ $('list').addEventListener('pointerdown', e => {
     })
     $('list').insertBefore(dragged, after ?? null)
   }
-  const end = () => {
-    handle.removeEventListener('pointermove', move)
-    dragged.classList.remove('dragging')
+  drag(dragged, move, () => {
     const next = dragged.nextElementSibling
     if (next === from) return
     const line = g => Number(g.querySelector(':scope > h2').dataset.line)
     moveTo(current(), line(dragged), next ? { before: line(next) } : { end: true }, moveGroup)
-  }
-  handle.addEventListener('pointermove', move)
-  handle.addEventListener('pointerup', end, { once: true })
-  handle.addEventListener('pointercancel', end, { once: true })
+  })
 })
 
 const scrollNear = ev => {
@@ -748,11 +740,8 @@ const scrollNear = ev => {
 $('list').addEventListener('pointerdown', e => {
   const handle = e.target.closest('.moving .handle')
   if (!handle) return
-  e.preventDefault()
   const dragged = handle.closest('li')
   const from = [dragged.parentElement, dragged.nextElementSibling]
-  handle.setPointerCapture(e.pointerId)
-  dragged.classList.add('dragging')
   const move = ev => {
     scrollNear(ev)
     const lists = [...$('list').querySelectorAll('.moving')]
@@ -763,16 +752,11 @@ $('list').addEventListener('pointerdown', e => {
     })
     list.insertBefore(dragged, after ?? null)
   }
-  const end = () => {
-    handle.removeEventListener('pointermove', move)
-    dragged.classList.remove('dragging')
+  drag(dragged, move, () => {
     const next = dragged.nextElementSibling
     if (dragged.parentElement === from[0] && next === from[1]) return
     moveTo(current(), Number(dragged.dataset.line), next ? { before: Number(next.dataset.line) } : { end: Number(dragged.parentElement.dataset.group) })
-  }
-  handle.addEventListener('pointermove', move)
-  handle.addEventListener('pointerup', end, { once: true })
-  handle.addEventListener('pointercancel', end, { once: true })
+  })
 })
 
 // Editor

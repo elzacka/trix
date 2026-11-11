@@ -4,7 +4,7 @@ import {
   parseSetup, formatSetup, setupHeader, fill, MODULES, MENU, ICONS, PNG_ONLY, TEXTS, WINDOW, FONT_SIZE, FONT_PATTERN, OPTIONS,
   DEFAULT_OPTIONS, TOKENS, CARD_COUNT, contentName, iconName,
 } from './parse.js'
-import { h, svg, grip } from './dom.js'
+import { h, svg, grip, drag } from './dom.js'
 
 const { invoke } = window.__TAURI__.core
 const { listen, emitTo } = window.__TAURI__.event
@@ -148,10 +148,7 @@ function rows(items, row, apply) {
   list.addEventListener('pointerdown', e => {
     const handle = e.target.closest('.handle')
     if (!handle) return
-    e.preventDefault()
     const dragged = handle.closest('li')
-    handle.setPointerCapture(e.pointerId)
-    dragged.classList.add('dragging')
     const move = ev => {
       const after = [...list.children].filter(r => r !== dragged).find(r => {
         const box = r.getBoundingClientRect()
@@ -159,15 +156,10 @@ function rows(items, row, apply) {
       })
       list.insertBefore(dragged, after ?? null)
     }
-    const end = () => {
-      handle.removeEventListener('pointermove', move)
-      dragged.classList.remove('dragging')
+    drag(dragged, move, () => {
       const order = [...list.children].map(r => Number(r.dataset.index))
       if (order.some((n, i) => n !== i)) apply(order.map(n => items[n]))
-    }
-    handle.addEventListener('pointermove', move)
-    handle.addEventListener('pointerup', end, { once: true })
-    handle.addEventListener('pointercancel', end, { once: true })
+    })
   })
   return list
 }
