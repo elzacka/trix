@@ -431,14 +431,14 @@ kbd {
 
 .entry .also { color: var(--muted); font-size: 12px; }
 
-/* `:::` box: closed until opened; a short dash in the muted colour as marker, as in «Tilpass» */
+/* `:::` box: closed until opened; the bold title alone marks it */
 .box > summary { cursor: pointer; font-weight: 600; }
 
 .box > summary, #setup-body summary { list-style: none; }
 
 .box > summary::-webkit-details-marker, #setup-body summary::-webkit-details-marker { display: none; }
 
-.box > summary::before, #setup-body summary::before { content: "–"; content: "–" / ""; display: inline-block; width: 1.1em; color: var(--muted); }
+#setup-body summary::before { content: "–"; content: "–" / ""; display: inline-block; width: 1.1em; color: var(--muted); }
 
 :is(.body, .guide) .box { margin: 0 0 8px; }
 
@@ -449,8 +449,6 @@ kbd {
 .card > .box > .shortcut { border-top: 1px solid var(--line-soft); }
 
 .back .box > * + * { margin-top: 6px; }
-
-.back .box > summary::before { color: inherit; }
 
 .face summary { pointer-events: auto; }
 
@@ -740,7 +738,7 @@ main:has(#return:not([hidden])) { padding-bottom: 60px; }
   border-radius: 10px;
 }
 
-/* A group's heading carries its grip and arrows */
+/* A group's heading carries its grip */
 .group-head { display: flex; align-items: center; gap: 6px; margin-left: 9px; margin-right: 9px; }
 
 section.dragging > ol { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: var(--accent); }
@@ -758,12 +756,13 @@ section.dragging > ol { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: 
 
 .grouped .handle { padding: 0; }
 
-/* Every one-line row as tall as the others */
-.grouped .icon-button { padding: 2px; }
 
-.handle { display: inline-flex; padding: 4px 0; color: var(--muted); cursor: grab; touch-action: none; }
+.handle { display: inline-flex; padding: 4px 0; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: grab; touch-action: none; }
 
 .dragging .handle { cursor: grabbing; }
+
+/* Every one-line row as tall as the others */
+.grouped .icon-button { padding: 2px; }
 
 .row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 
@@ -771,14 +770,8 @@ section.dragging > ol { box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); border-color: 
 
 .row-line > input { flex: 1; }
 
-.row-buttons { display: flex; }
-
-/* Grip and arrows centred on the first line of fields */
-.rows:not(.grouped) > .row > :is(.handle, .row-buttons) { align-items: center; min-height: calc(1.45em + 12px); padding: 0; }
-
-.row-buttons .icon-button { padding: 2px; }
-
-.row-buttons .icon-button:disabled { visibility: hidden; }
+/* Grip centred on the first line of fields */
+.rows:not(.grouped) > .row > .handle { align-items: center; min-height: calc(1.45em + 12px); padding: 0; }
 
 .checks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 

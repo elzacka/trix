@@ -715,8 +715,7 @@ export const TEXTS = {
   'a–å': 'Sorter A–Å',
   'filrekkefølge': 'Rekkefølgen i fila',
   'flytt': 'Flytt innhold',
-  'flytt opp': 'Flytt opp',
-  'flytt ned': 'Flytt ned',
+  'grep': 'Flytt',
   'ikke flyttet': 'Fila er endret utenfor {navn}. Flytt på nytt.',
   'visning': 'Visning',
   'innhold': 'Importer/Eksporter',
@@ -757,8 +756,8 @@ const key = text => text.trim().toLocaleLowerCase('nb').replace(/^a-å$/, 'a–�
 /** Older names for a section, a menu item and a text, still read. */
 const RENAMED = { visninger: 'moduler', kildedata: 'innhold' }
 
-/** An icon and a text the app has dropped; every setup from before names them, so they read without a warning. */
-const RETIRED = new Set(['til toppen'])
+/** Icons and texts the app has dropped; every setup from before names them, so they read without a warning. */
+const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned'])
 
 /** Texts as an older setup wrote their defaults; they read as today's. */
 const OLDER_TEXTS = { innhold: 'Innhold {fane}', rediger: 'Se og endre i fila', oppsett: 'Tilpass' }

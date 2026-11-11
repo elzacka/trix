@@ -2,9 +2,10 @@
 
 ## Unreleased
 
-- Every module: option `flytt` («Flytt med dra og slipp» in «Tilpass») shows a lock in the bar; unlocked, the tab's items move by dragging or with the arrows, within and between groups, and a group with its heading as a whole, each move saved to the file at once. User guide: «Bruk»
+- «Tilpass»: Sections marked with a short dash; modules and menu items move by dragging the grip, or with the arrow keys on it
+- Every module: option `flytt` («Flytt med dra og slipp» in «Tilpass») shows a lock in the bar; unlocked, the tab's items move by dragging, or with the arrow keys on the grip, within and between groups, and a group with its heading as a whole, each move saved to the file at once. User guide: «Bruk»
 - Oppslag: A line `Engelsk: …` (also `**Engelsk:** …`) shows under «Også» in the same small grey text, and search finds it like an alias (text `engelsk`)
-- Every module: `::: Tittel` … `:::` folds content under the title, closed until opened, marked with a short dash as the sections in «Tilpass»; open while searching and when a link lands inside. User guide: «Innhold i en lukket boks»
+- Every module: `::: Tittel` … `:::` folds content under the title, closed until opened, its bold title the only mark; open while searching and when a link lands inside. User guide: «Innhold i en lukket boks»
 
 ## 3.1.0 - 2026-11-10
 

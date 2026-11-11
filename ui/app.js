@@ -2,7 +2,7 @@ import {
   parseShortcuts, filterShortcuts, lookupId, lookupShortcuts, comboId, parseEntries, lead, alphabetical, sortShortcuts,
   searchEntries, formatKeys, inline, moveItem, moveGroup, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
 } from './parse.js'
-import { h, svg, GRIP, UP, DOWN } from './dom.js'
+import { h, svg, grip } from './dom.js'
 import { importText, importable, replaceContent, IMPORT_TYPES } from './import.js'
 
 const { invoke } = window.__TAURI__.core
@@ -668,29 +668,19 @@ function renderMoving(tab) {
   let k = 0
   const row = ({ item }) => {
     const i = k++
-    const button = (name, paths, cls, disabled, to) => h('button', {
-      class: `icon-button ${cls}`, 'aria-label': t(name), title: t(name), disabled, onclick: () => moveTo(tab, item.line, to(i), cls),
-    }, svg(paths))
+    const to = (edge, place) => (edge ? null : () => moveTo(tab, item.line, place(i)))
     return h('li', { class: 'row', 'data-line': item.line },
-      h('span', { class: 'handle' }, svg(GRIP)),
-      h('span', { class: 'row-main' }, plain(item.title)),
-      h('span', { class: 'row-buttons' },
-        button('flytt opp', UP, 'up', i === 0, upTo),
-        button('flytt ned', DOWN, 'down', i === all.length - 1, downTo)))
+      grip(t('grep'), to(i === 0, upTo), to(i === all.length - 1, downTo)),
+      h('span', { class: 'row-main' }, plain(item.title)))
   }
   // Groups with a heading move as a whole; items without one stay above them, where the parsers read them.
   const titled = sections.filter(s => s.line >= 0)
   const head = s => {
     const j = titled.indexOf(s)
-    const button = (name, paths, cls, disabled, to) => h('button', {
-      class: `icon-button ${cls}`, 'aria-label': t(name), title: t(name), disabled, onclick: () => moveTo(tab, s.line, to, cls, moveGroup),
-    }, svg(paths))
+    const to = (edge, place) => (edge ? null : () => moveTo(tab, s.line, place, moveGroup))
     return h('h2', { class: 'group-head', 'data-line': s.line },
-      h('span', { class: 'handle' }, svg(GRIP)),
-      h('span', { class: 'row-main' }, s.title),
-      h('span', { class: 'row-buttons' },
-        button('flytt opp', UP, 'up', j === 0, { before: titled[j - 1]?.line }),
-        button('flytt ned', DOWN, 'down', j === titled.length - 1, titled[j + 2] ? { before: titled[j + 2].line } : { end: true })))
+      grip(t('grep'), to(j === 0, { before: titled[j - 1]?.line }), to(j === titled.length - 1, titled[j + 2] ? { before: titled[j + 2].line } : { end: true })),
+      h('span', { class: 'row-main' }, s.title))
   }
   $('list').replaceChildren(...(all.length
     ? sections.map(s => h('section', {}, s.line >= 0 && head(s),
@@ -699,7 +689,7 @@ function renderMoving(tab) {
 }
 
 /** Saves the move; when the file changed on disk, nothing is written and the tab shows the file. */
-async function moveTo(tab, from, to, focus, move = moveItem) {
+async function moveTo(tab, from, to, move = moveItem) {
   const { text, line } = move(tab.text, tab.module, from, to)
   state.error = ''
   try {
@@ -709,8 +699,7 @@ async function moveTo(tab, from, to, focus, move = moveItem) {
     return fail(error === 'changed' ? t('ikke flyttet') : String(error))
   }
   await load()
-  const moved = $('list').querySelector(`[data-line="${line}"]`)
-  ;(moved?.querySelector(`.${focus}:not(:disabled)`) ?? moved?.querySelector('button:not(:disabled)'))?.focus()
+  $('list').querySelector(`[data-line="${line}"] .handle`)?.focus()
 }
 
 function toggleMoving() {
@@ -742,7 +731,7 @@ $('list').addEventListener('pointerdown', e => {
     const next = dragged.nextElementSibling
     if (next === from) return
     const line = g => Number(g.querySelector(':scope > h2').dataset.line)
-    moveTo(current(), line(dragged), next ? { before: line(next) } : { end: true }, 'up', moveGroup)
+    moveTo(current(), line(dragged), next ? { before: line(next) } : { end: true }, moveGroup)
   }
   handle.addEventListener('pointermove', move)
   handle.addEventListener('pointerup', end, { once: true })

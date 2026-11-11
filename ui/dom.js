@@ -20,8 +20,16 @@ export function svg(paths) {
   return el
 }
 
-/** Rows that move: the grip to drag and the buttons beside it. */
-export const GRIP = ['M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+const GRIP = ['M8 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
   'M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M14 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M14 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0']
-export const UP = ['M12 5l0 14', 'M18 11l-6 -6', 'M6 11l6 -6']
-export const DOWN = ['M12 5l0 14', 'M18 13l-6 6', 'M6 13l6 6']
+
+/** The grip of a row that moves: dragged by the pointer, or moved with the arrow keys; `up`, `down` null at an end. */
+export const grip = (label, up, down) => h('button', {
+  type: 'button', class: 'handle', 'aria-label': label, 'aria-keyshortcuts': 'ArrowUp ArrowDown',
+  onkeydown: e => {
+    const keys = { ArrowUp: up, ArrowDown: down }
+    if (!(e.key in keys) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    e.preventDefault()
+    keys[e.key]?.()
+  },
+}, svg(GRIP))

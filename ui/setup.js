@@ -4,7 +4,7 @@ import {
   parseSetup, formatSetup, setupHeader, fill, MODULES, MENU, ICONS, PNG_ONLY, TEXTS, WINDOW, FONT_SIZE, FONT_PATTERN, OPTIONS,
   DEFAULT_OPTIONS, TOKENS, CARD_COUNT, contentName, iconName,
 } from './parse.js'
-import { h, svg, GRIP, UP, DOWN } from './dom.js'
+import { h, svg, grip } from './dom.js'
 
 const { invoke } = window.__TAURI__.core
 const { listen, emitTo } = window.__TAURI__.event
@@ -135,14 +135,16 @@ function iconButton(label, paths, onclick, disabled) {
   return h('button', { class: 'icon-button', 'aria-label': label, title: label, onclick, disabled }, svg(paths))
 }
 
-/** Rows that move by dragging the grip or with the buttons beside them. */
+/** Rows that move by dragging the grip, or with the arrow keys on it; the grip keeps focus. */
 function rows(items, row, apply) {
+  const to = (i, j) => items[j] && (() => {
+    const at = [...document.querySelectorAll('.rows')].indexOf(list)
+    apply(swap(items, i, j))
+    document.querySelectorAll('.rows')[at]?.children[j]?.querySelector('.handle')?.focus()
+  })
   const list = h('ol', { class: 'rows' }, items.map((item, i) => h('li', { class: 'row', 'data-index': i },
-    h('span', { class: 'handle' }, svg(GRIP)),
-    h('div', { class: 'row-main' }, row(item, i)),
-    h('div', { class: 'row-buttons' },
-      iconButton('Flytt opp', UP, () => apply(swap(items, i, i - 1)), i === 0),
-      iconButton('Flytt ned', DOWN, () => apply(swap(items, i, i + 1)), i === items.length - 1)))))
+    grip('Flytt', to(i, i - 1), to(i, i + 1)),
+    h('div', { class: 'row-main' }, row(item, i)))))
   list.addEventListener('pointerdown', e => {
     const handle = e.target.closest('.handle')
     if (!handle) return

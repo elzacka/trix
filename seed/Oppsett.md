@@ -21,7 +21,7 @@ En seksjon du sletter, får standardverdiene tilbake.
   - system: Viser også maskinens egne hurtigtaster (hurtigtaster)
   - emneknagger: Trykk på en #emneknagg for å se alt med samme emne (oppslag, kort, steg)
   - a–å: Sorterer alfabetisk når appen starter
-  - flytt: Viser en lås øverst i appen. Lås den opp for å flytte innholdet i fanen. Dra det dit du vil ha det, eller bruk pilene.
+  - flytt: Viser en lås øverst i appen. Lås den opp for å flytte innholdet i fanen. Dra det dit du vil ha det, eller velg grepet og bruk piltastene.
   - 3 i bredden, 2 i høyden: Antall kort ved siden av og under hverandre, 1–6. Kortene deler plassen i fanen, og et kort med mye tekst blir høyere. Uten tall viser appen så mange kort i bredden som det er plass til (kort)
 - Tekst i søkefeltet: Står i feltet før du skriver. Uten tekst: «søk» under Tekster.
 - Eksempel: - Telefonliste | oppslag | Telefonliste.md | søk | Søk etter navn eller nummer
@@ -135,8 +135,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 - a–å | Sorter A–Å
 - filrekkefølge | Rekkefølgen i fila
 - flytt | Flytt innhold
-- flytt opp | Flytt opp
-- flytt ned | Flytt ned
+- grep | Flytt
 - ikke flyttet | Fila er endret utenfor {navn}. Flytt på nytt.
 - visning | Visning
 - innhold | Importer/Eksporter
