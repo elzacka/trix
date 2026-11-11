@@ -31,6 +31,8 @@ ln -s /Applications "$STAGE/Apper"
 mkdir "$STAGE/.background"
 ditto assets/dmg-background.tiff "$STAGE/.background/background.tiff"
 RW="$STAGE.dmg"
+# Finder finds the volume by name: an earlier image of this version, still mounted, takes the layout. The build replaces it
+[ -d "/Volumes/Trix $VERSION" ] && hdiutil detach "/Volumes/Trix $VERSION"
 hdiutil create -volname "Trix $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDRW -ov "$RW"
 MOUNT=$(hdiutil attach -readwrite -noverify -noautoopen "$RW" | sed -n 's|.*\(/Volumes/.*\)$|\1|p')
 # Finder writes the window's layout to .DS_Store in the image. HFS+, the picture on the volume and set last,
