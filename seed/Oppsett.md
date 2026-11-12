@@ -20,14 +20,14 @@ En seksjon du sletter, får standardverdiene tilbake.
   - tasteoppslag: Slår opp en hurtigtast du trykker eller skriver, og viser knappen med tastaturet i søkefeltet (hurtigtaster)
   - system: Viser også maskinens egne hurtigtaster (hurtigtaster)
   - emneknagger: Trykk på en #emneknagg for å se alt med samme emne (oppslag, kort, steg)
-  - a–å: Sorterer alfabetisk når appen starter
+  - a–å: Sorterer alfabetisk. Uten valget står innholdet i samme rekkefølge som i fila.
   - flytt: Viser en knapp med to piler øverst i appen. Trykk på den for å låse opp og flytte innholdet i fanen. Dra det dit du vil ha det, eller velg grepet og bruk piltastene.
   - 3 i bredden, 2 i høyden: Antall kort ved siden av og under hverandre, 1–6. Kortene deler plassen i fanen, og et kort med mye tekst blir høyere. Uten tall viser appen så mange kort i bredden som det er plass til (kort)
 - Tekst i søkefeltet: Står i feltet før du skriver. Uten tekst: «søk» under Tekster.
 - Eksempel: - Telefonliste | oppslag | Telefonliste.md | søk | Søk etter navn eller nummer
 
 ## Meny
-- Valgene i menyen, i rekkefølge: visning, innhold, rediger, åpne mappe, oppsett, hurtigåpner, brukerveiledning, avslutt, versjon
+- Valgene i menyen, i rekkefølge: innhold, rediger, åpne mappe, oppsett, brukerveiledning, avslutt, versjon
 - ---: Skillelinje
 - Slett en linje for å skjule valget.
 
@@ -47,7 +47,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 
 ## Ikoner
 - Navn | fil: Et .svg- eller .png-bilde i samme mappe som denne fila
-- Navn: logo, app, menylinje, meny, søk, tøm, tasteoppslag, tilbake, valgt, undermeny, fjern, snu, lås, lås opp
+- Navn: logo, app, menylinje, meny, søk, tøm, tasteoppslag, tilbake, undermeny, fjern, snu, lås, lås opp
 - Ikonene i appen får tekstfargen. Det er bare formen i bildet som teller.
 - logo: Vises i sine egne farger.
 - app: Ikonet på vinduet og oppgavelinjen i Windows, bare .png.
@@ -67,13 +67,11 @@ En seksjon du sletter, får standardverdiene tilbake.
 
 ## Meny
 
-- visning
 - innhold
 - ---
 - rediger
 - åpne mappe
 - oppsett
-- hurtigåpner
 - ---
 - brukerveiledning
 - avslutt
@@ -94,7 +92,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 - bakside | #00466a | #7598ad
 - på bakside | #ffffff | #0b1218
 - lenke på bakside | #8fd0ff | #001f66
-- mine hurtigtaster | #eff7f1 | #1d2520
+- mine hurtigtaster | #e8eef2 | #262c33
 - maskinens hurtigtaster | #f2f6f8 | #1f242a
 
 ## Skrift
@@ -133,13 +131,9 @@ En seksjon du sletter, får standardverdiene tilbake.
 - bli her | Bli her
 - mine hurtigtaster | Mine hurtigtaster
 - systemets hurtigtaster | Hurtigtaster i {system}
-- begge | Begge
-- a–å | Sorter A–Å
-- filrekkefølge | Rekkefølgen i fila
 - flytt | Flytt innhold
 - grep | Flytt
 - ikke flyttet | Fila er endret utenfor {navn}. Flytt på nytt.
-- visning | Visning
 - innhold | Importer/Eksporter
 - rediger | Endre innhold i {fane}
 - eksporter | Eksporter
@@ -147,12 +141,9 @@ En seksjon du sletter, får standardverdiene tilbake.
 - åpne mappe | Åpne datamappen
 - oppsett | Tilpass appen
 - brukerveiledning | Brukerveiledning
-- velg hurtigåpner | Velg hurtigåpner
-- endre hurtigåpner | Endre hurtigåpner
-- ny hurtigtast | Trykk ny hurtigtast …
 - åpner | Åpner {navn}
 - åpne | Åpne {navn}
-- avslutt | Avslutt {navn}
+- avslutt | Avslutt
 - avbryt | Avbryt
 - forkast | Forkast endringene
 - lagre | Lagre

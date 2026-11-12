@@ -36,7 +36,6 @@ const state = {
   /** The file in the editor: { name, original }. */
   editing: null,
   discarding: false,
-  recording: false,
   capturing: false,
   problems: [],
   error: '',
@@ -119,6 +118,13 @@ async function loadIcons(setup, problems) {
   }
 }
 
+const startOrder = v => (v.options.includes('a–å') ? 'az' : 'file')
+
+/** Read only when shown: on a Mac this reads the system's settings. */
+async function loadSystem() {
+  if (state.view !== 'mine' && !state.system && state.modules.some(v => has(v, 'system'))) state.system = await invoke('system_list')
+}
+
 async function load() {
   const problems = []
   try {
@@ -141,7 +147,7 @@ async function load() {
         ...v,
         text,
         query: kept?.query ?? '',
-        order: kept?.order ?? (v.options.includes('a–å') ? 'az' : 'file'),
+        order: kept && kept.options.includes('a–å') === v.options.includes('a–å') ? kept.order : startOrder(v),
         tags: kept?.tags ?? [],
         open: kept?.open ?? null,
         reading: kept?.reading ?? null,
@@ -150,14 +156,7 @@ async function load() {
     if (state.tab >= state.modules.length) state.tab = 0
     problems.push(...linkProblems(state.modules))
     state.system = ''
-    // Read only when shown: on a Mac this reads the system's settings.
-    if (state.view !== 'mine' && state.modules.some(v => has(v, 'system'))) {
-      try {
-        state.system = await invoke('system_list')
-      } catch (error) {
-        problems.push(String(error))
-      }
-    }
+    await loadSystem().catch(error => problems.push(String(error)))
     if (loaded.hotkeyTaken) problems.push(t('opptatt', { taster: hotkeyName() }))
     problems.push(...applySetup())
     await loadIcons(state.setup, problems)
@@ -267,18 +266,11 @@ function render() {
   $('error').hidden = !problems.length
   // A live region: a new node is read out again, so only on a change.
   if ($('error').textContent !== problems.join('')) $('error').replaceChildren(...problems.map(p => h('p', {}, p)))
-  $('system-name').textContent = systemName()
-  $('sources').hidden = !has(tab, 'system')
-  for (const id of ['view-label', 'content-label', 'edit-file', 'reveal-file']) $(id).closest('[data-item]').classList.toggle('unused', !tab)
-  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-checked', b.dataset.view === state.view))
-  document.querySelectorAll('[data-order]').forEach(b => b.setAttribute('aria-checked', b.dataset.order === tab?.order))
-  $('view-label').textContent = t('visning')
+  for (const id of ['content-label', 'edit-file', 'reveal-file']) $(id).closest('[data-item]').classList.toggle('unused', !tab)
   $('content-label').textContent = t('innhold', { fane: tab?.name ?? '' })
   $('edit-file').textContent = t('rediger', { fane: tab?.name ?? '' })
   $('quit').textContent = t('avslutt')
   $('version').textContent = `v${state.version} | elzacka`
-  $('hotkey').replaceChildren(...(state.recording ? [t('ny hurtigtast')]
-    : [state.hotkey ? t('endre hurtigåpner') : t('velg hurtigåpner'), state.hotkey && h('span', { class: 'menu-keys' }, hotkeyName())].filter(Boolean)))
   $('tools').replaceChildren()
   $('status').textContent = ''
   renderReturn()
@@ -417,7 +409,7 @@ async function followContent(link, href) {
   if (at < 0) return
   state.trail.push(here(link))
   // The user's own shortcuts must show; «Tilbake til …» sets the view back.
-  if (state.view === 'system' && state.modules[at].module === 'hurtigtaster' && has(state.modules[at], 'system')) await setView('begge')
+  if (state.view === 'system' && state.modules[at].module === 'hurtigtaster' && has(state.modules[at], 'system')) await setView('begge').then(error => error && fail(error))
   const tab = state.modules[at]
   const found = (anchor && findAnchor(tab.text, tab.module, anchor, state.os)) || {}
   Object.assign(tab, { query: '', tags: [], open: null, reading: null })
@@ -452,7 +444,7 @@ async function goBack() {
   const from = state.trail.pop()
   // A second click while the first waits for the view.
   if (!from) return
-  if (from.view !== state.view) await setView(from.view)
+  if (from.view !== state.view) await setView(from.view).then(error => error && fail(error))
   for (const tab of state.modules) Object.assign(tab, from.tabs.get(tab.file))
   const at = state.modules.findIndex(tab => tab.file === from.file)
   if (at >= 0) state.tab = at
@@ -806,7 +798,7 @@ own.listen('preview', async ({ payload: setup }) => {
   state.setupOpen = true
   state.setup = setup
   const loaded = new Map(state.modules.map(v => [v.file, v]))
-  state.modules = setup.modules.map(v => ({ text: '', query: '', order: 'file', tags: [], open: null, reading: null, ...loaded.get(v.file), ...v }))
+  state.modules = setup.modules.map(v => ({ text: '', query: '', tags: [], open: null, reading: null, ...loaded.get(v.file), ...v, order: startOrder(v) }))
   if (state.tab >= state.modules.length) state.tab = 0
   const problems = applySetup()
   await loadIcons(setup, problems)
@@ -857,13 +849,12 @@ async function saveEdit() {
   }
 }
 
-// Menu and hotkey
+// Menu, view and hotkey
 
 function closeMenu() {
   $('menu').hidden = true
   $('more').setAttribute('aria-expanded', 'false')
   document.querySelectorAll('.submenu-toggle').forEach(b => setSubmenu(b, false))
-  state.recording = false
 }
 
 function setSubmenu(toggle, open) {
@@ -888,16 +879,33 @@ function fail(message) {
   render()
 }
 
+/** The view and the hotkey belong to the device; «Tilpass» sets them through the main window, which shows them. */
 async function setView(view) {
-  closeMenu()
-  state.error = ''
   try {
     await invoke('set_view', { view })
+    state.view = view
+    await loadSystem()
   } catch (error) {
-    return fail(String(error))
+    return String(error)
   }
-  await load()
+  render()
 }
+
+async function setHotkey(hotkey) {
+  try {
+    await invoke('set_hotkey', { hotkey })
+    state.hotkey = hotkey
+  } catch {
+    return t('kan ikke bruke', { taster: formatKeys(hotkey, state.os)[0] })
+  }
+  render()
+}
+
+const sendDevice = error => emitTo('tilpass', 'device', { os: state.os, hotkey: hotkeyName(), view: state.view, error })
+
+own.listen('device-wanted', () => sendDevice())
+own.listen('set-view', async ({ payload }) => sendDevice(await setView(payload)))
+own.listen('set-hotkey', async ({ payload }) => sendDevice(await setHotkey(payload)))
 
 async function exportList() {
   closeMenu()
@@ -1016,28 +1024,6 @@ function captureKey(e) {
   $('query').focus()
 }
 
-function recordHotkey(e) {
-  e.preventDefault()
-  if (e.key === 'Escape') return closeMenu()
-  if (e.key === 'Backspace' && !e.metaKey && !e.ctrlKey && !e.altKey) return setHotkey('')
-  if (MODIFIERS.includes(e.key) || !(e.metaKey || e.ctrlKey)) return
-  const parts = [e.metaKey && (state.os === 'mac' ? 'Command' : 'Super'), e.ctrlKey && 'Control', e.altKey && 'Alt', e.shiftKey && 'Shift', e.code]
-  setHotkey(parts.filter(Boolean).join('+'))
-}
-
-async function setHotkey(hotkey) {
-  try {
-    await invoke('set_hotkey', { hotkey })
-    state.hotkey = hotkey
-    state.error = ''
-  } catch {
-    closeMenu()
-    return fail(t('kan ikke bruke', { taster: formatKeys(hotkey, state.os)[0] }))
-  }
-  closeMenu()
-  render()
-}
-
 // Events
 
 $('query').addEventListener('input', e => {
@@ -1050,9 +1036,8 @@ $('clear').addEventListener('click', clearAll)
 $('capture').addEventListener('click', startCapture)
 $('lock').addEventListener('click', toggleMoving)
 $('more').addEventListener('click', toggleMenu)
+$('more').addEventListener('blur', () => $('more').classList.remove('quiet'))
 document.querySelectorAll('.submenu-toggle').forEach(b => b.addEventListener('click', () => setSubmenu(b, b.getAttribute('aria-expanded') !== 'true')))
-document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)))
-document.querySelectorAll('[data-order]').forEach(b => b.addEventListener('click', () => { current().order = b.dataset.order; closeMenu(); render() }))
 $('edit-file').addEventListener('click', () => editContent())
 $('edit-setup').addEventListener('click', editSetup)
 $('import').addEventListener('click', chooseImport)
@@ -1061,7 +1046,6 @@ $('import-file').addEventListener('change',e => { if (e.target.files[0]) readImp
 $('import-dialog').addEventListener('close', finishImport)
 $('export').addEventListener('click', exportList)
 $('reveal-file').addEventListener('click', () => { closeMenu(); invoke('reveal_file', { name: current().file }) })
-$('hotkey').addEventListener('click', () => { state.recording = true; render() })
 $('user-guide-item').addEventListener('click', openUserGuide)
 $('return-back').prepend(backIcon())
 $('return-back').addEventListener('click', goBack)
@@ -1090,7 +1074,6 @@ document.addEventListener('keydown', e => {
   if ($('import-dialog').open) return
   const mod = state.os === 'mac' ? e.metaKey : e.ctrlKey
   const tab = current()
-  if (state.recording) return recordHotkey(e)
   if (state.capturing) return captureKey(e)
   if (state.editing) {
     if (mod && e.key.toLowerCase() === 's') { e.preventDefault(); saveEdit() }
@@ -1104,7 +1087,12 @@ document.addEventListener('keydown', e => {
   else if (mod && e.key.toLowerCase() === 'f') { e.preventDefault(); if (!$('search').hidden) $('query').select() }
   else if (e.key === 'Escape') {
     e.preventDefault()
-    if (!$('menu').hidden) { closeMenu(); $('more').focus() }
+    if (!$('menu').hidden) {
+      closeMenu()
+      // Back on the button that opened the menu, without a ring: the user knows where focus is.
+      $('more').classList.add('quiet')
+      $('more').focus()
+    }
     else if (state.moving) toggleMoving()
     else if (state.trail.length) goBack()
     else if (tab?.reading != null) closeGuide(tab)

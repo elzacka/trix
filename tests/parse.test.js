@@ -284,16 +284,22 @@ test('setup: the older names Visninger, kildedata and {visning} still read', () 
 test('setup: a menu that names none of the added items gets them before oppsett and avslutt, where it has them', () => {
   const menu = items => parseSetup(`## Meny\n${items.map(i => `- ${i}`).join('\n')}`).menu
   assert.deepEqual(menu(['innhold', '---', 'oppsett', 'hurtigåpner', '---', 'avslutt', 'versjon']),
-    ['innhold', '---', 'rediger', 'åpne mappe', 'oppsett', 'hurtigåpner', '---', 'brukerveiledning', 'avslutt', 'versjon'])
+    ['innhold', '---', 'rediger', 'åpne mappe', 'oppsett', '---', 'brukerveiledning', 'avslutt', 'versjon'])
   assert.deepEqual(menu(['innhold', 'avslutt']), ['innhold', 'brukerveiledning', 'avslutt'])
   assert.deepEqual(menu(['oppsett', 'brukerveiledning']), ['oppsett', 'brukerveiledning'])
   // «Tilpass» with all three off: its file names every text
   assert.deepEqual(parseSetup('## Meny\n- oppsett\n- avslutt\n## Tekster\n- brukerveiledning | Hjelp').menu, ['oppsett', 'avslutt'])
 })
 
+test('setup: menu items, texts and icons the app has dropped read without a warning, and saving drops them', () => {
+  const setup = parseSetup('## Meny\n- visning\n- innhold\n- hurtigåpner\n## Ikoner\n- valgt | v.svg\n## Tekster\n- visning | Vis\n- a–å | A til Å\n- endre hurtigåpner | Endre')
+  assert.deepEqual([setup.menu, setup.icons, setup.problems], [['innhold'], {}, []])
+  assert.doesNotMatch(formatSetup(setup, '# Oppsett'), /visning|hurtigåpner|valgt|a–å/)
+})
+
 test('setup: an older default text reads as today\'s', () => {
-  const setup = parseSetup('## Tekster\n- innhold | Innhold {fane}\n- rediger | Se og endre i fila\n- oppsett | Tilpass\n- tom | Ingenting')
-  assert.deepEqual([setup.texts.innhold, setup.texts.rediger, setup.texts.oppsett, setup.texts.tom], [TEXTS.innhold, TEXTS.rediger, TEXTS.oppsett, 'Ingenting'])
+  const setup = parseSetup('## Tekster\n- innhold | Innhold {fane}\n- rediger | Se og endre i fila\n- oppsett | Tilpass\n- avslutt | Avslutt {navn}\n- tom | Ingenting')
+  assert.deepEqual([setup.texts.innhold, setup.texts.rediger, setup.texts.oppsett, setup.texts.avslutt, setup.texts.tom], [TEXTS.innhold, TEXTS.rediger, TEXTS.oppsett, TEXTS.avslutt, 'Ingenting'])
 })
 
 const guide = read('../BRUKERVEILEDNING.md')

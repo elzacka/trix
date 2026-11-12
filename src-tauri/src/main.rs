@@ -748,7 +748,7 @@ fn main() {
             let _ = register(app.handle(), &current_hotkey());
 
             let open = MenuItem::with_id(app, "open", "Åpne Trix", true, None::<&str>)?;
-            let quit = MenuItem::with_id(app, "quit", "Avslutt Trix", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Avslutt", true, None::<&str>)?;
             TrayIconBuilder::with_id("tray")
                 .icon(default_tray_icon(app.handle()))
                 .icon_as_template(cfg!(target_os = "macos"))

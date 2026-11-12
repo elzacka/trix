@@ -20,19 +20,6 @@
         <svg data-icon="meny" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg>
       </button>
       <div id="menu" role="menu" hidden>
-        <div data-item="visning" role="none">
-          <button role="menuitem" class="submenu-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="view-menu"><span id="view-label"></span><svg data-icon="undermeny" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
-          <div id="view-menu" class="submenu" role="menu" aria-labelledby="view-label" hidden>
-            <div id="sources" role="group">
-              <button role="menuitemradio" data-view="mine" aria-checked="false"><svg data-icon="valgt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-text="mine hurtigtaster"></span></button>
-              <button role="menuitemradio" data-view="system" aria-checked="false"><svg data-icon="valgt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span id="system-name"></span></button>
-              <button role="menuitemradio" data-view="begge" aria-checked="false"><svg data-icon="valgt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-text="begge"></span></button>
-              <hr>
-            </div>
-            <button role="menuitemradio" data-order="az" aria-checked="false"><svg data-icon="valgt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-text="a–å"></span></button>
-            <button role="menuitemradio" data-order="file" aria-checked="false"><svg data-icon="valgt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg><span data-text="filrekkefølge"></span></button>
-          </div>
-        </div>
         <div data-item="innhold" role="none">
           <button role="menuitem" class="submenu-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="content-menu"><span id="content-label"></span><svg data-icon="undermeny" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
           <div id="content-menu" class="submenu" role="menu" aria-labelledby="content-label" hidden>
@@ -43,7 +30,6 @@
         <button data-item="rediger" role="menuitem" id="edit-file"></button>
         <button data-item="åpne mappe" role="menuitem" id="reveal-file" data-text="åpne mappe"></button>
         <button data-item="oppsett" role="menuitem" id="edit-setup" data-text="oppsett"></button>
-        <button data-item="hurtigåpner" role="menuitem" id="hotkey"></button>
         <button data-item="brukerveiledning" role="menuitem" id="user-guide-item" data-text="brukerveiledning"></button>
         <button data-item="avslutt" role="menuitem" id="quit"></button>
         <div data-item="versjon" role="menuitem" aria-disabled="true" id="version"></div>

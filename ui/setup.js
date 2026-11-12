@@ -15,9 +15,10 @@ const $ = id => document.getElementById(id)
 const MODULE_NAMES = { hurtigtaster: 'Hurtigtaster', oppslag: 'Oppslag', kort: 'Kort', steg: 'Steg' }
 const OPTION_NAMES = {
   'søk': 'Søkefelt', tasteoppslag: 'Slå opp hurtigtaster', system: 'Maskinens egne hurtigtaster', emneknagger: 'Emneknagger',
-  'a–å': 'Sorter A–Å fra start',
   flytt: 'Flytt med dra og slipp',
 }
+const VIEWS = { mine: 'Mine', system: 'Maskinens', begge: 'Begge' }
+const MODIFIERS = ['Meta', 'Control', 'Alt', 'Shift']
 // The colours by where they show, under the names «Tilpass» gives them
 const COLOR_GROUPS = [
   ['Generelt', { bakgrunn: 'Bakgrunn', flate: 'Lister og felt', linje: 'Linjer', tekst: 'Tekst', dempet: 'Dempet tekst' }],
@@ -28,7 +29,7 @@ const COLOR_GROUPS = [
 ]
 const ICON_NAMES = {
   logo: 'Logo', app: 'Vinduet (Windows)', menylinje: 'Menylinjen (Mac) og oppgavelinjen (Windows)', meny: 'Flere valg', 'søk': 'Søk',
-  'tøm': 'Tøm søk', tasteoppslag: 'Slå opp hurtigtast', tilbake: 'Tilbake', valgt: 'Valgt', undermeny: 'Undermeny', fjern: 'Fjern',
+  'tøm': 'Tøm søk', tasteoppslag: 'Slå opp hurtigtast', tilbake: 'Tilbake', undermeny: 'Undermeny', fjern: 'Fjern',
   snu: 'Snu kortet', 'lås': 'Flytt innhold, låst', 'lås opp': 'Flytt innhold, låst opp',
 }
 const FONTS = ['Syne', 'Inter', 'Georgia', 'Helvetica', 'Arial', 'Verdana', 'Times New Roman', 'Segoe UI', 'Calibri']
@@ -42,6 +43,9 @@ let menuRows = []
 let dirty = false
 let discarding = false
 let open = new Set()
+/** The main window's view and hotkey on this device: { os, hotkey, view }. */
+let device = null
+let recording = false
 
 const t = (key, values) => fill(draft.texts[key], { navn: draft.texts.navn, ...values })
 const mod = e => (/Mac/.test(navigator.userAgent) ? e.metaKey : e.ctrlKey)
@@ -57,6 +61,8 @@ async function start() {
   ]
   dirty = false
   discarding = false
+  // «Avbryt» and «Lagre» only with changes; without, Esc or the window's close button
+  $('setup-save').parentElement.hidden = true
   document.title = t('oppsett')
   win.setTitle(document.title)
   $('setup-title').textContent = t('oppsett')
@@ -64,6 +70,7 @@ async function start() {
   $('setup-cancel').textContent = t('avbryt')
   show(problems)
   render()
+  emitTo('main', 'device-wanted')
 }
 
 /** Closes the window; the main window reads the files again. A first try with unsaved changes asks to discard them. */
@@ -98,6 +105,7 @@ function show(problems) {
 function change(again) {
   dirty = true
   discarding = false
+  $('setup-save').parentElement.hidden = false
   $('setup-cancel').textContent = t('avbryt')
   if (again) render()
   emitTo('main', 'preview', draft)
@@ -110,6 +118,7 @@ function render() {
   $('setup-body').replaceChildren(
     section('moduler', 'Moduler', modules()),
     section('meny', 'Meny', menu()),
+    section('maskinen', 'Denne maskinen', h('div', { id: 'setup-device' }, deviceFields())),
     section('farger', 'Farger', colors()),
     section('skrift', 'Skrift og vindu', fonts()),
     section('ikoner', 'Ikoner', icons()),
@@ -216,10 +225,13 @@ function moduleRow(v, i) {
         onchange: e => { v.module = e.target.value; v.options = [...DEFAULT_OPTIONS[v.module]]; change(true) },
       }, MODULES.map(k => h('option', { value: k, selected: k === v.module }, MODULE_NAMES[k]))),
       iconButton(`Fjern ${v.name}`, REMOVE, () => { draft.modules.splice(i, 1); change(true) })),
-    h('div', { class: 'checks' }, OPTIONS[v.module].map(o => checkbox(OPTION_NAMES[o], v.options.includes(o), on => {
+    h('div', { class: 'checks' }, OPTIONS[v.module].filter(o => o !== 'a–å').map(o => checkbox(OPTION_NAMES[o], v.options.includes(o), on => {
       v.options = OPTIONS[v.module].filter(x => (x === o ? on : v.options.includes(x)))
-      change(o === 'søk')
+      change(o === 'søk' || o === 'system')
     }))),
+    field('Sortering', h('select', {
+      onchange: e => { v.options = OPTIONS[v.module].filter(x => (x === 'a–å' ? e.target.value === 'az' : v.options.includes(x))); change() },
+    }, h('option', { value: 'file' }, 'Rekkefølgen i fila'), h('option', { value: 'az', selected: v.options.includes('a–å') }, 'A–Å'))),
     ...(v.module !== 'kort' ? [] : [['columns', 'Kort i bredden'], ['rows', 'Kort i høyden']]).map(([prop, label]) => field(label, h('select', {
       // null, not undefined: the preview event is JSON, and «Automatisk» must reach the main window
       onchange: e => { v[prop] = Number(e.target.value) || null; change() },
@@ -234,8 +246,8 @@ function moduleRow(v, i) {
 
 function menuLabel(key) {
   const labels = {
-    visning: t('visning'), innhold: t('innhold', { fane: '' }).trim(), rediger: t('rediger', { fane: '‹fane›' }), 'åpne mappe': t('åpne mappe'), oppsett: t('oppsett'),
-    hurtigåpner: t('endre hurtigåpner'), brukerveiledning: t('brukerveiledning'), avslutt: t('avslutt'), versjon: 'Versjon', '---': 'Skillelinje',
+    innhold: t('innhold', { fane: '' }).trim(), rediger: t('rediger', { fane: '‹fane›' }), 'åpne mappe': t('åpne mappe'), oppsett: t('oppsett'),
+    brukerveiledning: t('brukerveiledning'), avslutt: t('avslutt'), versjon: 'Versjon', '---': 'Skillelinje',
   }
   return labels[key]
 }
@@ -252,6 +264,50 @@ function menu() {
       : checkbox(menuLabel(r.key), r.on, on => { r.on = on; apply(menuRows) }))], apply)
   list.classList.add('grouped')
   return [list, h('div', { class: 'add' }, h('button', { class: 'button', onclick: () => apply([...menuRows, { key: '---', on: true }]) }, 'Legg til skillelinje'))]
+}
+
+// This device: the view and the hotkey take effect at once, through the main window, and never reach `Oppsett.md`.
+
+function deviceFields() {
+  if (!device) return []
+  const system = draft.modules.some(v => v.module === 'hurtigtaster' && v.options.includes('system'))
+  return [
+    system && h('div', { class: 'field', role: 'radiogroup', 'aria-labelledby': 'setup-view' },
+      h('span', { id: 'setup-view' }, 'Hurtigtaster som vises'),
+      h('div', { class: 'checks' }, Object.entries(VIEWS).map(([view, label]) => h('label', { class: 'check' }, h('input', {
+        type: 'radio', name: 'setup-view', checked: device.view === view, onchange: () => emitTo('main', 'set-view', view),
+      }), label)))),
+    h('div', { class: 'field' },
+      h('span', { id: 'setup-hotkey' }, 'Hurtigåpner'),
+      h('div', { class: 'row-line' },
+        h('span', { class: 'hotkey-keys' }, recording ? 'Trykk ny hurtigtast …' : device.hotkey || 'Ingen'),
+        h('button', {
+          id: 'setup-hotkey-button', class: 'button', 'aria-describedby': 'setup-hotkey',
+          onclick: () => { recording = !recording; renderDevice() },
+        }, recording ? t('avbryt') : 'Endre'))),
+  ]
+}
+
+function renderDevice() {
+  const focused = document.activeElement?.id
+  $('setup-device')?.replaceChildren(...deviceFields().filter(Boolean))
+  if (focused) $(focused)?.focus()
+}
+
+/** As the main window's menu read it: ⌘ or Ctrl is required, Backspace removes the hotkey. */
+function recordHotkey(e) {
+  if (e.key === 'Tab') { recording = false; return renderDevice() }
+  e.preventDefault()
+  if (e.key === 'Escape') { recording = false; return renderDevice() }
+  if (e.key === 'Backspace' && !e.metaKey && !e.ctrlKey && !e.altKey) return sendHotkey('')
+  if (MODIFIERS.includes(e.key) || !(e.metaKey || e.ctrlKey)) return
+  const parts = [e.metaKey && (device.os === 'mac' ? 'Command' : 'Super'), e.ctrlKey && 'Control', e.altKey && 'Alt', e.shiftKey && 'Shift', e.code]
+  sendHotkey(parts.filter(Boolean).join('+'))
+}
+
+function sendHotkey(hotkey) {
+  recording = false
+  emitTo('main', 'set-hotkey', hotkey)
 }
 
 /** The colour as #rrggbb for a colour field: the setup's, or the stylesheet's own. */
@@ -407,7 +463,8 @@ $('setup-save').addEventListener('click', save)
 $('setup-cancel').addEventListener('click', close)
 
 document.addEventListener('keydown', e => {
-  if (mod(e) && e.key.toLowerCase() === 's') { e.preventDefault(); save() }
+  if (recording) return recordHotkey(e)
+  if (mod(e) && e.key.toLowerCase() === 's') { e.preventDefault(); if (dirty) save() }
   else if ((mod(e) && e.key.toLowerCase() === 'w') || (e.key === 'Escape' && !e.target.closest('input, select'))) { e.preventDefault(); close() }
 })
 
@@ -424,6 +481,11 @@ win.onCloseRequested(e => {
 
 // The main window's warnings for the draft: contrast and icons it could not read.
 win.listen('problems', e => show(e.payload))
+win.listen('device', ({ payload }) => {
+  device = payload
+  if (payload.error) show([payload.error])
+  renderDevice()
+})
 // `Oppsett.md` changed in an editor: shown here too, unless this window holds changes of its own.
 listen('files-changed', () => { if (!dirty) start() })
 window.__TAURI__.webview.getCurrentWebview().onDragDropEvent(event => dropped(event.payload))

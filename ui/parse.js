@@ -657,15 +657,15 @@ const DEFAULT_MODULES = [
   { name: 'Steg', module: 'steg', file: 'Steg.md', options: DEFAULT_OPTIONS.steg, placeholder: '' },
 ]
 
-export const MENU = ['visning', 'innhold', 'rediger', 'åpne mappe', 'oppsett', 'hurtigåpner', 'brukerveiledning', 'avslutt', 'versjon', '---']
+export const MENU = ['innhold', 'rediger', 'åpne mappe', 'oppsett', 'brukerveiledning', 'avslutt', 'versjon', '---']
 
-const DEFAULT_MENU = ['visning', 'innhold', '---', 'rediger', 'åpne mappe', 'oppsett', 'hurtigåpner', '---', 'brukerveiledning', 'avslutt', 'versjon']
+const DEFAULT_MENU = ['innhold', '---', 'rediger', 'åpne mappe', 'oppsett', '---', 'brukerveiledning', 'avslutt', 'versjon']
 
 /** A menu that names none of these items gets each list before its item, when it has that item; not in a file that names the text `brukerveiledning`, as each file this version writes does. */
 const ADDED_MENU = { oppsett: ['rediger', 'åpne mappe'], avslutt: ['brukerveiledning'] }
 
 /** Icon names in the setup; `menylinje` (tray) and `app` (window and taskbar) are PNG only. */
-export const ICONS = ['logo', 'app', 'menylinje', 'meny', 'søk', 'tøm', 'tasteoppslag', 'tilbake', 'valgt', 'undermeny', 'fjern', 'snu', 'lås', 'lås opp']
+export const ICONS = ['logo', 'app', 'menylinje', 'meny', 'søk', 'tøm', 'tasteoppslag', 'tilbake', 'undermeny', 'fjern', 'snu', 'lås', 'lås opp']
 
 export const PNG_ONLY = ['app', 'menylinje']
 
@@ -712,13 +712,9 @@ export const TEXTS = {
   'bli her': 'Bli her',
   'mine hurtigtaster': 'Mine hurtigtaster',
   'systemets hurtigtaster': 'Hurtigtaster i {system}',
-  'begge': 'Begge',
-  'a–å': 'Sorter A–Å',
-  'filrekkefølge': 'Rekkefølgen i fila',
   'flytt': 'Flytt innhold',
   'grep': 'Flytt',
   'ikke flyttet': 'Fila er endret utenfor {navn}. Flytt på nytt.',
-  'visning': 'Visning',
   'innhold': 'Importer/Eksporter',
   'rediger': 'Endre innhold i {fane}',
   'eksporter': 'Eksporter',
@@ -726,12 +722,9 @@ export const TEXTS = {
   'åpne mappe': 'Åpne datamappen',
   'oppsett': 'Tilpass appen',
   'brukerveiledning': 'Brukerveiledning',
-  'velg hurtigåpner': 'Velg hurtigåpner',
-  'endre hurtigåpner': 'Endre hurtigåpner',
-  'ny hurtigtast': 'Trykk ny hurtigtast …',
   'åpner': 'Åpner {navn}',
   'åpne': 'Åpne {navn}',
-  'avslutt': 'Avslutt {navn}',
+  'avslutt': 'Avslutt',
   'avbryt': 'Avbryt',
   'forkast': 'Forkast endringene',
   'lagre': 'Lagre',
@@ -757,11 +750,11 @@ const key = text => text.trim().toLocaleLowerCase('nb').replace(/^a-å$/, 'a–�
 /** Older names for a section, a menu item and a text, still read. */
 const RENAMED = { visninger: 'moduler', kildedata: 'innhold' }
 
-/** Icons and texts the app has dropped; every setup from before names them, so they read without a warning. */
-const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned'])
+/** Icons, menu items and texts the app has dropped; every setup from before names them, so they read without a warning. */
+const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned', 'visning', 'hurtigåpner', 'valgt', 'begge', 'a–å', 'filrekkefølge', 'velg hurtigåpner', 'endre hurtigåpner', 'ny hurtigtast'])
 
 /** Texts as an older setup wrote their defaults; they read as today's. */
-const OLDER_TEXTS = { innhold: 'Innhold {fane}', rediger: 'Se og endre i fila', oppsett: 'Tilpass' }
+const OLDER_TEXTS = { innhold: 'Innhold {fane}', rediger: 'Se og endre i fila', oppsett: 'Tilpass', avslutt: 'Avslutt {navn}' }
 
 /** Sections it has replace the defaults; sections it lacks keep them. Problems name the line. */
 export function parseSetup(text) {
@@ -788,7 +781,7 @@ export function parseSetup(text) {
     if (!item || !section) return
     const parts = item[1].split(/\s*(?<!\\)\|\s*/).map(part => part.replace(/\\\|/g, '|').trim())
     const name = key(parts[0])
-    if ((section === 'ikoner' || section === 'tekster') && RETIRED.has(name)) return
+    if (section !== 'moduler' && RETIRED.has(name)) return
     if (section === 'moduler') {
       const [title, module = '', file = '', options, placeholder = ''] = parts
       if (!title || !module || !file) return problem(i, 'Skriv navn, modul og fil, skilt med |')

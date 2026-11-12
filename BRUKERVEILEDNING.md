@@ -29,16 +29,14 @@
 | Lese en veiledning | Trykk på den. Esc: Tilbake |
 | Flytte innhold | Trykk på knappen med to piler øverst for å låse opp. Knappen er svak når innholdet er låst, og tydelig når det er låst opp. Dra en oppføring dit du vil ha den. En hel gruppe flytter du ved å dra overskriften. Appen viser bare overskriftene mens du drar en gruppe. Med tastaturet velger du grepet og bruker piltastene. Appen lagrer hver flytting i fila. Lås igjen med knappen eller Esc. Knappen vises bare i faner med valget «Flytt med dra og slipp» i «Tilpass appen» |
 | Følge en lenke | Trykk på den. En nettside åpnes i nettleseren. En krysslenke går til stedet i appen, og «Tilbake til ‹sted›» eller Esc tar deg tilbake. Se [Lenker](#lenker) |
-| Avslutte | «Avslutt Trix» i menyen, eller høyreklikk på ikonet |
+| Avslutte | «Avslutt» i menyen, eller høyreklikk på ikonet |
 
 Menyen er knappen med tre prikker øverst til høyre («Flere valg»). Oppsettet bestemmer hvilke valg den har:
 
 | Valg | Gjør |
 |---|---|
-| «Visning» | Mine hurtigtaster, maskinens eller begge. Dine og maskinens hurtigtaster har hver sin svake fargetone. Sortering: A–Å eller rekkefølgen i fila |
 | «Importer/Eksporter», «Endre innhold i ‹fane›», «Åpne datamappen» | Innholdet i fanen, se [Innhold i appen](#innhold-i-appen) |
 | «Tilpass appen» | Oppsettet, se [I appen](#i-appen-tilpass-appen) |
-| «Endre hurtigåpner» | Trykk den nye kombinasjonen. Backspace fjerner den |
 | «Brukerveiledning» | Denne veiledningen, i tekstprogrammet ditt |
 
 ## Tilpass
@@ -66,15 +64,17 @@ Et eget vindu ved siden av appen. Du ser endringene i sanntid.
 
 | Del | Endrer |
 |---|---|
-| «Moduler» | Legg til, fjern, flytt. Navn, modul, fil, valg, tekst i søkefeltet, antall kort i bredden og høyden |
+| «Moduler» | Legg til, fjern, flytt. Navn, modul, fil, valg, sortering (A–Å eller rekkefølgen i fila), tekst i søkefeltet, antall kort i bredden og høyden |
 | «Meny» | Rekkefølge, valg av og på, skillelinjer |
+| «Denne maskinen» | «Hurtigtaster som vises»: Mine, maskinens eller begge. Dine og maskinens hurtigtaster har hver sin svake fargetone. «Hurtigåpner»: Trykk på «Endre» og deretter den nye kombinasjonen. Backspace fjerner den, og Esc avbryter. Endringene gjelder med en gang og bare på denne maskinen |
 | «Farger» | Lys og mørk modus. Varsel når kontrasten er lavere enn 4,5:1. «Bruk standardfargene» |
 | «Skrift og vindu» | Skrift, skrift på taster, størrelse. Vindustype: «Panel ved ikonet» eller «Vanlig vindu». Bredde, høyde |
 | «Ikoner» | SVG eller PNG: «Velg fil …» eller dra fila inn. Krysset gir standardikonet tilbake |
 | «Tekster» | Alle tekstene i appen |
 
+- «Lagre» og «Avbryt» vises når du har endret noe. Uten endringer lukker du vinduet med Esc eller lukkeknappen.
 - «Lagre»: Skriver `Oppsett.md`.
-- «Avbryt»: Ingenting lagres. Med endringer: «Forkast endringene».
+- «Avbryt»: Blir til «Forkast endringene». Trykk på den for å lukke uten å lagre.
 - «Åpne Oppsett.md»: Fila i tekstprogrammet ditt.
 
 ### Innhold i appen

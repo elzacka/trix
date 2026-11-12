@@ -25,7 +25,7 @@
   --back-light: #00466a;
   --on-back-light: #ffffff;
   --link-back-light: #8fd0ff;
-  --mine-light: #eff7f1;
+  --mine-light: #e8eef2;
   --system-light: #f2f6f8;
   --bg-dark: #111418;
   --surface-dark: #1a1e23;
@@ -40,7 +40,7 @@
   --back-dark: #7598ad;
   --on-back-dark: #0b1218;
   --link-back-dark: #001f66;
-  --mine-dark: #1d2520;
+  --mine-dark: #262c33;
   --system-dark: #1f242a;
   --font-text: "Syne", "Inter", system-ui, sans-serif;
   --font-keys: "Inter", system-ui, sans-serif;
@@ -119,6 +119,7 @@ a, .link { color: var(--link); font-weight: 600; text-decoration: none; border-r
 
 /* Against its own fill, the accent ring would vanish */
 :is(.button.primary, .chip, [aria-pressed="true"]):focus-visible { outline-color: var(--text); }
+#more.quiet:focus-visible { outline: none; }
 
 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -226,9 +227,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 #version { padding: 6px 10px; color: var(--muted); font-size: 0.85em; }
 
-#menu .submenu-toggle, #menu #hotkey { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-
-.menu-keys { color: var(--muted); }
+#menu .submenu-toggle { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
 #menu .submenu-toggle :is(svg, .icon) { width: 16px; height: 16px; color: var(--muted); transition: transform 0.15s; }
 
@@ -236,18 +235,10 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 #menu .unused { display: none; }
 
-/* Item text lines up with the radio items' text beside their check mark */
+/* Submenu items stand indented under their toggle */
 #menu .submenu button { padding-left: 34px; }
 
-#menu .submenu [role="menuitemradio"] { padding-left: 12px; }
-
 @media (prefers-reduced-motion: reduce) { #menu .submenu-toggle :is(svg, .icon) { transition: none; } }
-
-#menu [role="menuitemradio"] { display: flex; align-items: center; gap: 6px; }
-
-#menu [role="menuitemradio"] :is(svg, .icon) { width: 16px; height: 16px; }
-
-#menu [aria-checked="false"] :is(svg, .icon) { visibility: hidden; }
 
 dialog {
   max-width: 340px;
@@ -794,6 +785,8 @@ section.dragging > .group-head { color: var(--accent); }
 .row-line { display: flex; align-items: center; gap: 6px; }
 
 .row-line > input { flex: 1; }
+
+.hotkey-keys { flex: 1; font-family: var(--font-keys); }
 
 /* Grip centred on the first line of fields */
 .rows:not(.grouped) > .row > .handle { align-items: center; min-height: calc(1.45em + 12px); padding: 0; }
