@@ -438,8 +438,6 @@ kbd {
 
 .box > summary::-webkit-details-marker, #setup-body summary::-webkit-details-marker { display: none; }
 
-#setup-body summary::before { content: "–"; content: "–" / ""; display: inline-block; width: 1.1em; color: var(--muted); }
-
 :is(.body, .guide) .box { margin: 0 0 8px; }
 
 :is(.body, .guide) .box[open] > summary { margin-bottom: 4px; }
