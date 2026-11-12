@@ -151,8 +151,10 @@ test('tables: header, alignment, rows; a pipe inside a cell; searchable', () => 
   assert.equal(wide.head.length * wide.rows.length, CELL_LIMIT)
 })
 
-test('A–Å groups by first letter with Å last', () => {
-  assert.deepEqual(alphabetical(parseEntries(sheet)).map(s => s.title), ['A', 'B', 'Å'])
+test('A–Å sorts the groups and the entries in each; without groups, one per first letter with Å last', () => {
+  const sorted = alphabetical(parseEntries('### Ute\n## Personvern\n### Åpne vekter\n### Anonymisering\n## KI\n### Benchmark'))
+  assert.deepEqual(sorted.map(s => [s.title, s.entries.map(e => e.title)]), [['', ['Ute']], ['KI', ['Benchmark']], ['Personvern', ['Anonymisering', 'Åpne vekter']]])
+  assert.deepEqual(alphabetical(parseEntries(sheet.replace(/^## .*$/gm, ''))).map(s => s.title), ['A', 'B', 'Å'])
 })
 
 test('search: one letter, words, tags', () => {
@@ -216,11 +218,11 @@ test('setup: modules in order, options, the same module twice', () => {
   ].join('\n'))
   assert.deepEqual(setup.problems, [])
   assert.deepEqual(setup.modules.map(v => [v.name, v.module, v.file, v.options, v.placeholder]), [
-    ['Ordliste', 'oppslag', 'Ordliste.md', ['søk', 'emneknagger'], ''],
+    ['Ordliste', 'oppslag', 'Ordliste.md', ['søk', 'emneknagger', 'a–å'], ''],
     ['Taster', 'hurtigtaster', 'Taster.md', ['søk', 'system'], ''],
     ['Spørsmål', 'oppslag', 'Spørsmål og svar.md', ['søk', 'a–å'], ''],
     ['Telefonliste', 'oppslag', 'Telefonliste.md', ['søk'], 'Navn eller nummer'],
-    ['Lenker', 'oppslag', 'Lenker.md', ['søk', 'emneknagger'], 'Finn en lenke'],
+    ['Lenker', 'oppslag', 'Lenker.md', ['søk', 'emneknagger', 'a–å'], 'Finn en lenke'],
     ['Liste', 'oppslag', 'Liste.md', [], ''],
   ])
   assert.deepEqual(setup.menu, ['brukerveiledning', 'avslutt', '---', 'versjon'])
@@ -294,7 +296,7 @@ test('setup: a menu without brukerveiledning gets it before avslutt, where it ha
 test('setup: menu items, texts and icons the app has dropped read without a warning, and saving drops them', () => {
   const setup = parseSetup('## Meny\n- visning\n- innhold\n- hurtigåpner\n## Ikoner\n- valgt | v.svg\n## Tekster\n- visning | Vis\n- a–å | A til Å\n- endre hurtigåpner | Endre')
   assert.deepEqual([setup.menu, setup.icons, setup.problems], [['innhold'], {}, []])
-  assert.doesNotMatch(formatSetup(setup, '# Oppsett'), /visning|hurtigåpner|valgt|a–å/)
+  assert.doesNotMatch(formatSetup(setup, '# Oppsett').split('## Meny')[1], /visning|hurtigåpner|valgt|a–å/)
 })
 
 test('setup: an older default text reads as today\'s', () => {

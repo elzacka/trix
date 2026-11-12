@@ -25,7 +25,7 @@ const state = {
   version: '',
   setupText: '',
   setup: parseSetup(''),
-  /** The setup's modules with their file, search, order, tags and the open entry. */
+  /** The setup's modules with their file, search, tags and the open entry. */
   modules: [],
   hotkey: '',
   view: 'mine',
@@ -118,8 +118,6 @@ async function loadIcons(setup, problems) {
   }
 }
 
-const startOrder = v => (v.options.includes('a–å') ? 'az' : 'file')
-
 /** Read only when shown: on a Mac this reads the system's settings. */
 async function loadSystem() {
   if (state.view !== 'mine' && !state.system && state.modules.some(v => has(v, 'system'))) state.system = await invoke('system_list')
@@ -147,7 +145,6 @@ async function load() {
         ...v,
         text,
         query: kept?.query ?? '',
-        order: kept && kept.options.includes('a–å') === v.options.includes('a–å') ? kept.order : startOrder(v),
         tags: kept?.tags ?? [],
         open: kept?.open ?? null,
         reading: kept?.reading ?? null,
@@ -308,7 +305,7 @@ function renderShortcuts(tab) {
   const combo = id && formatKeys(query, state.os)[0]
   const lists = shownLists(tab).map(({ title, text, system }) => {
     const parsed = parseShortcuts(text, state.os)
-    if (tab.order === 'az') sortShortcuts(parsed)
+    if (has(tab, 'a–å')) sortShortcuts(parsed)
     return { title, system, sections: id ? lookupShortcuts(parsed, id) : filterShortcuts(parsed, query) }
   })
   if (id && state.hotkey && comboId(state.hotkey, state.os) === id) {
@@ -346,7 +343,7 @@ function entrySections(tab) {
     const found = searchEntries(parsed, query, tags)
     sections = found.length ? [{ title: '', entries: found }] : []
   } else {
-    sections = (tab.order === 'az' ? alphabetical(parsed) : parsed)
+    sections = (has(tab, 'a–å') ? alphabetical(parsed) : parsed)
       .map(s => ({ ...s, entries: s.entries.filter(e => tags.every(tag => e.tags.includes(tag))) }))
       .filter(s => s.entries.length)
   }
@@ -397,7 +394,7 @@ function here(link) {
     file: tab.file,
     view: state.view,
     place: (id != null && parseEntries(tab.text).flatMap(s => s.entries).find(e => e.id === id)?.title) || tab.name,
-    tabs: new Map(state.modules.map(({ file, query, order, tags, open, reading }) => [file, { query, order, tags, open, reading }])),
+    tabs: new Map(state.modules.map(({ file, query, tags, open, reading }) => [file, { query, tags, open, reading }])),
     scroll: $('tabpanel').scrollTop,
     link: [...$('list').querySelectorAll('a')].indexOf(link),
   }
@@ -413,7 +410,6 @@ async function followContent(link, href) {
   const tab = state.modules[at]
   const found = (anchor && findAnchor(tab.text, tab.module, anchor, state.os)) || {}
   Object.assign(tab, { query: '', tags: [], open: null, reading: null })
-  if (found.group) tab.order = 'file'
   if (found.entry) {
     const back = found.entry.blocks.length > (lead(found.entry) ? 1 : 0)
     if (tab.module === 'steg') tab.reading = found.entry.id
@@ -798,7 +794,7 @@ own.listen('preview', async ({ payload: setup }) => {
   state.setupOpen = true
   state.setup = setup
   const loaded = new Map(state.modules.map(v => [v.file, v]))
-  state.modules = setup.modules.map(v => ({ text: '', query: '', tags: [], open: null, reading: null, ...loaded.get(v.file), ...v, order: startOrder(v) }))
+  state.modules = setup.modules.map(v => ({ text: '', query: '', tags: [], open: null, reading: null, ...loaded.get(v.file), ...v }))
   if (state.tab >= state.modules.length) state.tab = 0
   const problems = applySetup()
   await loadIcons(setup, problems)

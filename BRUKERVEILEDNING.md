@@ -27,7 +27,7 @@
 | Se alt med samme emne | Trykk på en #emneknagg |
 | Snu et kort | Trykk på kortet |
 | Lese en veiledning | Trykk på den. Esc: Tilbake |
-| Flytte innhold | Trykk på knappen med to piler øverst for å låse opp. Knappen er svak når innholdet er låst, og tydelig når det er låst opp. Dra en oppføring dit du vil ha den. En hel gruppe flytter du ved å dra overskriften. Appen viser bare overskriftene mens du drar en gruppe. Med tastaturet velger du grepet og bruker piltastene. Appen lagrer hver flytting i fila. Lås igjen med knappen eller Esc. Knappen vises bare i faner med valget «Flytt med dra og slipp» i «Tilpass appen» |
+| Flytte innhold | Trykk på knappen med to piler øverst for å låse opp. Knappen er svak når innholdet er låst, og tydelig når det er låst opp. Dra en oppføring dit du vil ha den. En hel gruppe flytter du ved å dra overskriften. Appen viser bare overskriftene mens du drar en gruppe. Med tastaturet velger du grepet og bruker piltastene. Appen lagrer hver flytting i fila. Mens innholdet er låst opp, står det i samme rekkefølge som i fila. Lås igjen med knappen eller Esc. Knappen vises bare i faner med valget «Flytt med dra og slipp» i «Tilpass appen» |
 | Følge en lenke | Trykk på den. En nettside åpnes i nettleseren. En krysslenke går til stedet i appen, og «Tilbake til ‹sted›» eller Esc tar deg tilbake. Se [Lenker](#lenker) |
 | Avslutte | «Avslutt» i menyen, eller høyreklikk på ikonet |
 
@@ -64,7 +64,7 @@ Et eget vindu ved siden av appen. Du ser endringene i sanntid.
 
 | Del | Endrer |
 |---|---|
-| «Moduler» | Legg til, fjern, flytt. Navn, modul, fil, valg, sortering (A–Å eller rekkefølgen i fila), tekst i søkefeltet, antall kort i bredden og høyden |
+| «Moduler» | Legg til, fjern, flytt. Navn, modul, fil, valg, tekst i søkefeltet, antall kort i bredden og høyden. «Sortering»: «A–Å» sorterer gruppene og innholdet i hver gruppe, og en fane uten grupper får én gruppe per forbokstav. «A–Å» er standard for oppslag og steg. «Rekkefølgen i fila» viser innholdet slik det står i fila |
 | «Meny» | Rekkefølge, valg av og på, skillelinjer |
 | «Denne maskinen» | «Hurtigtaster som vises»: Mine, maskinens eller begge. Dine og maskinens hurtigtaster har hver sin svake fargetone. «Hurtigåpner»: Trykk på «Endre» og deretter den nye kombinasjonen. Backspace fjerner den, og Esc avbryter. Endringene gjelder med en gang og bare på denne maskinen |
 | «Farger» | Lys og mørk modus. Varsel når kontrasten er lavere enn 4,5:1. «Bruk standardfargene» |

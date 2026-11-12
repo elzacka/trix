@@ -347,8 +347,13 @@ export function sortShortcuts(sections) {
   return sections.sort((a, b) => (b.title === '') - (a.title === '') || collator.compare(a.title, b.title))
 }
 
-/** One section per first letter, A–Å. */
+/** A–Å: the groups by heading, and the entries in each; a file without groups gets one per first letter. */
 export function alphabetical(sections) {
+  const byTitle = (a, b) => collator.compare(a.title, b.title)
+  if (sections.some(s => s.title)) {
+    return sections.map(s => ({ ...s, entries: [...s.entries].sort(byTitle) }))
+      .sort((a, b) => (b.title === '') - (a.title === '') || byTitle(a, b))
+  }
   const groups = new Map()
   for (const e of sections.flatMap(s => s.entries).sort((a, b) => collator.compare(a.title, b.title))) {
     const letter = e.title.charAt(0).toLocaleUpperCase('nb')
@@ -638,9 +643,9 @@ export const OPTIONS = {
 
 export const DEFAULT_OPTIONS = {
   hurtigtaster: ['søk', 'tasteoppslag'],
-  oppslag: ['søk', 'emneknagger'],
+  oppslag: ['søk', 'emneknagger', 'a–å'],
   kort: ['søk', 'emneknagger'],
-  steg: ['søk', 'emneknagger'],
+  steg: ['søk', 'emneknagger', 'a–å'],
 }
 
 /** Kort: how many cards across (`bredden`) and down (`høyden`), as the option «3 i bredden». */

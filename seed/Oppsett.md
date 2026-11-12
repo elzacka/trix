@@ -15,12 +15,12 @@ En seksjon du sletter, får standardverdiene tilbake.
   - steg: Veiledninger delt i steg. Til «slik gjør du».
 - Samme modul flere ganger: Gi hver linje sin egen fil.
 - Fil: Et filnavn som slutter på .md, i samme mappe som denne fila. Appen lager fila fra malen for modulen hvis den mangler.
-- Valg, skilt med komma. Uten valg får hurtigtaster søk og tasteoppslag, de andre søk og emneknagger.
+- Valg, skilt med komma. Uten valg får hurtigtaster søk og tasteoppslag, kort søk og emneknagger, og oppslag og steg søk, emneknagger og a–å.
   - søk: Søkefelt
   - tasteoppslag: Slår opp en hurtigtast du trykker eller skriver, og viser knappen med tastaturet i søkefeltet (hurtigtaster)
   - system: Viser også maskinens egne hurtigtaster (hurtigtaster)
   - emneknagger: Trykk på en #emneknagg for å se alt med samme emne (oppslag, kort, steg)
-  - a–å: Sorterer alfabetisk. Uten valget står innholdet i samme rekkefølge som i fila.
+  - a–å: Sorterer gruppene og innholdet i hver gruppe alfabetisk. En fil uten grupper får én gruppe per forbokstav. Uten valget står innholdet i samme rekkefølge som i fila.
   - flytt: Viser en knapp med to piler øverst i appen. Trykk på den for å låse opp og flytte innholdet i fanen. Dra det dit du vil ha det, eller velg grepet og bruk piltastene.
   - 3 i bredden, 2 i høyden: Antall kort ved siden av og under hverandre, 1–6. Kortene deler plassen i fanen, og et kort med mye tekst blir høyere. Uten tall viser appen så mange kort i bredden som det er plass til (kort)
 - Tekst i søkefeltet: Står i feltet før du skriver. Uten tekst: «søk» under Tekster.
@@ -62,9 +62,9 @@ En seksjon du sletter, får standardverdiene tilbake.
 ## Moduler
 
 - Hurtigtaster | hurtigtaster | Hurtigtaster.md | søk, tasteoppslag, system
-- Oppslag | oppslag | Oppslag.md | søk, emneknagger
+- Oppslag | oppslag | Oppslag.md | søk, emneknagger, a–å
 - Kort | kort | Kort.md | søk, emneknagger
-- Steg | steg | Steg.md | søk, emneknagger
+- Steg | steg | Steg.md | søk, emneknagger, a–å
 
 ## Meny
 
