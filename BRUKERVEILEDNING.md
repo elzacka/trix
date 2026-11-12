@@ -27,7 +27,7 @@
 | Se alt med samme emne | Trykk på en #emneknagg |
 | Snu et kort | Trykk på kortet |
 | Lese en veiledning | Trykk på den. Esc: Tilbake |
-| Flytte innhold | Trykk på låsen øverst for å låse opp. Dra en oppføring dit du vil ha den. En hel gruppe flytter du ved å dra overskriften. Appen viser bare overskriftene mens du drar en gruppe. Med tastaturet velger du grepet og bruker piltastene. Appen lagrer hver flytting i fila. Lås igjen med låsen eller Esc. Låsen vises bare i faner med valget «Flytt med dra og slipp» i «Tilpass appen» |
+| Flytte innhold | Trykk på knappen med to piler øverst for å låse opp. Knappen er svak når innholdet er låst, og tydelig når det er låst opp. Dra en oppføring dit du vil ha den. En hel gruppe flytter du ved å dra overskriften. Appen viser bare overskriftene mens du drar en gruppe. Med tastaturet velger du grepet og bruker piltastene. Appen lagrer hver flytting i fila. Lås igjen med knappen eller Esc. Knappen vises bare i faner med valget «Flytt med dra og slipp» i «Tilpass appen» |
 | Følge en lenke | Trykk på den. En nettside åpnes i nettleseren. En krysslenke går til stedet i appen, og «Tilbake til ‹sted›» eller Esc tar deg tilbake. Se [Lenker](#lenker) |
 | Avslutte | «Avslutt Trix» i menyen, eller høyreklikk på ikonet |
 
