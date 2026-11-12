@@ -23,6 +23,7 @@ const COLOR_GROUPS = [
   ['Generelt', { bakgrunn: 'Bakgrunn', flate: 'Lister og felt', linje: 'Linjer', tekst: 'Tekst', dempet: 'Dempet tekst' }],
   ['Knapper', { aksent: 'Farge', 'på aksent': 'Tekst på knapper' }],
   ['Lenker', { lenke: 'Farge' }],
+  ['Hurtigtaster', { 'mine hurtigtaster': 'Mine', 'maskinens hurtigtaster': 'Maskinens' }],
   ['Kort', { forside: 'Forside', 'på forside': 'Tekst på forsiden', bakside: 'Bakside', 'på bakside': 'Tekst på baksiden', 'lenke på bakside': 'Lenker på baksiden' }],
 ]
 const ICON_NAMES = {

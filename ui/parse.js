@@ -672,12 +672,13 @@ export const PNG_ONLY = ['app', 'menylinje']
 /** An image file in the data folder, as `data_file` in `main.rs` checks it. */
 export const iconName = (name, icon) => /^[^\\/:*?"<>|.][^\\/:*?"<>|]*\.(svg|png)$/i.test(name) && (!PNG_ONLY.includes(icon) || /\.png$/i.test(name))
 
-export const COLORS = ['bakgrunn', 'flate', 'linje', 'tekst', 'dempet', 'aksent', 'på aksent', 'lenke', 'forside', 'på forside', 'bakside', 'på bakside', 'lenke på bakside']
+export const COLORS = ['bakgrunn', 'flate', 'linje', 'tekst', 'dempet', 'aksent', 'på aksent', 'lenke', 'forside', 'på forside', 'bakside', 'på bakside', 'lenke på bakside', 'mine hurtigtaster', 'maskinens hurtigtaster']
 
 /** The setup's colour names as the stylesheet's tokens. */
 export const TOKENS = {
   bakgrunn: 'bg', flate: 'surface', linje: 'line', tekst: 'text', dempet: 'muted', aksent: 'accent', 'på aksent': 'on-accent', lenke: 'link',
   forside: 'front', 'på forside': 'on-front', bakside: 'back', 'på bakside': 'on-back', 'lenke på bakside': 'link-back',
+  'mine hurtigtaster': 'mine', 'maskinens hurtigtaster': 'system',
 }
 
 export const WINDOW = { bredde: [320, 1200], høyde: [400, 1000] }
@@ -905,6 +906,7 @@ const PAIRS = [
   ['dempet', 'bakgrunn', 'Dempet tekst på bakgrunnen'], ['dempet', 'flate', 'Dempet tekst på lister og felt'],
   ['aksent', 'bakgrunn', 'Knapper på bakgrunnen'], ['aksent', 'flate', 'Knapper på lister og felt'],
   ['lenke', 'bakgrunn', 'Lenker på bakgrunnen'], ['lenke', 'flate', 'Lenker på lister og felt'], ['lenke på bakside', 'bakside', 'Lenker på baksiden av kort'],
+  ...['mine hurtigtaster', 'maskinens hurtigtaster'].flatMap(list => [['tekst', list, `Tekst på ${list}`], ['dempet', list, `Dempet tekst på ${list}`], ['lenke', list, `Lenker på ${list}`]]),
   ['på aksent', 'aksent', 'Tekst på knapper'], ['på forside', 'forside', 'Tekst på forsiden av kort'], ['på bakside', 'bakside', 'Tekst på baksiden av kort'],
 ]
 

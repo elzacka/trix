@@ -391,11 +391,14 @@ test('contrast: WCAG ratio, problems below 4.5:1', () => {
   assert.equal(contrast([0, 0, 0], [255, 255, 255]), 21)
   assert.equal(contrast([255, 255, 255], [255, 255, 255]), 1)
   const good = { tekst: [0, 0, 0], bakgrunn: [255, 255, 255], flate: [255, 255, 255], dempet: [80, 80, 80], aksent: [0, 70, 106], 'på aksent': [255, 255, 255], lenke: [18, 97, 168],
-    forside: [255, 255, 255], 'på forside': [0, 0, 0], bakside: [0, 70, 106], 'på bakside': [255, 255, 255], 'lenke på bakside': [143, 208, 255] }
+    forside: [255, 255, 255], 'på forside': [0, 0, 0], bakside: [0, 70, 106], 'på bakside': [255, 255, 255], 'lenke på bakside': [143, 208, 255],
+    'mine hurtigtaster': [251, 246, 239], 'maskinens hurtigtaster': [242, 246, 248] }
   assert.deepEqual(contrastProblems({ lys: good }), [])
   assert.deepEqual(contrastProblems({ mørk: { ...good, dempet: [170, 170, 170] } }), [
     'Oppsett.md: Dempet tekst på bakgrunnen har kontrast 2,3:1 i mørk modus. Den bør være minst 4,5:1.',
     'Oppsett.md: Dempet tekst på lister og felt har kontrast 2,0:1 i mørk modus. Den bør være minst 4,5:1.',
+    'Oppsett.md: Dempet tekst på mine hurtigtaster har kontrast 2,2:1 i mørk modus. Den bør være minst 4,5:1.',
+    'Oppsett.md: Dempet tekst på maskinens hurtigtaster har kontrast 2,1:1 i mørk modus. Den bør være minst 4,5:1.',
   ])
   assert.deepEqual(contrastProblems({ lys: { ...good, 'på bakside': [0, 0, 0] } }), [
     'Oppsett.md: Tekst på baksiden av kort har kontrast 2,0:1 i lys modus. Den bør være minst 4,5:1.',
@@ -403,9 +406,13 @@ test('contrast: WCAG ratio, problems below 4.5:1', () => {
   // 4.8:1 on flate itself, 4.0:1 on the accent-tinted shade an open entry has
   assert.deepEqual(contrastProblems({ lys: { ...good, tekst: [30, 41, 59], dempet: [100, 116, 139] } }), [
     'Oppsett.md: Dempet tekst på lister og felt har kontrast 4,0:1 i lys modus. Den bør være minst 4,5:1.',
+    'Oppsett.md: Dempet tekst på mine hurtigtaster har kontrast 4,4:1 i lys modus. Den bør være minst 4,5:1.',
+    'Oppsett.md: Dempet tekst på maskinens hurtigtaster har kontrast 4,4:1 i lys modus. Den bør være minst 4,5:1.',
   ])
   // 4.6:1 on white, 4.0:1 on its own hover tint
-  assert.deepEqual(contrastProblems({ lys: { ...good, lenke: [0, 115, 230] } }).map(p => p.split(' har ')[0]), ['Oppsett.md: Lenker på bakgrunnen', 'Oppsett.md: Lenker på lister og felt'])
+  assert.deepEqual(contrastProblems({ lys: { ...good, lenke: [0, 115, 230] } }).map(p => p.split(' har ')[0]), [
+    'Oppsett.md: Lenker på bakgrunnen', 'Oppsett.md: Lenker på lister og felt', 'Oppsett.md: Lenker på mine hurtigtaster', 'Oppsett.md: Lenker på maskinens hurtigtaster',
+  ])
   assert.deepEqual(contrastProblems({ mørk: { ...good, 'lenke på bakside': [255, 255, 255], bakside: [117, 152, 173], 'på bakside': [11, 18, 24] } }).map(p => p.split(' har ')[0]), ['Oppsett.md: Lenker på baksiden av kort'])
 })
 

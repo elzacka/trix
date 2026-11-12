@@ -25,6 +25,8 @@
   --back-light: #00466a;
   --on-back-light: #ffffff;
   --link-back-light: #8fd0ff;
+  --mine-light: #fbf6ef;
+  --system-light: #f2f6f8;
   --bg-dark: #111418;
   --surface-dark: #1a1e23;
   --line-dark: #2b3138;
@@ -38,6 +40,8 @@
   --back-dark: #7598ad;
   --on-back-dark: #0b1218;
   --link-back-dark: #001f66;
+  --mine-dark: #25221e;
+  --system-dark: #1f242a;
   --font-text: "Syne", "Inter", system-ui, sans-serif;
   --font-keys: "Inter", system-ui, sans-serif;
   --font-size: 14px;
@@ -54,11 +58,12 @@
   --back: var(--back-light);
   --on-back: var(--on-back-light);
   --link-back: var(--link-back-light);
+  --mine: var(--mine-light);
+  --system: var(--system-light);
   --line-soft: color-mix(in srgb, var(--line) 50%, var(--surface));
   --hover: color-mix(in srgb, var(--text) 5%, var(--surface));
   --key: color-mix(in srgb, var(--text) 6%, var(--surface));
   --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--surface));
-  --surface-system: color-mix(in srgb, var(--accent) 5%, var(--surface));
   color-scheme: light dark;
   accent-color: var(--accent);
 }
@@ -78,6 +83,8 @@
     --back: var(--back-dark);
     --on-back: var(--on-back-dark);
     --link-back: var(--link-back-dark);
+    --mine: var(--mine-dark);
+    --system: var(--system-dark);
   }
 }
 
@@ -330,12 +337,15 @@ section + section { margin-top: 18px; }
 .source + .source { margin-top: 28px; }
 
 /* The tokens that sit on a card follow its tint. */
-.source.system {
-  --surface: var(--surface-system);
+.source {
   --line-soft: color-mix(in srgb, var(--line) 50%, var(--surface));
   --hover: color-mix(in srgb, var(--text) 5%, var(--surface));
   --key: color-mix(in srgb, var(--text) 6%, var(--surface));
 }
+
+.source.mine { --surface: var(--mine); }
+
+.source.system { --surface: var(--system); }
 
 h2, h3 {
   margin: 0 0 6px 4px;
