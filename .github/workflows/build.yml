@@ -167,7 +167,7 @@ jobs:
           name: macos
           path: dist/Trix-macOS.dmg
 
-  # A new version with its CHANGELOG heading becomes a release; the user guide's download links follow the latest.
+  # A new version becomes a release; the user guide's download links follow the latest.
   release:
     needs: [windows, sign]
     if: github.ref == 'refs/heads/main'
@@ -188,10 +188,6 @@ jobs:
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml | head -n 1)
           if gh release view "v$version" > /dev/null 2>&1; then echo "v$version is out"; exit 0; fi
-          # Notes: the lines under «## <version>» or «## [<version>]»; without that heading, no release
-          if ! awk -v v="$version" '/^## / { t = substr($0, 4); sub(/^\[/, "", t); sub(/[] ].*$/, "", t); f = (t == v); if (f) found = 1; next } f { print } END { exit !found }' CHANGELOG.md > notes.md; then
-            echo "No CHANGELOG heading for $version"; exit 0
-          fi
           if [ "$SIGNED" != true ]; then echo "macOS build is not signed: add the APPLE_* secrets (README, Develop)"; exit 1; fi
           # SAST: CodeQL (default setup) done on this commit, and no open high or critical alert
           for _ in $(seq 40); do
@@ -205,4 +201,4 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --dir dist
           gh api "repos/$GH_REPO/dependency-graph/sbom" --jq .sbom > dist/Trix-SBOM.spdx.json
           gh release create "v$version" dist/windows/Trix-Windows.zip dist/macos/Trix-macOS.dmg dist/Trix-SBOM.spdx.json \
-            --title "Trix $version" --notes-file notes.md --target "$GITHUB_SHA"
+            --title "Trix $version" --notes "Installering: https://github.com/elzacka/trix/blob/main/INSTALLERING.md" --target "$GITHUB_SHA"

@@ -245,7 +245,7 @@ Slik installerer du en ny versjon fra GitHub:
 2. Last ned siste versjon, se [Last ned og installer](https://github.com/elzacka/trix/blob/main/INSTALLERING.md).
 3. Mac: Dobbeltklikk på dmg-fila, dra «Trix» til «Apper» og velg «Erstatt». Windows: Pakk ut zip-fila og erstatt `Trix.exe` og `BRUKERVEILEDNING.md` i mappa `Trix`.
 
-Filene og innstillingene dine blir liggende. Den nye brukerveiledningen erstatter den gamle. Endringer: [CHANGELOG](https://github.com/elzacka/trix/blob/main/CHANGELOG.md).
+Filene og innstillingene dine blir liggende. Den nye brukerveiledningen erstatter den gamle.
 
 ## Avinstaller
 

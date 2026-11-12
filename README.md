@@ -41,12 +41,11 @@ positions as in `sign.sh`. `rsvg-convert` it to 600×400 and 1200×800 PNGs, the
 ## Develop
 
 1. Change, then `npm test` and `TRIX_DATA_DIR=/tmp/trix npm run dev`.
-2. Bump `version` in [Cargo.toml](src-tauri/Cargo.toml), rename `Unreleased`
-   in [CHANGELOG.md](CHANGELOG.md) to that version, commit.
+2. Bump `version` in [Cargo.toml](src-tauri/Cargo.toml), commit.
 3. Push to `main`. [build.yml](.github/workflows/build.yml) tests and builds
-   both platforms, and publishes release `v<version>` with an SBOM when
-   CHANGELOG.md has a heading for it and CodeQL passed on the commit with no
-   open high or critical alert. The download links in INSTALLERING.md follow
+   both platforms, and publishes release `v<version>` with an SBOM when no
+   release has that version and CodeQL passed on the commit with no open high
+   or critical alert. The download links in INSTALLERING.md follow
    the latest release.
 
 The release's macOS app is signed and notarized in CI from the secrets of the
