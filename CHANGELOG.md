@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Hurtigtaster: Each list has its own faint card colour, in every view: yours warm, the system's cool; setup colours `mine hurtigtaster` and `maskinens hurtigtaster` («Tilpass», «Farger», group «Hurtigtaster»). View «Begge» shows no heading per list
+- Hurtigtaster: Each list has its own faint card colour, in every view: yours green, the system's blue-grey; setup colours `mine hurtigtaster` and `maskinens hurtigtaster` («Tilpass», «Farger», group «Hurtigtaster»). View «Begge» shows no heading per list
 - «Tilpass»: Modules and menu items move by dragging the grip, or with the arrow keys on it
 - «Tilpass»: Every section opens closed, «Moduler» too
 - «Tilpass»: Window title «Tilpass appen» only; the bar holds only «Avbryt» and «Lagre»

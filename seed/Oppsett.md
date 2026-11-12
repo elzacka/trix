@@ -94,7 +94,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 - bakside | #00466a | #7598ad
 - på bakside | #ffffff | #0b1218
 - lenke på bakside | #8fd0ff | #001f66
-- mine hurtigtaster | #fbf6ef | #25221e
+- mine hurtigtaster | #eff7f1 | #1d2520
 - maskinens hurtigtaster | #f2f6f8 | #1f242a
 
 ## Skrift
