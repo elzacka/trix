@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hurtigtaster, view «Begge»: No heading per list; the system's shortcuts sit in cards with a faint tint of the accent colour, in every view
 - «Tilpass»: Modules and menu items move by dragging the grip, or with the arrow keys on it
 - «Tilpass»: Every section opens closed, «Moduler» too
 - Every module: option `flytt` («Flytt med dra og slipp» in «Tilpass») shows a button in the bar, Material's mobiledata_arrows, at half opacity while locked and full while unlocked; unlocked, the tab's items move by dragging the row, or with the arrow keys on the grip, within and between groups, and a group as a whole by dragging its heading, the groups folded to their headings meanwhile; each move saved to the file at once. User guide: «Bruk»

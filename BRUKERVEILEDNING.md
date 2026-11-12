@@ -35,7 +35,7 @@ Menyen er knappen med tre prikker øverst til høyre («Flere valg»). Oppsettet
 
 | Valg | Gjør |
 |---|---|
-| «Visning» | Mine hurtigtaster, maskinens eller begge. Sortering: A–Å eller rekkefølgen i fila |
+| «Visning» | Mine hurtigtaster, maskinens eller begge. Maskinens hurtigtaster har en svak fargetone. Sortering: A–Å eller rekkefølgen i fila |
 | «Importer/Eksporter», «Endre innhold i ‹fane›», «Åpne datamappen» | Innholdet i fanen, se [Innhold i appen](#innhold-i-appen) |
 | «Tilpass appen» | Oppsettet, se [I appen](#i-appen-tilpass-appen) |
 | «Endre hurtigåpner» | Trykk den nye kombinasjonen. Backspace fjerner den |

@@ -306,7 +306,7 @@ function shownLists(tab) {
   const system = has(tab, 'system') ? state.view : 'mine'
   return [
     system !== 'system' && { title: t('mine hurtigtaster'), text: tab.text },
-    system !== 'mine' && { title: systemName(), text: state.system },
+    system !== 'mine' && { title: systemName(), text: state.system, system: true },
   ].filter(Boolean)
 }
 
@@ -314,10 +314,10 @@ function renderShortcuts(tab) {
   const query = tab.query.trim()
   const id = has(tab, 'tasteoppslag') ? lookupId(query, state.os) : null
   const combo = id && formatKeys(query, state.os)[0]
-  const lists = shownLists(tab).map(({ title, text }) => {
+  const lists = shownLists(tab).map(({ title, text, system }) => {
     const parsed = parseShortcuts(text, state.os)
     if (tab.order === 'az') sortShortcuts(parsed)
-    return { title, sections: id ? lookupShortcuts(parsed, id) : filterShortcuts(parsed, query) }
+    return { title, system, sections: id ? lookupShortcuts(parsed, id) : filterShortcuts(parsed, query) }
   })
   if (id && state.hotkey && comboId(state.hotkey, state.os) === id) {
     lists[0].sections.push({ title: state.setup.texts.navn, items: [{ title: t('åpner'), keys: [[{ keys: hotkeyName() }]] }] })
@@ -331,15 +331,14 @@ function renderShortcuts(tab) {
     h('span', { class: 'name' }, segments(linkSegments(item.title))),
     h('span', { class: 'keys' }, item.keys.flatMap((k, i) =>
       [i > 0 && h('span', { class: 'or' }, 'eller'), ...k.map(p => (p.keys ? h('kbd', {}, p.keys) : h('span', { class: 'or' }, p.text)))])))
-  const group = (s, heading) => h('section', {},
-    s.title && h(heading, { 'data-anchor': slug(s.title) }, s.title),
+  const group = s => h('section', {},
+    s.title && h('h2', { 'data-anchor': slug(s.title) }, s.title),
     h('div', { class: 'card' }, boxed(s.items, row, title => segments(linkSegments(title)), Boolean(query || id))))
+  // The system list tells itself apart by its tint; the label keeps the source for a screen reader.
   $('list').replaceChildren(
     ...(sections.length
-      ? lists.length > 1
-        ? lists.filter(l => l.sections.length).map(l =>
-          h('div', { class: 'source' }, h('h2', {}, l.title), l.sections.map(s => group(s, 'h3'))))
-        : sections.map(s => group(s, 'h2'))
+      ? lists.filter(l => l.sections.length).map(l =>
+        h('div', { class: l.system ? 'source system' : 'source', role: 'group', 'aria-label': l.title }, l.sections.map(group)))
       : [id ? emptyState(t('ikke i lista', { taster: combo }))
         : query ? emptyState(t('ingen treff', { søk: query })) : h('p', { class: 'empty' }, t('tom'))]),
   )

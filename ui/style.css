@@ -58,6 +58,7 @@
   --hover: color-mix(in srgb, var(--text) 5%, var(--surface));
   --key: color-mix(in srgb, var(--text) 6%, var(--surface));
   --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  --surface-system: color-mix(in srgb, var(--accent) 5%, var(--surface));
   color-scheme: light dark;
   accent-color: var(--accent);
 }
@@ -328,7 +329,13 @@ section + section { margin-top: 18px; }
 
 .source + .source { margin-top: 28px; }
 
-.source > h2 { margin: 0 0 10px 4px; color: var(--text); font-size: 14px; letter-spacing: 0; text-transform: none; }
+/* The tokens that sit on a card follow its tint. */
+.source.system {
+  --surface: var(--surface-system);
+  --line-soft: color-mix(in srgb, var(--line) 50%, var(--surface));
+  --hover: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --key: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
 
 h2, h3 {
   margin: 0 0 6px 4px;
