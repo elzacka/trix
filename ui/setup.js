@@ -246,7 +246,7 @@ function moduleRow(v, i) {
 
 function menuLabel(key) {
   const labels = {
-    innhold: t('innhold', { fane: '' }).trim(), rediger: t('rediger', { fane: '‹fane›' }), 'åpne mappe': t('åpne mappe'), oppsett: t('oppsett'),
+    innhold: t('innhold', { fane: '' }).trim(), oppsett: t('oppsett'),
     brukerveiledning: t('brukerveiledning'), avslutt: t('avslutt'), versjon: 'Versjon', '---': 'Skillelinje',
   }
   return labels[key]

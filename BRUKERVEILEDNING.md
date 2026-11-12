@@ -35,7 +35,7 @@ Menyen er knappen med tre prikker øverst til høyre («Flere valg»). Oppsettet
 
 | Valg | Gjør |
 |---|---|
-| «Importer/Eksporter», «Endre innhold i ‹fane›», «Åpne datamappen» | Innholdet i fanen, se [Innhold i appen](#innhold-i-appen) |
+| «Databehandling» | «Endre innhold i ‹fane›», «Åpne datamappen», «Importer …» og «Eksporter», se [Innhold i appen](#innhold-i-appen) |
 | «Tilpass appen» | Oppsettet, se [I appen](#i-appen-tilpass-appen) |
 | «Brukerveiledning» | Denne veiledningen, i tekstprogrammet ditt |
 
@@ -83,10 +83,10 @@ Menyen:
 
 | Valg | Gjør |
 |---|---|
-| «Endre innhold i ‹fane›» | Fila i appen. «Lagre»: Ctrl+S / ⌘S. «Avbryt»: Esc |
-| «Importer/Eksporter» → «Importer …» | Henter en Word-, RTF-, Excel- eller CSV-fil (`.docx`, `.rtf`, `.xlsx`, `.csv`) eller en `.md`- eller `.txt`-fil: «Slå sammen» eller «Erstatt». Resultatet åpnes i appen og lagres med «Lagre» |
-| «Importer/Eksporter» → «Eksporter» | Kopi i Nedlastinger. Overskriver aldri en fil |
-| «Åpne datamappen» | Mappa med fila |
+| «Databehandling» → «Endre innhold i ‹fane›» | Fila i appen. «Lagre»: Ctrl+S / ⌘S. «Avbryt»: Esc |
+| «Databehandling» → «Åpne datamappen» | Mappa med fila |
+| «Databehandling» → «Importer …» | Henter en Word-, RTF-, Excel- eller CSV-fil (`.docx`, `.rtf`, `.xlsx`, `.csv`) eller en `.md`- eller `.txt`-fil: «Slå sammen» eller «Erstatt». Resultatet åpnes i appen og lagres med «Lagre» |
+| «Databehandling» → «Eksporter» | Kopi i Nedlastinger. Overskriver aldri en fil |
 
 Med vindustypen «Vanlig vindu» kan du også dra en fil fra Finder eller
 Utforsker inn på en fane. Fila havner i den fanen, og du får de samme valgene.
@@ -212,7 +212,7 @@ Datamappen er skjult som standard.
 
 | Måte | Slik |
 |---|---|
-| Fra appen | «Åpne datamappen» |
+| Fra appen | «Databehandling» → «Åpne datamappen» |
 | Mac, Finder | ⇧⌘G, lim inn stien over, Retur. Skjulte filer av og på: ⇧⌘. |
 | Windows | Windows-tasten+R, skriv `%APPDATA%\Trix`, Enter. Eller lim stien inn i adressefeltet i Filutforsker |
 

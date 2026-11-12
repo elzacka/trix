@@ -27,7 +27,8 @@ En seksjon du sletter, får standardverdiene tilbake.
 - Eksempel: - Telefonliste | oppslag | Telefonliste.md | søk | Søk etter navn eller nummer
 
 ## Meny
-- Valgene i menyen, i rekkefølge: innhold, rediger, åpne mappe, oppsett, brukerveiledning, avslutt, versjon
+- Valgene i menyen, i rekkefølge: innhold, oppsett, brukerveiledning, avslutt, versjon
+- innhold: Undermenyen med «Endre innhold i ‹fane›», «Åpne datamappen», «Importer …» og «Eksporter»
 - ---: Skillelinje
 - Slett en linje for å skjule valget.
 
@@ -68,9 +69,6 @@ En seksjon du sletter, får standardverdiene tilbake.
 ## Meny
 
 - innhold
-- ---
-- rediger
-- åpne mappe
 - oppsett
 - ---
 - brukerveiledning
@@ -134,7 +132,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 - flytt | Flytt innhold
 - grep | Flytt
 - ikke flyttet | Fila er endret utenfor {navn}. Flytt på nytt.
-- innhold | Importer/Eksporter
+- innhold | Databehandling
 - rediger | Endre innhold i {fane}
 - eksporter | Eksporter
 - importer | Importer …

@@ -657,12 +657,12 @@ const DEFAULT_MODULES = [
   { name: 'Steg', module: 'steg', file: 'Steg.md', options: DEFAULT_OPTIONS.steg, placeholder: '' },
 ]
 
-export const MENU = ['innhold', 'rediger', 'åpne mappe', 'oppsett', 'brukerveiledning', 'avslutt', 'versjon', '---']
+export const MENU = ['innhold', 'oppsett', 'brukerveiledning', 'avslutt', 'versjon', '---']
 
-const DEFAULT_MENU = ['innhold', '---', 'rediger', 'åpne mappe', 'oppsett', '---', 'brukerveiledning', 'avslutt', 'versjon']
+const DEFAULT_MENU = ['innhold', 'oppsett', '---', 'brukerveiledning', 'avslutt', 'versjon']
 
 /** A menu that names none of these items gets each list before its item, when it has that item; not in a file that names the text `brukerveiledning`, as each file this version writes does. */
-const ADDED_MENU = { oppsett: ['rediger', 'åpne mappe'], avslutt: ['brukerveiledning'] }
+const ADDED_MENU = { avslutt: ['brukerveiledning'] }
 
 /** Icon names in the setup; `menylinje` (tray) and `app` (window and taskbar) are PNG only. */
 export const ICONS = ['logo', 'app', 'menylinje', 'meny', 'søk', 'tøm', 'tasteoppslag', 'tilbake', 'undermeny', 'fjern', 'snu', 'lås', 'lås opp']
@@ -715,7 +715,7 @@ export const TEXTS = {
   'flytt': 'Flytt innhold',
   'grep': 'Flytt',
   'ikke flyttet': 'Fila er endret utenfor {navn}. Flytt på nytt.',
-  'innhold': 'Importer/Eksporter',
+  'innhold': 'Databehandling',
   'rediger': 'Endre innhold i {fane}',
   'eksporter': 'Eksporter',
   'importer': 'Importer …',
@@ -750,11 +750,14 @@ const key = text => text.trim().toLocaleLowerCase('nb').replace(/^a-å$/, 'a–�
 /** Older names for a section, a menu item and a text, still read. */
 const RENAMED = { visninger: 'moduler', kildedata: 'innhold' }
 
-/** Icons, menu items and texts the app has dropped; every setup from before names them, so they read without a warning. */
-const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned', 'visning', 'hurtigåpner', 'valgt', 'begge', 'a–å', 'filrekkefølge', 'velg hurtigåpner', 'endre hurtigåpner', 'ny hurtigtast'])
+/** Icons and texts the app has dropped; every setup from before names them, so they read without a warning. */
+const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned', 'valgt', 'visning', 'begge', 'a–å', 'filrekkefølge', 'velg hurtigåpner', 'endre hurtigåpner', 'ny hurtigtast'])
+
+/** Menu items the app has dropped or moved into a submenu, read the same way. */
+const RETIRED_MENU = new Set(['visning', 'hurtigåpner', 'rediger', 'åpne mappe'])
 
 /** Texts as an older setup wrote their defaults; they read as today's. */
-const OLDER_TEXTS = { innhold: 'Innhold {fane}', rediger: 'Se og endre i fila', oppsett: 'Tilpass', avslutt: 'Avslutt {navn}' }
+const OLDER_TEXTS = { innhold: ['Innhold {fane}', 'Importer/Eksporter'], rediger: 'Se og endre i fila', oppsett: 'Tilpass', avslutt: 'Avslutt {navn}' }
 
 /** Sections it has replace the defaults; sections it lacks keep them. Problems name the line. */
 export function parseSetup(text) {
@@ -781,7 +784,8 @@ export function parseSetup(text) {
     if (!item || !section) return
     const parts = item[1].split(/\s*(?<!\\)\|\s*/).map(part => part.replace(/\\\|/g, '|').trim())
     const name = key(parts[0])
-    if (section !== 'moduler' && RETIRED.has(name)) return
+    if ((section === 'ikoner' || section === 'tekster') && RETIRED.has(name)) return
+    if (section === 'meny' && RETIRED_MENU.has(name)) return
     if (section === 'moduler') {
       const [title, module = '', file = '', options, placeholder = ''] = parts
       if (!title || !module || !file) return problem(i, 'Skriv navn, modul og fil, skilt med |')
@@ -833,7 +837,7 @@ export function parseSetup(text) {
       const text = RENAMED[name] ?? name
       if (!(text in TEXTS)) return problem(i, `«${parts[0]}» er ikke en tekst i oppsettet`)
       const value = parts.slice(1).join(' | ').replaceAll('{visning}', '{fane}')
-      setup.texts[text] = value === OLDER_TEXTS[text] ? TEXTS[text] : value
+      setup.texts[text] = [OLDER_TEXTS[text]].flat().includes(value) ? TEXTS[text] : value
       named.add(text)
     }
   })

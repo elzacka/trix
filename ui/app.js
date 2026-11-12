@@ -266,7 +266,7 @@ function render() {
   $('error').hidden = !problems.length
   // A live region: a new node is read out again, so only on a change.
   if ($('error').textContent !== problems.join('')) $('error').replaceChildren(...problems.map(p => h('p', {}, p)))
-  for (const id of ['content-label', 'edit-file', 'reveal-file']) $(id).closest('[data-item]').classList.toggle('unused', !tab)
+  $('content-label').closest('[data-item]').classList.toggle('unused', !tab)
   $('content-label').textContent = t('innhold', { fane: tab?.name ?? '' })
   $('edit-file').textContent = t('rediger', { fane: tab?.name ?? '' })
   $('quit').textContent = t('avslutt')

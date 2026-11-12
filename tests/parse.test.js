@@ -281,10 +281,10 @@ test('setup: the older names Visninger, kildedata and {visning} still read', () 
   assert.match(formatSetup(setup, '# Oppsett'), /\n## Moduler\n\n- K \| kort \| K\.md/)
 })
 
-test('setup: a menu that names none of the added items gets them before oppsett and avslutt, where it has them', () => {
+test('setup: a menu without brukerveiledning gets it before avslutt, where it has that', () => {
   const menu = items => parseSetup(`## Meny\n${items.map(i => `- ${i}`).join('\n')}`).menu
-  assert.deepEqual(menu(['innhold', '---', 'oppsett', 'hurtigåpner', '---', 'avslutt', 'versjon']),
-    ['innhold', '---', 'rediger', 'åpne mappe', 'oppsett', '---', 'brukerveiledning', 'avslutt', 'versjon'])
+  assert.deepEqual(menu(['innhold', '---', 'rediger', 'åpne mappe', 'oppsett', 'hurtigåpner', '---', 'avslutt', 'versjon']),
+    ['innhold', '---', 'oppsett', '---', 'brukerveiledning', 'avslutt', 'versjon'])
   assert.deepEqual(menu(['innhold', 'avslutt']), ['innhold', 'brukerveiledning', 'avslutt'])
   assert.deepEqual(menu(['oppsett', 'brukerveiledning']), ['oppsett', 'brukerveiledning'])
   // «Tilpass» with all three off: its file names every text
@@ -299,6 +299,7 @@ test('setup: menu items, texts and icons the app has dropped read without a warn
 
 test('setup: an older default text reads as today\'s', () => {
   const setup = parseSetup('## Tekster\n- innhold | Innhold {fane}\n- rediger | Se og endre i fila\n- oppsett | Tilpass\n- avslutt | Avslutt {navn}\n- tom | Ingenting')
+  assert.equal(parseSetup('## Tekster\n- innhold | Importer/Eksporter').texts.innhold, TEXTS.innhold)
   assert.deepEqual([setup.texts.innhold, setup.texts.rediger, setup.texts.oppsett, setup.texts.avslutt, setup.texts.tom], [TEXTS.innhold, TEXTS.rediger, TEXTS.oppsett, TEXTS.avslutt, 'Ingenting'])
 })
 
