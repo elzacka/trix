@@ -10,6 +10,7 @@
 - Oppslag: A line `Engelsk: …` (also `**Engelsk:** …`) shows under «Også» in the same small grey text, and search finds it like an alias (text `engelsk`)
 - Every module: `::: Tittel` … `:::` folds content under the title, closed until opened, its bold title the only mark; open while searching and when a link lands inside. User guide: «Innhold i en lukket boks»
 
+- Libraries beside the templates in `seed/maler/` to copy groups from: Hurtigtaster for Edge and Chrome; Oppslag for EBA, M365, and digitalisering og KI
 ## 3.1.0 - 2026-11-10
 
 - Windows: a package for the Microsoft Store, signed by Microsoft. The data folder stays `%APPDATA%\Trix`
