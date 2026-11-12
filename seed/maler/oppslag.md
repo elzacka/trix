@@ -7,6 +7,7 @@ Dette er innholdet i fanen. Endre det som du vil.
 - ### Navn: Oppslag
 - Linjene under oppslaget: Forklaringen. Tom linje: Nytt avsnitt.
 - #### Overskrift, - punktliste, 1. nummerert liste
+- ::: Tittel: Lukket boks. Innholdet under står i boksen frem til en linje med bare :::. Trykk på tittelen for å åpne den.
 - Også: Andre navn, skilt med komma
 - Engelsk: Det engelske navnet
 - #emneknagg #flere
@@ -19,12 +20,11 @@ Dette er innholdet i fanen. Endre det som du vil.
 
 ### Egenberedskap
 Egenberedskap handler om å være forberedt på kriser. Det er det du gjør selv for å klare deg hvis for eksempel strøm, vann eller mobilnett ikke virker. Myndighetene anbefaler at flest mulig kan klare seg selv i en uke.
-Også: Beredskap hjemme
 #egenberedskap
 
 ### Nødvarsel
 Varsel til alle mobiler i et område om akutte og alvorlige hendelser som truer liv og helse. Et nødvarsel inneholder informasjon om hva som skjer, og hva du bør gjøre for å beskytte deg selv.
-Også: Cell broadcast
+Engelsk: Cell broadcast
 #varsling
 
 ### ROS-analyse
@@ -52,7 +52,7 @@ Også: Sirene
 #nød
 
 ### Legevakt
-**116 117**: Når du trenger lege og det ikke kan vente til fastlegen.
+**116 117**: Når du trenger lege og det ikke kan vente.
 #nød
 
 ### Politi

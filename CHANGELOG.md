@@ -9,8 +9,9 @@
 - Every module: option `flytt` («Flytt med dra og slipp» in «Tilpass») shows a button in the bar, Material's mobiledata_arrows, at half opacity while locked and full while unlocked; unlocked, the tab's items move by dragging the row, or with the arrow keys on the grip, within and between groups, and a group as a whole by dragging its heading, the groups folded to their headings meanwhile; each move saved to the file at once. User guide: «Bruk»
 - Oppslag: A line `Engelsk: …` (also `**Engelsk:** …`) shows under «Også» in the same small grey text, and search finds it like an alias (text `engelsk`)
 - Every module: `::: Tittel` … `:::` folds content under the title, closed until opened, its bold title the only mark; open while searching and when a link lands inside. User guide: «Innhold i en lukket boks»
-
+- Templates: each file's top comment names `::: Tittel`; Kort with neutral placeholder cards
 - Libraries beside the templates in `seed/maler/` to copy groups from: Hurtigtaster for Edge and Chrome; Oppslag for EBA, M365, and digitalisering og KI
+
 ## 3.1.0 - 2026-11-10
 
 - Windows: a package for the Microsoft Store, signed by Microsoft. The data folder stays `%APPDATA%\Trix`

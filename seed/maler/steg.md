@@ -9,6 +9,7 @@ Dette er innholdet i fanen. Endre det som du vil.
 - #### Overskrift: Et steg eller en del av veiledningen
 - Avsnitt, - punktliste, 1. nummerert liste. Tom linje: Nytt avsnitt.
 - | Navn | Nummer |: Tabell med én rad per linje. Etter overskriftsraden: | --- | --- |
+- ::: Tittel: Lukket boks. Innholdet under står i boksen frem til en linje med bare :::. Trykk på tittelen for å åpne den.
 - #emneknagg #flere
 - **fet**, *kursiv*, [lenke](https://…)
 - [tekst](Oppslag.md#nødvarsel): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.

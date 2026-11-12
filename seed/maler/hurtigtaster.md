@@ -6,6 +6,7 @@ Dette er innholdet i fanen. Endre det som du vil.
 - ## Navn: Gruppe
 - - Navn | taster: Like taster på Windows og Mac
 - - Navn | Windows-taster | Mac-taster: Ulike taster. Tomt felt: Vises ikke på det systemet.
+- ::: Tittel: Lukket boks. Hurtigtastene under står i boksen frem til en linje med bare :::. Trykk på tittelen for å åpne den.
 - «eller» mellom to hurtigtaster for samme handling
 - "tekst" eller «tekst»: Vises som tekst, ikke som taster. Eksempel: "hold inne" ⌘W
 - \|: Tegnet | i et navn
