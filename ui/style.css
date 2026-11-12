@@ -823,4 +823,4 @@ section.dragging > .group-head { color: var(--accent); }
 main.drop-target, [role="tab"].drop-target { outline-offset: -4px; }
 
 .link { align-self: flex-start; margin-top: 14px; padding: 0; border: 0; background: none; }
-#setup-title:focus { outline: none; }
+#setup .editor-bar { justify-content: flex-end; }

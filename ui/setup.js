@@ -56,7 +56,7 @@ async function start() {
   ]
   dirty = false
   discarding = false
-  document.title = `${t('oppsett')}: ${draft.texts.navn}`
+  document.title = t('oppsett')
   win.setTitle(document.title)
   $('setup-title').textContent = t('oppsett')
   $('setup-save').textContent = t('lagre')
