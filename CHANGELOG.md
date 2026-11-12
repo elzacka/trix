@@ -3,6 +3,7 @@
 ## Unreleased
 
 - «Tilpass»: Modules and menu items move by dragging the grip, or with the arrow keys on it
+- «Tilpass»: Every section opens closed, «Moduler» too
 - Every module: option `flytt` («Flytt med dra og slipp» in «Tilpass») shows a lock in the bar; unlocked, the tab's items move by dragging the row, or with the arrow keys on the grip, within and between groups, and a group as a whole by dragging its heading, the groups folded to their headings meanwhile; each move saved to the file at once. User guide: «Bruk»
 - Oppslag: A line `Engelsk: …` (also `**Engelsk:** …`) shows under «Også» in the same small grey text, and search finds it like an alias (text `engelsk`)
 - Every module: `::: Tittel` … `:::` folds content under the title, closed until opened, its bold title the only mark; open while searching and when a link lands inside. User guide: «Innhold i en lukket boks»

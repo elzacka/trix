@@ -40,7 +40,7 @@ let draft = null
 let menuRows = []
 let dirty = false
 let discarding = false
-let open = new Set(['moduler'])
+let open = new Set()
 
 const t = (key, values) => fill(draft.texts[key], { navn: draft.texts.navn, ...values })
 const mod = e => (/Mac/.test(navigator.userAgent) ? e.metaKey : e.ctrlKey)
