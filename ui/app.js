@@ -28,8 +28,6 @@ const state = {
   /** The setup's modules with their file, search, tags and the open entry. */
   modules: [],
   hotkey: '',
-  view: 'mine',
-  system: '',
   importing: '',
   /** Where links were followed from, latest last. */
   trail: [],
@@ -118,17 +116,12 @@ async function loadIcons(setup, problems) {
   }
 }
 
-/** Read only when shown: on a Mac this reads the system's settings. */
-async function loadSystem() {
-  if (state.view !== 'mine' && !state.system && state.modules.some(v => has(v, 'system'))) state.system = await invoke('system_list')
-}
-
 async function load() {
   const problems = []
   try {
     const loaded = await invoke('load')
     Object.assign(state, {
-      os: loaded.os, version: loaded.version, hotkey: loaded.hotkey, view: loaded.view, setupText: loaded.setup,
+      os: loaded.os, version: loaded.version, hotkey: loaded.hotkey, setupText: loaded.setup,
     })
     state.setup = parseSetup(loaded.setup)
     problems.push(...state.setup.problems)
@@ -152,8 +145,6 @@ async function load() {
     }))
     if (state.tab >= state.modules.length) state.tab = 0
     problems.push(...linkProblems(state.modules))
-    state.system = ''
-    await loadSystem().catch(error => problems.push(String(error)))
     if (loaded.hotkeyTaken) problems.push(t('opptatt', { taster: hotkeyName() }))
     problems.push(...applySetup())
     await loadIcons(state.setup, problems)
@@ -238,8 +229,6 @@ function resolved(mode) {
   return colors
 }
 
-const systemName = () => t('systemets hurtigtaster', { system: state.os === 'mac' ? 'macOS' : 'Windows' })
-
 const hotkeyName = () => formatKeys(state.hotkey, state.os)[0] ?? ''
 
 // List view
@@ -290,28 +279,16 @@ function emptyState(text) {
   return h('div', { class: 'empty' }, h('p', {}, text), h('button', { onclick: clearAll }, t('vis alt')))
 }
 
-/** The user's list first: the shortcuts they chose themselves. */
-function shownLists(tab) {
-  const system = has(tab, 'system') ? state.view : 'mine'
-  return [
-    system !== 'system' && { title: t('mine hurtigtaster'), text: tab.text },
-    system !== 'mine' && { title: systemName(), text: state.system, system: true },
-  ].filter(Boolean)
-}
-
 function renderShortcuts(tab) {
   const query = tab.query.trim()
   const id = has(tab, 'tasteoppslag') ? lookupId(query, state.os) : null
   const combo = id && formatKeys(query, state.os)[0]
-  const lists = shownLists(tab).map(({ title, text, system }) => {
-    const parsed = parseShortcuts(text, state.os)
-    if (has(tab, 'a–å')) sortShortcuts(parsed)
-    return { title, system, sections: id ? lookupShortcuts(parsed, id) : filterShortcuts(parsed, query) }
-  })
+  const parsed = parseShortcuts(tab.text, state.os)
+  if (has(tab, 'a–å')) sortShortcuts(parsed)
+  const sections = id ? lookupShortcuts(parsed, id) : filterShortcuts(parsed, query)
   if (id && state.hotkey && comboId(state.hotkey, state.os) === id) {
-    lists[0].sections.push({ title: state.setup.texts.navn, items: [{ title: t('åpner'), keys: [[{ keys: hotkeyName() }]] }] })
+    sections.push({ title: state.setup.texts.navn, items: [{ title: t('åpner'), keys: [[{ keys: hotkeyName() }]] }] })
   }
-  const sections = lists.flatMap(l => l.sections)
   const count = sections.reduce((n, s) => n + s.items.length, 0)
   const found = t('treff', { antall: count })
   $('tools').replaceChildren(...(id && count ? [h('span', {}, `${combo}: ${found}`)] : []))
@@ -323,11 +300,9 @@ function renderShortcuts(tab) {
   const group = s => h('section', {},
     s.title && h('h2', { 'data-anchor': slug(s.title) }, s.title),
     h('div', { class: 'card' }, boxed(s.items, row, title => segments(linkSegments(title)), Boolean(query || id))))
-  // The label names the source for a screen reader.
   $('list').replaceChildren(
     ...(sections.length
-      ? lists.filter(l => l.sections.length).map(l =>
-        h('div', { class: 'source', role: 'group', 'aria-label': l.title }, l.sections.map(group)))
+      ? sections.map(group)
       : [id ? emptyState(t('ikke i lista', { taster: combo }))
         : query ? emptyState(t('ingen treff', { søk: query })) : h('p', { class: 'empty' }, t('tom'))]),
   )
@@ -392,7 +367,6 @@ function here(link) {
   const id = tab.reading ?? tab.open
   return {
     file: tab.file,
-    view: state.view,
     place: (id != null && parseEntries(tab.text).flatMap(s => s.entries).find(e => e.id === id)?.title) || tab.name,
     tabs: new Map(state.modules.map(({ file, query, tags, open, reading }) => [file, { query, tags, open, reading }])),
     scroll: $('tabpanel').scrollTop,
@@ -405,8 +379,6 @@ async function followContent(link, href) {
   const at = linkedTab(state.modules, file, state.tab)
   if (at < 0) return
   state.trail.push(here(link))
-  // The user's own shortcuts must show; «Tilbake til …» sets the view back.
-  if (state.view === 'system' && state.modules[at].module === 'hurtigtaster' && has(state.modules[at], 'system')) await setView('begge').then(error => error && fail(error))
   const tab = state.modules[at]
   const found = (anchor && findAnchor(tab.text, tab.module, anchor, state.os)) || {}
   Object.assign(tab, { query: '', tags: [], open: null, reading: null })
@@ -436,11 +408,9 @@ function land(found, tab) {
   ;(found.anchor ? target : target.querySelector('button')).focus({ preventScroll: true })
 }
 
-async function goBack() {
+function goBack() {
   const from = state.trail.pop()
-  // A second click while the first waits for the view.
   if (!from) return
-  if (from.view !== state.view) await setView(from.view).then(error => error && fail(error))
   for (const tab of state.modules) Object.assign(tab, from.tabs.get(tab.file))
   const at = state.modules.findIndex(tab => tab.file === from.file)
   if (at >= 0) state.tab = at
@@ -639,8 +609,7 @@ function selectTab(i) {
 
 // Moving: with the lock open, the tab's items move by the grip or the buttons, each move saved at once.
 
-/** The user's own list moves, never the system's. */
-const canMove = tab => has(tab, 'flytt') && !(tab.module === 'hurtigtaster' && has(tab, 'system') && state.view === 'system')
+const canMove = tab => has(tab, 'flytt')
 
 /** Every item in file order: no search, tags or A–Å while the lock is open. */
 function renderMoving(tab) {
@@ -845,7 +814,7 @@ async function saveEdit() {
   }
 }
 
-// Menu, view and hotkey
+// Menu and hotkey
 
 function closeMenu() {
   $('menu').hidden = true
@@ -875,18 +844,7 @@ function fail(message) {
   render()
 }
 
-/** The view and the hotkey belong to the device; «Tilpass» sets them through the main window, which shows them. */
-async function setView(view) {
-  try {
-    await invoke('set_view', { view })
-    state.view = view
-    await loadSystem()
-  } catch (error) {
-    return String(error)
-  }
-  render()
-}
-
+/** The hotkey belongs to the device; «Tilpass» sets it through the main window, which shows it. */
 async function setHotkey(hotkey) {
   try {
     await invoke('set_hotkey', { hotkey })
@@ -897,10 +855,9 @@ async function setHotkey(hotkey) {
   render()
 }
 
-const sendDevice = error => emitTo('tilpass', 'device', { os: state.os, hotkey: hotkeyName(), view: state.view, error })
+const sendDevice = error => emitTo('tilpass', 'device', { os: state.os, hotkey: hotkeyName(), error })
 
 own.listen('device-wanted', () => sendDevice())
-own.listen('set-view', async ({ payload }) => sendDevice(await setView(payload)))
 own.listen('set-hotkey', async ({ payload }) => sendDevice(await setHotkey(payload)))
 
 async function exportList() {

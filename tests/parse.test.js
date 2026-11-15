@@ -219,7 +219,7 @@ test('setup: modules in order, options, the same module twice', () => {
   assert.deepEqual(setup.problems, [])
   assert.deepEqual(setup.modules.map(v => [v.name, v.module, v.file, v.options, v.placeholder]), [
     ['Ordliste', 'oppslag', 'Ordliste.md', ['søk', 'emneknagger', 'a–å'], ''],
-    ['Taster', 'hurtigtaster', 'Taster.md', ['søk', 'system'], ''],
+    ['Taster', 'hurtigtaster', 'Taster.md', ['søk'], ''],
     ['Spørsmål', 'oppslag', 'Spørsmål og svar.md', ['søk', 'a–å'], ''],
     ['Telefonliste', 'oppslag', 'Telefonliste.md', ['søk'], 'Navn eller nummer'],
     ['Lenker', 'oppslag', 'Lenker.md', ['søk', 'emneknagger', 'a–å'], 'Finn en lenke'],
@@ -449,14 +449,6 @@ test('merge adds missing entries with all their lines, keeps the user\'s entries
   ].join('\n'))
   assert.equal(mergeEntries('## B\n### C\nc', '### A\na'), '### A\na\n\n## B\n### C\nc\n')
   assert.equal(mergeEntries('## G\n### E\n- en\n  to', '## G\n### F\nf'), '## G\n### E\n- en\n  to\n\n### F\nf\n')
-})
-
-test('the Windows list parses whole', () => {
-  const text = readFileSync(new URL('../system/Windows.md', import.meta.url), 'utf8')
-  const sections = parseShortcuts(text, 'windows')
-  const lines = text.split('\n').filter(l => l.startsWith('- ')).length
-  assert.equal(sections.reduce((n, s) => n + s.items.length, 0), lines)
-  for (const s of sections) assert.equal(new Set(s.items.map(i => i.title)).size, s.items.length, s.title)
 })
 
 test('shortcuts A–Å: groups and their lines, ungrouped lines first', () => {

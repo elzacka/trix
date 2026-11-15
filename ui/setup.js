@@ -14,10 +14,9 @@ const $ = id => document.getElementById(id)
 
 const MODULE_NAMES = { hurtigtaster: 'Hurtigtaster', oppslag: 'Oppslag', kort: 'Kort', steg: 'Steg' }
 const OPTION_NAMES = {
-  'søk': 'Søkefelt', tasteoppslag: 'Slå opp hurtigtaster', system: 'Maskinens egne hurtigtaster', emneknagger: 'Emneknagger',
+  'søk': 'Søkefelt', tasteoppslag: 'Slå opp hurtigtaster', emneknagger: 'Emneknagger',
   flytt: 'Flytt med dra og slipp',
 }
-const VIEWS = { mine: 'Mine', system: 'Maskinens', begge: 'Begge' }
 const MODIFIERS = ['Meta', 'Control', 'Alt', 'Shift']
 // The colours by where they show, under the names «Tilpass» gives them
 const COLOR_GROUPS = [
@@ -42,7 +41,7 @@ let menuRows = []
 let dirty = false
 let discarding = false
 let open = new Set()
-/** The main window's view and hotkey on this device: { os, hotkey, view }. */
+/** The main window's hotkey on this device: { os, hotkey }. */
 let device = null
 let recording = false
 
@@ -226,7 +225,7 @@ function moduleRow(v, i) {
       iconButton(`Fjern ${v.name}`, REMOVE, () => { draft.modules.splice(i, 1); change(true) })),
     h('div', { class: 'checks' }, OPTIONS[v.module].filter(o => o !== 'a–å').map(o => checkbox(OPTION_NAMES[o], v.options.includes(o), on => {
       v.options = OPTIONS[v.module].filter(x => (x === o ? on : v.options.includes(x)))
-      change(o === 'søk' || o === 'system')
+      change(o === 'søk')
     }))),
     field('Sortering', h('select', {
       onchange: e => { v.options = OPTIONS[v.module].filter(x => (x === 'a–å' ? e.target.value === 'az' : v.options.includes(x))); change() },
@@ -265,17 +264,11 @@ function menu() {
   return [list, h('div', { class: 'add' }, h('button', { class: 'button', onclick: () => apply([...menuRows, { key: '---', on: true }]) }, 'Legg til skillelinje'))]
 }
 
-// This device: the view and the hotkey take effect at once, through the main window, and never reach `Oppsett.md`.
+// This device: the hotkey takes effect at once, through the main window, and never reach `Oppsett.md`.
 
 function deviceFields() {
   if (!device) return []
-  const system = draft.modules.some(v => v.module === 'hurtigtaster' && v.options.includes('system'))
   return [
-    system && h('div', { class: 'field', role: 'radiogroup', 'aria-labelledby': 'setup-view' },
-      h('span', { id: 'setup-view' }, 'Hurtigtaster som vises'),
-      h('div', { class: 'checks' }, Object.entries(VIEWS).map(([view, label]) => h('label', { class: 'check' }, h('input', {
-        type: 'radio', name: 'setup-view', checked: device.view === view, onchange: () => emitTo('main', 'set-view', view),
-      }), label)))),
     h('div', { class: 'field' },
       h('span', { id: 'setup-hotkey' }, 'Hurtigåpner'),
       h('div', { class: 'row-line' },
@@ -289,7 +282,7 @@ function deviceFields() {
 
 function renderDevice() {
   const focused = document.activeElement?.id
-  $('setup-device')?.replaceChildren(...deviceFields().filter(Boolean))
+  $('setup-device')?.replaceChildren(...deviceFields())
   if (focused) $(focused)?.focus()
 }
 

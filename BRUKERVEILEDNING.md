@@ -53,7 +53,7 @@ Moduler. Hver fane viser én modul:
 
 | Modul          | Passer til                                                                                         |
 | -------------- | -------------------------------------------------------------------------------------------------- |
-| `hurtigtaster` | Hurtigtaster for et program, med Windows- og Mac-taster. Valget «Maskinens egne hurtigtaster» tar dem med |
+| `hurtigtaster` | Hurtigtaster for et program, med Windows- og Mac-taster |
 | `oppslag`      | Ordliste, oppslagsverk, spørsmål og svar, telefonliste                                             |
 | `kort`         | «Snu-kort» med forside og bakside: Tiltakskort, opplæring. «Kort i bredden» og «Kort i høyden» bestemmer hvor mange kort fanen viser |
 | `steg`         | Veiledninger med steg                                                                              |
@@ -66,7 +66,7 @@ Et eget vindu ved siden av appen. Du ser endringene i sanntid.
 |---|---|
 | «Moduler» | Legg til, fjern, flytt. Navn, modul, fil, valg, tekst i søkefeltet, antall kort i bredden og høyden. «Sortering»: «A–Å» sorterer gruppene og innholdet i hver gruppe, og en fane uten grupper får én gruppe per forbokstav. «A–Å» er standard for oppslag og steg. «Rekkefølgen i fila» viser innholdet slik det står i fila |
 | «Meny» | Rekkefølge, valg av og på, skillelinjer |
-| «Denne maskinen» | «Hurtigtaster som vises»: Mine, maskinens eller begge. «Hurtigåpner»: Trykk på «Endre» og deretter den nye kombinasjonen. Backspace fjerner den, og Esc avbryter. Endringene gjelder med en gang og bare på denne maskinen |
+| «Denne maskinen» | «Hurtigåpner»: Trykk på «Endre» og deretter den nye kombinasjonen. Backspace fjerner den, og Esc avbryter. Endringene gjelder med en gang og bare på denne maskinen |
 | «Farger» | Lys og mørk modus. Varsel når kontrasten er lavere enn 4,5:1. «Bruk standardfargene» |
 | «Skrift og vindu» | Skrift, skrift på taster, størrelse. Vindustype: «Panel ved ikonet» eller «Vanlig vindu». Bredde, høyde |
 | «Ikoner» | SVG eller PNG: «Velg fil …» eller dra fila inn. Krysset gir standardikonet tilbake |

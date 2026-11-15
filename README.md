@@ -20,9 +20,6 @@ Download and install: [INSTALLERING.md](INSTALLERING.md). Use and customize:
 comment of [seed/Oppsett.md](seed/Oppsett.md) and of each template in
 [seed/maler/](seed/maler/).
 
-The option `system` reads, on macOS, System Settings → Keyboard Shortcuts and
-App Shortcuts each time the app opens; on Windows [system/Windows.md](system/Windows.md).
-
 ## App icon
 
 The icon in Finder, the Dock and Explorer is part of the build (the setup's

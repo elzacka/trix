@@ -635,7 +635,7 @@ export function moveGroup(text, module, from, to) {
 export const MODULES = ['hurtigtaster', 'oppslag', 'kort', 'steg']
 
 export const OPTIONS = {
-  hurtigtaster: ['søk', 'tasteoppslag', 'system', 'a–å', 'flytt'],
+  hurtigtaster: ['søk', 'tasteoppslag', 'a–å', 'flytt'],
   oppslag: ['søk', 'emneknagger', 'a–å', 'flytt'],
   kort: ['søk', 'emneknagger', 'a–å', 'flytt'],
   steg: ['søk', 'emneknagger', 'a–å', 'flytt'],
@@ -656,7 +656,7 @@ const CARD_AXIS = { bredden: 'columns', 'høyden': 'rows' }
 export const SETUP_FILE = 'Oppsett.md'
 
 const DEFAULT_MODULES = [
-  { name: 'Hurtigtaster', module: 'hurtigtaster', file: 'Hurtigtaster.md', options: ['søk', 'tasteoppslag', 'system'], placeholder: '' },
+  { name: 'Hurtigtaster', module: 'hurtigtaster', file: 'Hurtigtaster.md', options: DEFAULT_OPTIONS.hurtigtaster, placeholder: '' },
   { name: 'Oppslag', module: 'oppslag', file: 'Oppslag.md', options: DEFAULT_OPTIONS.oppslag, placeholder: '' },
   { name: 'Kort', module: 'kort', file: 'Kort.md', options: DEFAULT_OPTIONS.kort, placeholder: '' },
   { name: 'Steg', module: 'steg', file: 'Steg.md', options: DEFAULT_OPTIONS.steg, placeholder: '' },
@@ -714,8 +714,6 @@ export const TEXTS = {
   'tilbake': 'Tilbake',
   'tilbake til': 'Tilbake til {sted}',
   'bli her': 'Bli her',
-  'mine hurtigtaster': 'Mine hurtigtaster',
-  'systemets hurtigtaster': 'Hurtigtaster i {system}',
   'flytt': 'Flytt innhold',
   'grep': 'Flytt',
   'ikke flyttet': 'Fila er endret utenfor {navn}. Flytt på nytt.',
@@ -755,10 +753,14 @@ const key = text => text.trim().toLocaleLowerCase('nb').replace(/^a-å$/, 'a–�
 const RENAMED = { visninger: 'moduler', kildedata: 'innhold' }
 
 /** Icons and texts the app has dropped; every setup from before names them, so they read without a warning. */
-const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned', 'valgt', 'visning', 'begge', 'a–å', 'filrekkefølge', 'velg hurtigåpner', 'endre hurtigåpner', 'ny hurtigtast'])
+const RETIRED = new Set(['til toppen', 'flytt opp', 'flytt ned', 'valgt', 'visning', 'begge', 'a–å', 'filrekkefølge', 'velg hurtigåpner', 'endre hurtigåpner', 'ny hurtigtast',
+  'mine hurtigtaster', 'systemets hurtigtaster'])
 
 /** Menu items the app has dropped or moved into a submenu, read the same way. */
 const RETIRED_MENU = new Set(['visning', 'hurtigåpner', 'rediger', 'åpne mappe'])
+
+/** Module options the app has dropped, read the same way. */
+const RETIRED_OPTIONS = new Set(['system'])
 
 /** Texts as an older setup wrote their defaults; they read as today's. */
 const OLDER_TEXTS = { innhold: ['Innhold {fane}', 'Importer/Eksporter'], rediger: 'Se og endre i fila', oppsett: 'Tilpass', avslutt: 'Avslutt {navn}' }
@@ -797,7 +799,7 @@ export function parseSetup(text) {
       if (!contentName(file)) return problem(i, `«${file}» må være et filnavn som slutter på .md`)
       const chosen = options === undefined || (!options && placeholder) ? DEFAULT_OPTIONS[key(module)] : options.split(',').map(key).filter(Boolean)
       const count = {}
-      const flags = chosen.filter(o => {
+      const flags = chosen.filter(o => !RETIRED_OPTIONS.has(o)).filter(o => {
         const [, n, axis] = (key(module) === 'kort' && o.match(CARD_OPTION)) || []
         if (!axis) return true
         const [min, max] = CARD_COUNT

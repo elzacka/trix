@@ -317,8 +317,6 @@ main {
 
 section + section { margin-top: 18px; }
 
-.source + .source { margin-top: 28px; }
-
 h2, h3 {
   margin: 0 0 6px 4px;
   color: var(--muted);

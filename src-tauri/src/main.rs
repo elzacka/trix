@@ -25,8 +25,6 @@ use tauri::{
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 use tauri_plugin_opener::OpenerExt;
 
-mod system;
-
 use tauri::RunEvent;
 
 /// Written when missing; after that the files are the user's.
@@ -51,15 +49,10 @@ struct Settings {
     /// None: the default. Empty: no hotkey.
     #[serde(rename = "hurtigtast", skip_serializing_if = "Option::is_none")]
     hotkey: Option<String>,
-    /// Which shortcuts the list shows: None or «mine», «system», «begge».
-    #[serde(rename = "vis", skip_serializing_if = "Option::is_none")]
-    view: Option<String>,
     /// The setup's window type, kept so the app starts in it: «panel» or «vindu».
     #[serde(rename = "vindu", skip_serializing_if = "Option::is_none")]
     mode: Option<String>,
 }
-
-const VIEWS: [&str; 3] = ["mine", "system", "begge"];
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -69,7 +62,6 @@ struct Loaded {
     setup: String,
     hotkey: String,
     hotkey_taken: bool,
-    view: String,
 }
 
 /// The folder the app sits in: next to the .exe, or next to the .app.
@@ -169,10 +161,6 @@ fn current_hotkey() -> String {
     settings().hotkey.unwrap_or_else(|| DEFAULT_HOTKEY.into())
 }
 
-fn current_view() -> String {
-    settings().view.filter(|v| VIEWS.contains(&v.as_str())).unwrap_or_else(|| VIEWS[0].into())
-}
-
 #[tauri::command]
 fn load(app: AppHandle) -> Result<Loaded, String> {
     let dir = data_dir();
@@ -187,7 +175,6 @@ fn load(app: AppHandle) -> Result<Loaded, String> {
         setup,
         hotkey,
         hotkey_taken,
-        view: current_view(),
     })
 }
 
@@ -242,20 +229,6 @@ fn read_content(name: String, module: String, title: String) -> Result<String, S
         .map(|(_, text)| text.replace("{navn}", &title))
         .ok_or_else(|| format!("Ukjent modul: {module}"))?;
     read_or_seed(&file_path(&name)?, &template)
-}
-
-/// The system's shortcuts in the format of a hurtigtaster file; read only when a tab shows them.
-#[tauri::command]
-fn system_list() -> Result<String, String> {
-    system::list()
-}
-
-#[tauri::command]
-fn set_view(view: String) -> Result<(), String> {
-    if !VIEWS.contains(&view.as_str()) {
-        return Err(format!("Ukjent visning: {view}"));
-    }
-    write_settings(&Settings { view: Some(view), ..settings() })
 }
 
 /// A copy of the user's content file in Downloads, shown in Finder or Explorer; never over an existing file.
@@ -725,7 +698,7 @@ fn main() {
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![
-            load, read_content, system_list, save, reveal_file, open_guide, open_url, set_hotkey, set_view, set_tray,
+            load, read_content, save, reveal_file, open_guide, open_url, set_hotkey, set_tray,
             set_size, set_tray_icon, read_icon, export_content, hold, hide, quit, set_mode, set_app_icon,
             open_setup, read_setup, save_setup, open_setup_file, add_icon, read_dropped
         ])

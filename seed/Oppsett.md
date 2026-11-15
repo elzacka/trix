@@ -18,7 +18,6 @@ En seksjon du sletter, får standardverdiene tilbake.
 - Valg, skilt med komma. Uten valg får hurtigtaster søk og tasteoppslag, kort søk og emneknagger, og oppslag og steg søk, emneknagger og a–å.
   - søk: Søkefelt
   - tasteoppslag: Slår opp en hurtigtast du trykker eller skriver, og viser knappen med tastaturet i søkefeltet (hurtigtaster)
-  - system: Viser også maskinens egne hurtigtaster (hurtigtaster)
   - emneknagger: Trykk på en #emneknagg for å se alt med samme emne (oppslag, kort, steg)
   - a–å: Sorterer gruppene og innholdet i hver gruppe alfabetisk. En fil uten grupper får én gruppe per forbokstav. Uten valget står innholdet i samme rekkefølge som i fila.
   - flytt: Viser en knapp med to piler øverst i appen. Trykk på den for å låse opp og flytte innholdet i fanen. Dra det dit du vil ha det, eller velg grepet og bruk piltastene.
@@ -61,7 +60,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 
 ## Moduler
 
-- Hurtigtaster | hurtigtaster | Hurtigtaster.md | søk, tasteoppslag, system
+- Hurtigtaster | hurtigtaster | Hurtigtaster.md | søk, tasteoppslag
 - Oppslag | oppslag | Oppslag.md | søk, emneknagger, a–å
 - Kort | kort | Kort.md | søk, emneknagger
 - Steg | steg | Steg.md | søk, emneknagger, a–å
@@ -125,8 +124,6 @@ En seksjon du sletter, får standardverdiene tilbake.
 - tilbake | Tilbake
 - tilbake til | Tilbake til {sted}
 - bli her | Bli her
-- mine hurtigtaster | Mine hurtigtaster
-- systemets hurtigtaster | Hurtigtaster i {system}
 - flytt | Flytt innhold
 - grep | Flytt
 - ikke flyttet | Fila er endret utenfor {navn}. Flytt på nytt.
