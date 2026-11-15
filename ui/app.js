@@ -323,11 +323,11 @@ function renderShortcuts(tab) {
   const group = s => h('section', {},
     s.title && h('h2', { 'data-anchor': slug(s.title) }, s.title),
     h('div', { class: 'card' }, boxed(s.items, row, title => segments(linkSegments(title)), Boolean(query || id))))
-  // Each list tells itself apart by its tint; the label keeps the source for a screen reader.
+  // The label names the source for a screen reader.
   $('list').replaceChildren(
     ...(sections.length
       ? lists.filter(l => l.sections.length).map(l =>
-        h('div', { class: l.system ? 'source system' : 'source mine', role: 'group', 'aria-label': l.title }, l.sections.map(group)))
+        h('div', { class: 'source', role: 'group', 'aria-label': l.title }, l.sections.map(group)))
       : [id ? emptyState(t('ikke i lista', { taster: combo }))
         : query ? emptyState(t('ingen treff', { søk: query })) : h('p', { class: 'empty' }, t('tom'))]),
   )

@@ -34,7 +34,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 
 ## Farger
 - Navn | lys modus | mørk modus. Én farge: Den samme i begge.
-- flate: Lister og felt. aksent: Knapper. lenke: Lenker. forside og bakside: Kortene. «på …»: Teksten på den fargen. mine hurtigtaster og maskinens hurtigtaster: De to listene i hurtigtaster.
+- flate: Lister og felt. aksent: Knapper. lenke: Lenker. forside og bakside: Kortene. «på …»: Teksten på den fargen.
 - Farger som #1e293b, rgb(30 41 59) eller navy
 - Appen sier fra hvis kontrasten mellom tekst og bakgrunn er lavere enn 4,5:1 (WCAG AA).
 
@@ -90,8 +90,6 @@ En seksjon du sletter, får standardverdiene tilbake.
 - bakside | #00466a | #7598ad
 - på bakside | #ffffff | #0b1218
 - lenke på bakside | #8fd0ff | #001f66
-- mine hurtigtaster | #e8eef2 | #262c33
-- maskinens hurtigtaster | #f2f6f8 | #1f242a
 
 ## Skrift
 
