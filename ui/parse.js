@@ -330,14 +330,14 @@ export function parseEntries(text) {
 
 /** The paragraphs above the first group or item, shown at the top of the tab. */
 export function intro(text) {
-  const out = ['']
+  const paragraphs = [[]]
   for (const line of comments(text.split(/\r?\n/))) {
     if (line === null || /^#\s/.test(line)) continue
     if (/^(##|[-*]\s|\||:::)/.test(line)) break
-    if (line) out.push(`${out.pop()} ${line}`.trim())
-    else out.push('')
+    if (line) paragraphs.at(-1).push(line)
+    else paragraphs.push([])
   }
-  return out.filter(Boolean)
+  return paragraphs.filter(p => p.length).map(p => p.join(' '))
 }
 
 /** A heading's anchor as GitHub makes it. */

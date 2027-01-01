@@ -193,6 +193,12 @@ test('text above the first group is the tab\'s introduction', () => {
   assert.deepEqual(noted, ['oppslag', 'kort', 'steg'])
 })
 
+test('intro: linear on a long paragraph', () => {
+  const started = performance.now()
+  assert.equal(intro('linje med tekst\n'.repeat(200000)).length, 1)
+  assert.ok(performance.now() - started < 1000)
+})
+
 test('the seed setup is the default setup, with every text', () => {
   const seed = parseSetup(read('../seed/Oppsett.md'))
   const defaults = parseSetup('')

@@ -889,7 +889,9 @@ Også: Domain knowledge, domain expertise
 #analyse #begrep
 
 ### Dots
-OpenAIs KI-agenter som jobber døgnet rundt mot mål du setter, også når du ikke følger med. Hver dot har sin egen datamaskin i skyen med nettleser, bruker GPT-6 Astra og kobler seg til over 4 000 apper gjennom programtillegg. Du bestemmer hva den gjør selv, hva den spør om først og hva den aldri gjør. Du snakker med den i ChatGPT, Slack og Teams. Lansert 29.09.26 for ChatGPT Business Premium og Enterprise, og for Pro utenfor EØS, Sveits og Storbritannia. Per 06.10.26 har ikke Pro-brukere i EØS, Sveits og Storbritannia tilgang. OpenAI og Microsoft arbeider med å styre spesialiserte dots i Agent 365.
+OpenAIs KI-agenter som jobber døgnet rundt mot mål du setter, også når du ikke følger med. Hver dot har sin egen datamaskin i skyen med nettleser, bruker GPT-6 Astra og kobler seg til over 4 000 apper gjennom programtillegg.
+
+Du bestemmer hva den gjør selv, hva den spør om først og hva den aldri gjør. Du snakker med den i ChatGPT, Slack og Teams. Lansert 29.09.26 for ChatGPT Business Premium og Enterprise, og for Pro utenfor EØS, Sveits og Storbritannia. Per 06.10.26 har ikke Pro-brukere i EØS, Sveits og Storbritannia tilgang. OpenAI og Microsoft arbeider med å styre spesialiserte dots i Agent 365.
 Også: OpenAI Dots, Always-on agent, Specialist dots
 #ki #openai #tjeneste
 
@@ -3578,7 +3580,9 @@ Fransk selskap og teknisk partner i Hugin-Munin-prosjektet. Står bak pylaia-nor
 #ki #teklia #aktør
 
 ### Tekst- og datautvinning (TDM)
-Automatisert analyse av tekst og data i digital form for å finne mønstre, utviklingstrekk og sammenhenger. Å trene KI-modeller regnes som tekst- og datautvinning. EUs digitalmarkedsdirektiv lar alle med lovlig tilgang bruke verk til dette, med mindre rettighetshaveren har reservert seg. For innhold på nettet bør reservasjonen være maskinlesbar, for eksempel i metadata. Forskningsorganisasjoner og kulturarvinstitusjoner har et eget unntak for forskning, og der kan rettighetshaveren ikke reservere seg. Åndsverkloven har ennå ikke et generelt unntak for tekst- og datautvinning (07.10.26). Stortinget behandler Prop. 41 LS (2025–2026), som innfører reglene. Nettsted: [regjeringen.no](https://www.regjeringen.no/no/dokumenter/prop.-41-ls-20252026/id3154279/).
+Automatisert analyse av tekst og data i digital form for å finne mønstre, utviklingstrekk og sammenhenger. Å trene KI-modeller regnes som tekst- og datautvinning. EUs digitalmarkedsdirektiv lar alle med lovlig tilgang bruke verk til dette, med mindre rettighetshaveren har reservert seg. For innhold på nettet bør reservasjonen være maskinlesbar, for eksempel i metadata.
+
+Forskningsorganisasjoner og kulturarvinstitusjoner har et eget unntak for forskning, og der kan rettighetshaveren ikke reservere seg. Åndsverkloven har ennå ikke et generelt unntak for tekst- og datautvinning (07.10.26). Stortinget behandler Prop. 41 LS (2025–2026), som innfører reglene. Nettsted: [regjeringen.no](https://www.regjeringen.no/no/dokumenter/prop.-41-ls-20252026/id3154279/).
 Også: Text and data mining, Digitalmarkedsdirektivet, DSM-direktivet
 #ki #regelverk #begrep
 
