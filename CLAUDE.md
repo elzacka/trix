@@ -1,6 +1,6 @@
 # Trix
 
-Tauri 2 app (Windows, macOS), an app shell built on Trix Mini (`~/dev/trix_mini`): modules, menu, colours, fonts, icons, window and texts from `Oppsett.md`, content from one Markdown file per tab. Anyone customizes it, in «Tilpass» or in `Oppsett.md`. Overview: `README.md`; install (nb): `INSTALLERING.md`, outside the app; user guide (nb): `BRUKERVEILEDNING.md`.
+Tauri 2 app (Windows, macOS), an app shell: modules, menu, colours, fonts, icons, window and texts from `Oppsett.md`, content from one Markdown file per tab. Anyone customizes it, in «Tilpass» or in `Oppsett.md`. Overview: `README.md`; install (nb): `INSTALLERING.md`, outside the app; user guide (nb): `BRUKERVEILEDNING.md`.
 
 - Verify: `npm test`, then `npm run build:mac` (also runs `cargo test`) and open the app with `TRIX_DATA_DIR` set to a scratch folder. Windows: CI only (`build.yml`).
 - Shows only after a new build, also for a text change: `ui/`, `BRUKERVEILEDNING.md`, `seed/` (reaches only a data folder that lacks the file, so check it with an empty one), `src-tauri/icons/`, `store/`. Files in the data folder show without a build. A build leaves `/Applications` as it is: open `src-tauri/target/universal-apple-darwin/release/bundle/macos/Trix.app`, with any running Trix quit first.
@@ -29,7 +29,8 @@ Tauri 2 app (Windows, macOS), an app shell built on Trix Mini (`~/dev/trix_mini`
 - Links between tabs: `[tekst](Fil.md#sted)` or `#sted`, `sted` a heading slug (`findAnchor`), broken ones warned on load (`linkProblems`). `state.trail` holds what each followed link left; `#return` restores it. Internal links never reach Rust.
 - Window type `panel` or `vindu` (`set_mode`): the last one is kept in settings so the app starts in it.
 - Colours: setup sets `--<token>-light/-dark` on `:root` through CSSOM (CSP has no `'unsafe-inline'`); the rest derive with `color-mix`. Contrast under 4.5:1 is a warning, not a block.
-- Window, data folder, corners, links: as Trix Mini's `CLAUDE.md`.
+- Window type `panel`: borderless, placed at the tray icon (`place`), hides on blur. macOS corners: public AppKit layer API (`round_corners`), not Tauri's private-API flag. Web links in any window go to the browser (`guarded`).
+- Data folder (`data_dir` in `main.rs`): `TRIX_DATA_DIR`, then a `Trix-data` folder next to the app, then `~/Library/Application Support/Trix` or `%APPDATA%\Trix`; not Documents (macOS permission prompt, OneDrive sync).
 - «Brukerveiledning»: `open_guide` opens `BRUKERVEILEDNING.md`, a bundle resource (macOS: read-only, `sign.sh`), in the default app; also in the Windows zip, so a new version replaces it; the dmg holds only the app. Links to other files are web addresses; `#anchors` are GitHub's heading slugs, both held by tests.
 - No network. UI strings Norwegian Bokmål, defaults in `TEXTS`. No guidance text in the UI; format help lives in each file's top comment. The line saying the sample text is sample text is content, in the templates, above the first group (`intro`).
 - Microsoft Store: `store/AppxManifest.xml`, Identity from Partner Center. `build.yml` builds `Trix.msix` (artifact `store`) and starts it on the runner; uploaded by hand, Microsoft signs it. `unvirtualizedResources` keeps the data folder at `%APPDATA%\Trix`.
