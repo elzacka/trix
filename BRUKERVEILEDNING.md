@@ -64,18 +64,17 @@ Et eget vindu ved siden av appen. Du ser endringene i sanntid.
 
 | Del | Endrer |
 |---|---|
-| «Moduler» | Legg til, fjern, flytt. Navn, modul, fil, valg, tekst i søkefeltet, antall kort i bredden og høyden. «Sortering»: «A–Å» sorterer gruppene og innholdet i hver gruppe, og en fane uten grupper får én gruppe per forbokstav. «A–Å» er standard for oppslag og steg. «Rekkefølgen i fila» viser innholdet slik det står i fila |
-| «Meny» | Rekkefølge, valg av og på, skillelinjer |
-| «Denne maskinen» | «Hurtigåpner»: Trykk på «Endre» og deretter den nye kombinasjonen. Backspace fjerner den, og Esc avbryter. Endringene gjelder med en gang og bare på denne maskinen |
-| «Farger» | Lys og mørk modus. Varsel når kontrasten er lavere enn 4,5:1. «Bruk standardfargene» |
-| «Skrift og vindu» | Skrift, skrift på taster, størrelse. Vindustype: «Panel ved ikonet» eller «Vanlig vindu». Bredde, høyde |
-| «Ikoner» | SVG eller PNG: «Velg fil …» eller dra fila inn. Krysset gir standardikonet tilbake |
-| «Tekster» | Alle tekstene i appen |
+| «Faner» | Legg til, fjern og flytt faner. Trykk på en fane for å endre navn, fil, valg, tekst i søkefeltet og antall kort i bredden og høyden. «Vis som»: Bytt mellom oppslag, kort og steg. «Sortering»: «A–Å» sorterer gruppene og innholdet i hver gruppe, og en fane uten grupper får én gruppe per forbokstav. «A–Å» er standard for oppslag og steg. «Som i fila» viser innholdet slik det står i fila |
+| «Meny» | Navn, rekkefølge, valg av og på, skillelinjer. Appen viser menyen åpen imens |
+| «Utseende» | Navn på appen, skrift, skrift på taster og størrelse. Farger for «Lys» og «Mørk»: Appen viser modusen du velger, og et varsel når kontrasten er lavere enn 4,5:1. Ikoner som SVG eller PNG: «Velg fil …» eller dra fila inn. Krysset gir standardikonet tilbake |
+| «Vindu» | Vindustype: «Panel ved ikonet» eller «Vanlig vindu». Bredde, høyde. «Hurtigåpner»: Trykk på «Endre» og deretter den nye kombinasjonen. Esc avbryter, og krysset fjerner hurtigåpneren. Den gjelder med en gang og bare på denne maskinen |
+| «Tekster» | De andre tekstene i appen, med søk |
 
-- «Lagre» og «Avbryt» vises når du har endret noe. Uten endringer lukker du vinduet med Esc eller lukkeknappen.
+- «Lagre» og «Forkast endringene» vises når du har endret noe. Vinduet blir stående åpent.
 - «Lagre»: Skriver `Oppsett.md`.
-- «Avbryt»: Blir til «Forkast endringene». Trykk på den for å lukke uten å lagre.
-- «Åpne Oppsett.md»: Fila i tekstprogrammet ditt.
+- «Forkast endringene»: Henter tilbake det som er lagret.
+- Lukk vinduet med Esc eller lukkeknappen. Appen spør hvis du har endringer som ikke er lagret.
+- «Åpne oppsettet som tekstfil»: `Oppsett.md` i tekstprogrammet ditt.
 
 ### Innhold i appen
 
@@ -152,7 +151,7 @@ på samme måte som fra et kort til en veiledning.
 
 Slik lager du en krysslenke:
 
-1. Finn filnavnet til fanen du vil lenke til. Det står under «Moduler» i «Tilpass appen».
+1. Finn filnavnet til fanen du vil lenke til. Det står under «Faner» i «Tilpass appen».
 2. Finn navnet på stedet, og skriv det med små bokstaver og bindestrek for mellomrom. Ta bort tegn som `?`, `,` og `:`. «Forbered deg på ekombortfall» blir `forbered-deg-på-ekombortfall`.
 3. Skriv lenken og lagre. Appen viser et varsel med fil og linje hvis den ikke finner stedet. Det samme skjer hvis du senere endrer navnet på stedet.
 

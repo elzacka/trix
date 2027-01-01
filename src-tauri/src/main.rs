@@ -13,7 +13,7 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 use tauri::{
-    AppHandle, Emitter, Manager, Monitor, PhysicalPosition, WebviewWindow, WebviewWindowBuilder,
+    AppHandle, Emitter, Listener, Manager, Monitor, PhysicalPosition, WebviewWindow, WebviewWindowBuilder,
     WindowEvent,
     image::Image,
     menu::{Menu, MenuItem},
@@ -709,6 +709,9 @@ fn main() {
         .manage(Dropped(Mutex::new(Vec::new())))
         .manage(WindowMode(AtomicBool::new(false)))
         .setup(|app| {
+            // «Tilpass» stays open after «Avslutt» asked it to close: the app stays too.
+            let handle = app.handle().clone();
+            app.listen_any("stay", move |_| handle.state::<Quitting>().0.store(false, Ordering::Relaxed));
             build_main_window(app.handle())?;
             #[cfg(target_os = "macos")]
             {

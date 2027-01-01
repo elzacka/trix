@@ -7,7 +7,7 @@ export function h(tag, attrs = {}, ...children) {
     else if (key.startsWith('aria-')) el.setAttribute(key, String(value))
     else if (value !== false && value != null) el.setAttribute(key, value === true ? '' : value)
   }
-  el.append(...children.flat().filter(c => c != null && c !== false && c !== ''))
+  el.append(...children.flat(Infinity).filter(c => c != null && c !== false && c !== ''))
   return el
 }
 

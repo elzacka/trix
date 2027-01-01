@@ -9,13 +9,11 @@
 </head>
 <body>
   <section id="setup" aria-labelledby="setup-title">
-    <div class="editor-bar">
-      <h1 id="setup-title" class="sr-only"></h1>
-      <button id="setup-cancel" class="button"></button>
-      <button id="setup-save" class="button primary"></button>
-    </div>
+    <h1 id="setup-title" class="sr-only"></h1>
+    <div class="bar"><div class="tabs" role="tablist" id="setup-tabs" aria-labelledby="setup-title"></div></div>
+    <div id="setup-body" role="tabpanel"></div>
     <div id="setup-problems" aria-live="polite"></div>
-    <div id="setup-body"></div>
+    <div id="setup-foot"></div>
   </section>
 </body>
 </html>

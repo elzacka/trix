@@ -3,6 +3,7 @@ import {
   searchEntries, formatKeys, inline, moveItem, moveGroup, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
 } from './parse.js'
 import { h, svg, grip, drag } from './dom.js'
+import { ICON_PATHS } from './icons.js'
 import { importText, importable, replaceContent, IMPORT_TYPES } from './import.js'
 
 const { invoke } = window.__TAURI__.core
@@ -44,6 +45,8 @@ const state = {
   size: '',
   mode: '',
   setupOpen: false,
+  /** What «Tilpass» works on, shown here meanwhile: { dark, menu, tab }. */
+  view: null,
   /** The lock is open: the tab's items move. */
   moving: false,
 }
@@ -57,7 +60,7 @@ const t = (key, values) => fill(state.setup.texts[key], { navn: state.setup.text
 const icons = new Map()
 
 /** The setup's icon as a mask in the text colour; an image never runs script. Otherwise the built-in one. */
-function icon(name, paths) {
+function icon(name) {
   if (icons.has(name)) {
     const mask = `url("${icons.get(name)}")`
     const el = h('span', { class: 'icon', 'aria-hidden': 'true', 'data-icon': name })
@@ -65,44 +68,34 @@ function icon(name, paths) {
     el.style.webkitMaskImage = mask
     return el
   }
-  const el = svg(paths)
-  if (name) el.dataset.icon = name
+  const el = svg(ICON_PATHS[name])
+  el.dataset.icon = name
   return el
 }
-/** The built-in icons this script draws; the page holds the rest. */
-const DRAWN = {
-  fjern: ['M18 6l-12 12', 'M6 6l12 12'],
-  tilbake: ['M5 12l14 0', 'M5 12l6 6', 'M5 12l6 -6'],
-  snu: ['M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4', 'M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4'],
-}
-const closeIcon = () => icon('fjern', DRAWN.fjern)
-const backIcon = () => icon('tilbake', DRAWN.tilbake)
+const closeIcon = () => icon('fjern')
+const backIcon = () => icon('tilbake')
 const turnIcon = () => {
-  const el = icon('snu', DRAWN.snu)
+  const el = icon('snu')
   el.classList.add('turn')
   return el
 }
 
-// The built-in icons, kept to swap back when the setup drops its own.
-const BUILT_IN = new Map([
-  ...[...document.querySelectorAll('svg[data-icon]')].map(svg => [svg.dataset.icon, [...svg.children].map(p => p.getAttribute('d'))]),
-  ...Object.entries(DRAWN),
-])
-
 async function loadIcons(setup, problems) {
   icons.clear()
-  await Promise.all(Object.entries(setup.icons).filter(([name]) => name !== 'menylinje').map(async ([name, { file }]) => {
+  await Promise.all(Object.entries(setup.icons).map(async ([name, { file }]) => {
     try {
       const bytes = new Uint8Array(await invoke('read_icon', { name: file }))
       let binary = ''
       for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
       icons.set(name, `data:image/${/\.svg$/i.test(file) ? 'svg+xml' : 'png'};base64,${btoa(binary)}`)
     } catch (error) {
-      problems.push(String(error))
+      // `set_tray_icon` reads the tray's own and reports it
+      if (name !== 'menylinje') problems.push(String(error))
     }
   }))
+  sendIcons()
   $('logo').src = icons.get('logo') ?? 'icon.svg'
-  document.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(icon(el.dataset.icon, BUILT_IN.get(el.dataset.icon) ?? [])))
+  document.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(icon(el.dataset.icon)))
   const tray = setup.icons.menylinje
   const key = tray ? `${tray.file}|${tray.color}` : ''
   if (key !== state.trayIcon) {
@@ -193,6 +186,7 @@ function applySetup() {
   if (fonts.tekst) root.style.setProperty('--font-text', `"${fonts.tekst}", "IBM Plex Sans", system-ui, sans-serif`)
   if (fonts.taster) root.style.setProperty('--font-keys', `"${fonts.taster}", "IBM Plex Sans", system-ui, sans-serif`)
   if (fonts.størrelse) root.style.setProperty('--font-size', `${fonts.størrelse}px`)
+  showMode()
   problems.push(...contrastProblems({ lys: resolved('light'), mørk: resolved('dark') }))
 
   const mode = size.type ?? 'panel'
@@ -212,6 +206,17 @@ function applySetup() {
     invoke('set_tray', { name: tray[0], open: tray[1], quit: tray[2] }).catch(() => {})
   }
   return problems
+}
+
+/** The mode «Tilpass» edits the colours of; otherwise the system's. */
+function showMode() {
+  const { style } = document.documentElement
+  const dark = state.view?.dark
+  for (const token of Object.values(TOKENS)) {
+    if (dark == null) style.removeProperty(`--${token}`)
+    else style.setProperty(`--${token}`, `var(--${token}-${dark ? 'dark' : 'light'})`)
+  }
+  style.colorScheme = dark == null ? '' : dark ? 'dark' : 'light'
 }
 
 /** Each setup colour of one mode as [r, g, b], as the web engine reads it. */
@@ -640,7 +645,7 @@ function renderMoving(tab) {
   }
   $('list').replaceChildren(...(all.length
     ? sections.map(s => h('section', {}, s.line >= 0 && head(s),
-      h('ol', { class: 'rows grouped moving', 'data-group': s.line }, all.filter(a => a.group === s).map(row))))
+      h('ol', { class: 'rows moving', 'data-group': s.line }, all.filter(a => a.group === s).map(row))))
     : [h('p', { class: 'empty' }, t('tom'))]))
 }
 
@@ -772,8 +777,24 @@ own.listen('preview', async ({ payload: setup }) => {
   emitTo('tilpass', 'problems', problems)
 })
 
-// «Tilpass» closed, saved or not: the files decide again.
-own.listen('restore', () => { state.setupOpen = false; load() })
+/** Shows what «Tilpass» works on: a mode's colours, the open menu or a tab; null once it closes. */
+function setView(view) {
+  const hadMenu = state.view?.menu
+  state.view = view
+  showMode()
+  if (view?.tab != null && view.tab !== state.tab && state.modules[view.tab] && !state.editing) {
+    state.tab = view.tab
+    state.moving = false
+    render()
+  }
+  if (view?.menu && $('menu').hidden) openMenu()
+  else if (hadMenu && !view?.menu) closeMenu()
+}
+
+own.listen('view', ({ payload }) => setView(payload))
+
+// «Tilpass» saved, discarded its changes or closed (no payload): the files decide again.
+own.listen('restore', ({ payload }) => { state.setupOpen = false; setView(payload ?? null); load() })
 
 /** The file in the app, in the user's own editor. */
 function openUserGuide() {
@@ -827,13 +848,17 @@ function setSubmenu(toggle, open) {
   $(toggle.getAttribute('aria-controls')).hidden = !open
 }
 
+function openMenu() {
+  render()
+  $('menu').hidden = false
+  $('more').setAttribute('aria-expanded', 'true')
+}
+
 function toggleMenu() {
   const opening = $('menu').hidden
   closeMenu()
   if (!opening) return
-  render()
-  $('menu').hidden = false
-  $('more').setAttribute('aria-expanded', 'true')
+  openMenu()
   $('menu').querySelector('[data-item]:not([hidden]):not(.unused) button, button[data-item]:not([hidden]):not(.unused)')?.focus()
 }
 
@@ -857,7 +882,10 @@ async function setHotkey(hotkey) {
 
 const sendDevice = error => emitTo('tilpass', 'device', { os: state.os, hotkey: hotkeyName(), error })
 
-own.listen('device-wanted', () => sendDevice())
+/** The setup's icons as data URLs by file name, for «Tilpass» to show. */
+const sendIcons = () => emitTo('tilpass', 'icons', Object.fromEntries(Object.entries(state.setup.icons).map(([name, { file }]) => [file, icons.get(name)])))
+
+own.listen('device-wanted', () => { sendDevice(); sendIcons() })
 own.listen('set-hotkey', async ({ payload }) => sendDevice(await setHotkey(payload)))
 
 async function exportList() {
