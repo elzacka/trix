@@ -12,91 +12,74 @@ Dette er innholdet i fanen. Endre det som du vil.
 - ::: Tittel: Lukket boks. Innholdet under står i boksen frem til en linje med bare :::. Trykk på tittelen for å åpne den.
 - #emneknagg #flere
 - **fet**, *kursiv*, [lenke](https://…)
-- [tekst](Oppslag.md#milepæl): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.
+- [tekst](Oppslag.md#dolor-sit-amet): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.
 - Rekkefølgen i fila er rekkefølgen i fanen. A–Å sorterer alfabetisk.
 -->
 
-## Kom i gang
+## Lorem ipsum
 
-### Ny på jobb
+### Consectetur adipiscing
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
 
-#### Før første dag
+#### Ut enim ad minim
 - Ut enim ad minim veniam
 - Quis nostrud exercitation
 - Ullamco laboris nisi
 
-#### Første dag
+#### Duis aute irure
 1. Duis aute irure dolor in reprehenderit.
 2. Excepteur sint occaecat cupidatat non proident.
 3. Sunt in culpa qui officia deserunt mollit.
 
-#### Første uke
-| Dag | Tema |
+#### Cillum dolore
+| Lorem | Ipsum |
 | --- | --- |
-| Mandag | Lorem ipsum |
-| Onsdag | Dolor sit amet |
-| Fredag | Consectetur |
+| Dolor | Sit amet |
+| Tempor | Incididunt |
+| Magna | Aliqua |
 
-::: Spørsmål mange har
-- Sed ut perspiciatis unde omnis?
-- Nemo enim ipsam voluptatem?
+::: Excepteur sint
+- Sed ut perspiciatis unde omnis
+- Nemo enim ipsam voluptatem
 :::
-#opplæring
+#lorem
 
-### Planlegg et prosjekt
+### Ut labore et dolore
 Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.
 
-#### Avklar behovet
-Nemo enim ipsam voluptatem quia voluptas sit aspernatur. Se [Behovsanalyse](Oppslag.md#behovsanalyse).
+#### Nemo enim ipsam
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur. Se [Dolor sit amet](Oppslag.md#dolor-sit-amet).
 
-#### Lag en plan
+#### Neque porro
 1. Neque porro quisquam est.
 2. Qui dolorem ipsum quia dolor sit amet.
-3. Sett opp [milepæler](Oppslag.md#milepæl).
+3. Adipisci velit, sed quia non numquam.
 
-#### Følg opp
+#### Quis nostrum
 Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit.
-#prosjekt
+#ipsum
 
-## Rutiner
+## Sed ut perspiciatis
 
-### Bestill utstyr
+### Magni dolores
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
-#### Finn det du trenger
+#### Sed quia
 Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 
-#### Send bestillingen
+#### Consequuntur
 1. Ut enim ad minim veniam.
 2. Quis nostrud exercitation ullamco.
 3. Duis aute irure dolor.
+#dolor
 
-#### Når utstyret kommer
-Excepteur sint occaecat cupidatat non proident.
-#utstyr #økonomi
+### Voluptas sit
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.
 
-### Forbered et møte
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-
-#### Før møtet
+#### Aspernatur
 - Lorem ipsum dolor sit amet
 - Consectetur adipiscing elit
 
-#### I møtet
-Duis aute irure dolor in reprehenderit in voluptate velit.
-
-#### Etter møtet
-Skriv referat. Se [Møtereferat](Oppslag.md#møtereferat).
-#møter #dokumenter
-
-### Meld fra om en feil
-Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.
-
-#### Beskriv feilen
-1. Neque porro quisquam est.
-2. Qui dolorem ipsum quia dolor.
-
-#### Send meldingen
-Ut enim ad minima veniam. Se [Brukerstøtte](Kort.md#brukerstøtte).
-#hjelp
+#### Aut odit
+Ut enim ad minima veniam. Se [Unde omnis](Kort.md#unde-omnis).
+#lorem #dolor

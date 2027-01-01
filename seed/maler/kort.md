@@ -12,68 +12,68 @@ Dette er innholdet i fanen. Endre det som du vil.
 - ::: Tittel: Lukket boks. Innholdet under står i boksen frem til en linje med bare :::. Trykk på tittelen for å åpne den. Boksen står alltid på baksiden.
 - #emneknagg #flere
 - **fet**, *kursiv*, [lenke](https://…)
-- [tekst](Oppslag.md#milepæl): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom. Lenker virker på baksiden.
+- [tekst](Oppslag.md#dolor-sit-amet): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom. Lenker virker på baksiden.
 - Rekkefølgen i fila er rekkefølgen i fanen. A–Å sorterer alfabetisk.
 -->
 
-## Øv deg
+## Lorem ipsum
 
-### Hva er en milepæl?
+### Consectetur
 Lorem ipsum dolor sit amet?
 
-Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Se [Milepæl](Oppslag.md#milepæl).
-#prosjekt
+Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Se [Dolor sit amet](Oppslag.md#dolor-sit-amet).
+#lorem
 
-### Hva er en interessent?
+### Quis nostrud
 Ut enim ad minim veniam?
 
-**Quis nostrud exercitation** ullamco laboris nisi ut aliquip. Se [Interessent](Oppslag.md#interessent).
-#prosjekt
+**Quis nostrud exercitation** ullamco laboris nisi ut aliquip.
+#lorem #ipsum
 
-## Huskelapper
+## Duis aute
 
-### Før du holder en presentasjon
+### Cillum dolore
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
-#### Gjør dette
+#### Eiusmod tempor
 1. Sed do eiusmod tempor
 2. Ut labore et dolore
 3. Magna aliqua
 
-#### Husk
+#### Minim veniam
 Ut enim ad minim veniam, quis nostrud exercitation.
 
-::: Hvis du har god tid
+::: Irure dolor
 - Duis aute irure dolor
 - Excepteur sint occaecat
 :::
-#møter
+#dolor
 
-### Før du tar ferie
+### Fugiat nulla
 Excepteur sint occaecat cupidatat non proident.
 
-#### Gjør dette
+#### Pariatur
 1. Sunt in culpa qui officia
 2. Deserunt mollit anim
 3. Id est laborum
-#ferie
+#dolor
 
-## Kontakt
+## Sed ut perspiciatis
 
-### Brukerstøtte
+### Unde omnis
 Lorem ipsum dolor sit amet.
 
-| Navn | Nummer |
+| Lorem | Ipsum |
 | --- | --- |
-| Lorem Ipsum | 00 00 00 01 |
-| Dolor Amet | 00 00 00 02 |
-#hjelp
+| Dolor | Sit amet |
+| Tempor | Incididunt |
+#ipsum
 
-### Resepsjonen
+### Voluptatem
 Consectetur adipiscing elit.
 
-| Dag | Åpent |
+| Magna | Aliqua |
 | --- | --- |
-| Mandag–torsdag | 08.00–16.00 |
-| Fredag | 08.00–15.00 |
-#hjelp
+| Veniam | 00.00 |
+| Nostrud | 00.00 |
+#ipsum
