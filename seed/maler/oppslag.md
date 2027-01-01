@@ -12,49 +12,79 @@ Dette er innholdet i fanen. Endre det som du vil.
 - Engelsk: Det engelske navnet
 - #emneknagg #flere
 - **fet**, *kursiv*, [lenke](https://…)
-- [tekst](Oppslag.md#nødvarsel): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.
+- [tekst](Oppslag.md#milepæl): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.
 - Rekkefølgen i fila er rekkefølgen i fanen. A–Å sorterer alfabetisk.
 -->
 
-## Begreper
+## Ordliste
 
-### Egenberedskap
-Egenberedskap handler om å være forberedt på kriser. Det er det du gjør selv for å klare deg hvis for eksempel strøm, vann eller mobilnett ikke virker. Myndighetene anbefaler at flest mulig kan klare seg selv i en uke.
-#egenberedskap
+### Anskaffelse
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Også: Innkjøp
+Engelsk: Procurement
+#økonomi
 
-### Nødvarsel
-Varsel til alle mobiler i et område om akutte og alvorlige hendelser som truer liv og helse. Et nødvarsel inneholder informasjon om hva som skjer, og hva du bør gjøre for å beskytte deg selv.
-Engelsk: Cell broadcast
-#varsling
+### Behovsanalyse
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris:
+
+- duis aute irure dolor
+- in reprehenderit in voluptate
+- velit esse cillum dolore
+Engelsk: Needs assessment
+#prosjekt
+
+### Interessent
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Engelsk: Stakeholder
+#prosjekt
+
+### Milepæl
+Lorem ipsum dolor sit amet, **consectetur adipiscing elit**. Se [Planlegg et prosjekt](Steg.md#planlegg-et-prosjekt).
+Engelsk: Milestone
+#prosjekt
 
 ### ROS-analyse
-I beredskapssammenheng: En analyse som kartlegger hva som kan gå galt, hvor sannsynlig det er, hva det kan føre til, og hvilke tiltak som kan redusere konsekvensene. Grunnlag for en beredskapsplan.
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.
 Også: Risiko- og sårbarhetsanalyse
-#planlegging
+#prosjekt #sikkerhet
 
-### Tyfon
-Sirene som varsler befolkningen ved akutt fare for liv og helse. Signalet «Viktig melding – søk informasjon» er tre serier med tuting, med ett minutts opphold mellom seriene.
-Også: Sirene
-#varsling
+## Spørsmål og svar
 
-## Nødnumre
+### Hvem kan hjelpe meg?
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Se [Brukerstøtte](Kort.md#brukerstøtte).
+#hjelp
 
-### Ambulanse
-**113**: Akutt sykdom eller skade.
-#nød
+### Hvordan bestiller jeg utstyr?
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem. Se [Bestill utstyr](Steg.md#bestill-utstyr).
+#utstyr #økonomi
 
-### Brann
-**110**: Brann, røyk og ulykker der noen må reddes.
-#nød
+### Hvor finner jeg malene?
+Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.
 
-### Giftinformasjonen
-**22 59 13 00**: Råd ved forgiftning, hele døgnet.
-#nød
+::: Flere steder å lete
+- Ut enim ad minima veniam
+- Quis nostrum exercitationem
+- Nisi ut aliquid ex ea commodi
+:::
+#dokumenter
 
-### Legevakt
-**116 117**: Når du trenger lege og det ikke kan vente.
-#nød
+## Jukselapp
 
-### Politi
-**112**: Når noen er i fare. **02800**: Når det ikke haster.
-#nød
+### Møtereferat
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+#### Ta alltid med
+- dato og deltakere
+- sed do eiusmod tempor
+- ut labore et dolore
+
+#### Etter møtet
+1. Duis aute irure dolor
+2. Excepteur sint occaecat
+#møter #dokumenter
+
+### Navn på filer
+Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse.
+
+*Eksempel:* lorem-ipsum-dolor-v2
+#dokumenter

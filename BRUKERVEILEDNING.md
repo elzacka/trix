@@ -143,7 +143,7 @@ alle moduler, og mellom alle moduler:
 | Lenken går til | Skriv |
 |---|---|
 | Et sted i samme fane | `[Se listen](#husk)` |
-| Et sted i en annen fane, med samme eller en annen modul | `[Se rutinen](Steg.md#forbered-deg-på-ekombortfall)` |
+| Et sted i en annen fane, med samme eller en annen modul | `[Se rutinen](Steg.md#meld-fra-om-en-feil)` |
 | Toppen av en annen fane | `[Alle rutinene](Steg.md)` |
 
 Hver fane har sin egen fil. Du lenker derfor mellom to faner med modulen `kort`
@@ -152,7 +152,7 @@ på samme måte som fra et kort til en veiledning.
 Slik lager du en krysslenke:
 
 1. Finn filnavnet til fanen du vil lenke til. Det står under «Faner» i «Tilpass appen».
-2. Finn navnet på stedet, og skriv det med små bokstaver og bindestrek for mellomrom. Ta bort tegn som `?`, `,` og `:`. «Forbered deg på ekombortfall» blir `forbered-deg-på-ekombortfall`.
+2. Finn navnet på stedet, og skriv det med små bokstaver og bindestrek for mellomrom. Ta bort tegn som `?`, `,` og `:`. «Meld fra om en feil» blir `meld-fra-om-en-feil`.
 3. Skriv lenken og lagre. Appen viser et varsel med fil og linje hvis den ikke finner stedet. Det samme skjer hvis du senere endrer navnet på stedet.
 
 Dette kan en krysslenke gå til:

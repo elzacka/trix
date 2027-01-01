@@ -12,35 +12,68 @@ Dette er innholdet i fanen. Endre det som du vil.
 - ::: Tittel: Lukket boks. Innholdet under står i boksen frem til en linje med bare :::. Trykk på tittelen for å åpne den. Boksen står alltid på baksiden.
 - #emneknagg #flere
 - **fet**, *kursiv*, [lenke](https://…)
-- [tekst](Oppslag.md#nødvarsel): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom. Lenker virker på baksiden.
+- [tekst](Oppslag.md#milepæl): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom. Lenker virker på baksiden.
 - Rekkefølgen i fila er rekkefølgen i fanen. A–Å sorterer alfabetisk.
 -->
 
-## Tiltakskort
+## Øv deg
 
-### Hendelse 1
-Kort beskrivelse
+### Hva er en milepæl?
+Lorem ipsum dolor sit amet?
+
+Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Se [Milepæl](Oppslag.md#milepæl).
+#prosjekt
+
+### Hva står ROS for?
+Ut enim ad minim veniam?
+
+**Risiko og sårbarhet.** Quis nostrud exercitation ullamco laboris nisi ut aliquip.
+#prosjekt #sikkerhet
+
+## Hvis noe skjer
+
+### Datasystemet er nede
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
 #### Gjør dette
-1. x
-2. y
-3. z
+1. Sed do eiusmod tempor
+2. Ut labore et dolore
+3. Magna aliqua
 
 #### Husk
-Tekst
-#tema
+Ut enim ad minim veniam, quis nostrud exercitation.
 
-### Hendelse 2
-Kort beskrivelse
+::: Hvis det varer lenge
+- Duis aute irure dolor
+- Excepteur sint occaecat
+:::
+#sikkerhet #hjelp
+
+### Noen blir skadet
+Excepteur sint occaecat cupidatat non proident.
 
 #### Gjør dette
-1. x
-2. y
-3. z
+1. Sunt in culpa qui officia
+2. Deserunt mollit anim
+3. Id est laborum
+#sikkerhet
 
-#### Kontaktliste
+## Kontakt
+
+### Brukerstøtte
+Lorem ipsum dolor sit amet.
+
 | Navn | Nummer |
 | --- | --- |
-| y | 00 00 00 01 |
-| y | 00 00 00 02 |
-| x | 00 00 00 03 |
+| Lorem Ipsum | 00 00 00 01 |
+| Dolor Amet | 00 00 00 02 |
+#hjelp
+
+### Vaktordning
+Consectetur adipiscing elit.
+
+| Dag | Nummer |
+| --- | --- |
+| Mandag–fredag | 00 00 00 03 |
+| Lørdag og søndag | 00 00 00 04 |
+#hjelp
