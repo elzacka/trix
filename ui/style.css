@@ -1,13 +1,7 @@
 @font-face {
-  font-family: "Syne";
-  src: url("fonts/SyneVariable-latin.woff2") format("woff2");
-  font-weight: 400 800;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/InterVariable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSansVar-Roman.woff2") format("woff2");
+  font-weight: 100 700;
 }
 
 :root {
@@ -38,8 +32,8 @@
   --back-dark: #7598ad;
   --on-back-dark: #0b1218;
   --link-back-dark: #001f66;
-  --font-text: "Syne", "Inter", system-ui, sans-serif;
-  --font-keys: "Inter", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-keys: "IBM Plex Sans", system-ui, sans-serif;
   --font-size: 14px;
   --bg: var(--bg-light);
   --surface: var(--surface-light);
@@ -91,8 +85,6 @@ body {
   background: var(--bg);
   color: var(--text);
   font: var(--font-size)/1.45 var(--font-text);
-  /* Syne's default old-style figures put digits below the line */
-  font-feature-settings: "lnum";
   -webkit-font-smoothing: antialiased;
   user-select: none;
   -webkit-user-select: none;

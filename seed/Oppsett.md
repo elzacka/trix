@@ -38,7 +38,7 @@ En seksjon du sletter, får standardverdiene tilbake.
 - Appen sier fra hvis kontrasten mellom tekst og bakgrunn er lavere enn 4,5:1 (WCAG AA).
 
 ## Skrift
-- tekst og taster: Syne og Inter følger med appen. Du kan også skrive navnet på en skrift som er installert på maskinen.
+- tekst og taster: IBM Plex Sans følger med appen. Du kan også skrive navnet på en skrift som er installert på maskinen.
 - størrelse: 12–20
 
 ## Vindu
@@ -92,8 +92,8 @@ En seksjon du sletter, får standardverdiene tilbake.
 
 ## Skrift
 
-- tekst | Syne
-- taster | Inter
+- tekst | IBM Plex Sans
+- taster | IBM Plex Sans
 - størrelse | 14
 
 ## Vindu

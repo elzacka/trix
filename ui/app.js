@@ -190,8 +190,8 @@ function applySetup() {
     if (CSS.supports('color', light)) root.style.setProperty(`--${TOKENS[name]}-light`, light)
     if (CSS.supports('color', dark)) root.style.setProperty(`--${TOKENS[name]}-dark`, dark)
   }
-  if (fonts.tekst) root.style.setProperty('--font-text', `"${fonts.tekst}", "Syne", "Inter", system-ui, sans-serif`)
-  if (fonts.taster) root.style.setProperty('--font-keys', `"${fonts.taster}", "Inter", system-ui, sans-serif`)
+  if (fonts.tekst) root.style.setProperty('--font-text', `"${fonts.tekst}", "IBM Plex Sans", system-ui, sans-serif`)
+  if (fonts.taster) root.style.setProperty('--font-keys', `"${fonts.taster}", "IBM Plex Sans", system-ui, sans-serif`)
   if (fonts.størrelse) root.style.setProperty('--font-size', `${fonts.størrelse}px`)
   problems.push(...contrastProblems({ lys: resolved('light'), mørk: resolved('dark') }))
 

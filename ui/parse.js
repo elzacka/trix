@@ -765,6 +765,9 @@ const RETIRED_OPTIONS = new Set(['system'])
 /** Texts as an older setup wrote their defaults; they read as today's. */
 const OLDER_TEXTS = { innhold: ['Innhold {fane}', 'Importer/Eksporter'], rediger: 'Se og endre i fila', oppsett: 'Tilpass', avslutt: 'Avslutt {navn}' }
 
+/** Fonts as an older setup wrote their defaults; they read as today's. */
+const OLDER_FONTS = { tekst: 'Syne', taster: 'Inter' }
+
 /** Sections it has replace the defaults; sections it lacks keep them. Problems name the line. */
 export function parseSetup(text) {
   const setup = {
@@ -832,7 +835,7 @@ export function parseSetup(text) {
     } else if (section === 'skrift') {
       if (!['tekst', 'taster'].includes(name)) return problem(i, `«${parts[0]}» er ikke en skrift i oppsettet`)
       if (!FONT_PATTERN.test(parts[1] ?? '')) return problem(i, 'Skriv navnet på skriften, bare bokstaver, tall, mellomrom og bindestrek')
-      setup.fonts[name] = parts[1]
+      setup.fonts[name] = parts[1] === OLDER_FONTS[name] ? 'IBM Plex Sans' : parts[1]
     } else if (section === 'ikoner') {
       if (!ICONS.includes(name)) return problem(i, `«${parts[0]}» er ikke et ikon i oppsettet`)
       if (!iconName(parts[1] ?? '', name)) {

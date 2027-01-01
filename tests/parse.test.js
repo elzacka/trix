@@ -353,6 +353,12 @@ test('the user guide comes with the app and the zip; the disk image holds only t
   assert.match(read('../.github/workflows/build.yml'), /Copy-Item BRUKERVEILEDNING\.md "dist\/Trix\/BRUKERVEILEDNING\.md"/)
 })
 
+test('setup: an older default font reads as today\'s, a chosen one stays', () => {
+  const { fonts } = parseSetup(read('../seed/Oppsett.md'))
+  assert.deepEqual(parseSetup('## Skrift\n- tekst | Syne\n- taster | Inter').fonts, { tekst: fonts.tekst, taster: fonts.taster })
+  assert.deepEqual(parseSetup('## Skrift\n- tekst | Inter').fonts, { tekst: 'Inter' })
+})
+
 test('setup: the dropped icon and text read without a warning', () => {
   const setup = parseSetup('## Ikoner\n- til toppen | a.svg\n## Tekster\n- til toppen | Opp')
   assert.deepEqual([setup.problems, setup.icons, 'til toppen' in setup.texts], [[], {}, false])

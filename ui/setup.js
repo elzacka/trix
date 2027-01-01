@@ -30,7 +30,7 @@ const ICON_NAMES = {
   'tøm': 'Tøm søk', tasteoppslag: 'Slå opp hurtigtast', tilbake: 'Tilbake', undermeny: 'Undermeny', fjern: 'Fjern',
   snu: 'Snu kortet', 'lås': 'Flytt innhold, låst', 'lås opp': 'Flytt innhold, låst opp',
 }
-const FONTS = ['Syne', 'Inter', 'Georgia', 'Helvetica', 'Arial', 'Verdana', 'Times New Roman', 'Segoe UI', 'Calibri']
+const FONTS = ['IBM Plex Sans', 'Georgia', 'Helvetica', 'Arial', 'Verdana', 'Times New Roman', 'Segoe UI', 'Calibri']
 const REMOVE = ['M18 6l-12 12', 'M6 6l12 12']
 
 /** `Oppsett.md` as last read or written, for the changed-on-disk check. */
@@ -357,7 +357,7 @@ function colors() {
 
 function fonts() {
   const font = key => h('input', {
-    value: draft.fonts[key] ?? '', list: 'setup-fonts', placeholder: key === 'tekst' ? 'Syne' : 'Inter', spellcheck: 'false',
+    value: draft.fonts[key] ?? '', list: 'setup-fonts', placeholder: 'IBM Plex Sans', spellcheck: 'false',
     oninput: e => {
       const value = e.target.value.trim()
       e.target.setAttribute('aria-invalid', Boolean(value) && !FONT_PATTERN.test(value))
