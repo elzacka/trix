@@ -4,6 +4,7 @@
 - [Tilpass](#tilpass)
   - [I appen: «Tilpass appen»](#i-appen-tilpass-appen)
   - [Innhold i appen](#innhold-i-appen)
+  - [Bytt ut eksempelteksten](#bytt-ut-eksempelteksten)
   - [Lenker](#lenker)
     - [Lenker til nettsider](#lenker-til-nettsider)
     - [Krysslenker mellom innhold](#krysslenker-mellom-innhold)
@@ -118,6 +119,20 @@ Excel og CSV blir tabeller:
 Appen lagrer ikke hvis noen har endret fila utenfor appen etter at du åpnet den.
 Kopier da endringene dine, velg «Avbryt» og åpne fila på nytt.
 
+### Bytt ut eksempelteksten
+
+Fanene «Oppslag», «Kort» og «Steg» har eksempeltekst når du starter. Linjen i
+kursiv øverst i fanen sier fra om det. Den forsvinner når du sletter den fra
+innholdet:
+
+1. Åpne fanen og velg «Databehandling» → «Endre innhold i ‹fane›» i menyen.
+2. Bytt ut eksempelteksten med din egen.
+3. Slett linjen `*Dette er bare eksempeltekst. …*`. Den står rett under `-->`, over den første gruppen (`##`).
+4. Velg «Lagre».
+
+- Linjen forsvinner også hvis du importerer en fil og velger «Erstatt».
+- Du kan skrive din egen tekst på samme sted. Den vises øverst i fanen, men ikke mens du søker.
+
 ### Lenker
 
 Du skriver lenker i innholdet, med «Endre innhold i ‹fane›» eller direkte i fila.
@@ -219,8 +234,6 @@ Datamappen er skjult som standard.
 
 - Åpne fila i et tekstprogram, for eksempel TextEdit, Notisblokk eller VS Code.
   Formatet står i kommentaren øverst i fila.
-- Tekst over den første gruppen (`##`) står øverst i fanen. Eksempelteksten som
-  følger med, har en slik linje. Slett den når du har lagt til ditt eget innhold.
 - `Oppsett.md` med feil: Appen viser et varsel med linjenummeret og hopper over linja.
 - En seksjon du sletter i `Oppsett.md`, får standardverdiene.
 - Appen lager en fil som mangler, fra malen for modulen.
