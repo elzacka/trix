@@ -24,15 +24,15 @@ Lorem ipsum dolor sit amet?
 Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Se [Milepæl](Oppslag.md#milepæl).
 #prosjekt
 
-### Hva står ROS for?
+### Hva er en interessent?
 Ut enim ad minim veniam?
 
-**Risiko og sårbarhet.** Quis nostrud exercitation ullamco laboris nisi ut aliquip.
-#prosjekt #sikkerhet
+**Quis nostrud exercitation** ullamco laboris nisi ut aliquip. Se [Interessent](Oppslag.md#interessent).
+#prosjekt
 
-## Hvis noe skjer
+## Huskelapper
 
-### Datasystemet er nede
+### Før du holder en presentasjon
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
 #### Gjør dette
@@ -43,20 +43,20 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 #### Husk
 Ut enim ad minim veniam, quis nostrud exercitation.
 
-::: Hvis det varer lenge
+::: Hvis du har god tid
 - Duis aute irure dolor
 - Excepteur sint occaecat
 :::
-#sikkerhet #hjelp
+#møter
 
-### Noen blir skadet
+### Før du tar ferie
 Excepteur sint occaecat cupidatat non proident.
 
 #### Gjør dette
 1. Sunt in culpa qui officia
 2. Deserunt mollit anim
 3. Id est laborum
-#sikkerhet
+#ferie
 
 ## Kontakt
 
@@ -69,11 +69,11 @@ Lorem ipsum dolor sit amet.
 | Dolor Amet | 00 00 00 02 |
 #hjelp
 
-### Vaktordning
+### Resepsjonen
 Consectetur adipiscing elit.
 
-| Dag | Nummer |
+| Dag | Åpent |
 | --- | --- |
-| Mandag–fredag | 00 00 00 03 |
-| Lørdag og søndag | 00 00 00 04 |
+| Mandag–torsdag | 08.00–16.00 |
+| Fredag | 08.00–15.00 |
 #hjelp

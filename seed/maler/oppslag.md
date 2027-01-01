@@ -43,10 +43,11 @@ Lorem ipsum dolor sit amet, **consectetur adipiscing elit**. Se [Planlegg et pro
 Engelsk: Milestone
 #prosjekt
 
-### ROS-analyse
+### Tidsplan
 Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.
-Også: Risiko- og sårbarhetsanalyse
-#prosjekt #sikkerhet
+Også: Fremdriftsplan
+Engelsk: Schedule
+#prosjekt
 
 ## Spørsmål og svar
 
