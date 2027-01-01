@@ -219,8 +219,10 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 #menu .unused { display: none; }
 
-/* Submenu items stand indented under their toggle */
-#menu .submenu button { padding-left: 34px; }
+/* Open: the toggle reads as the heading of its items, all on one left edge; a line closes the group unless the menu has one there */
+#menu .submenu-toggle[aria-expanded="true"] { color: var(--muted); }
+
+#menu [data-item]:not(:last-child, :has(+ hr)) > .submenu { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: reduce) { #menu .submenu-toggle :is(svg, .icon) { transition: none; } }
 
