@@ -31,6 +31,6 @@ Tauri 2 app (Windows, macOS), an app shell built on Trix Mini (`~/dev/trix_mini`
 - Colours: setup sets `--<token>-light/-dark` on `:root` through CSSOM (CSP has no `'unsafe-inline'`); the rest derive with `color-mix`. Contrast under 4.5:1 is a warning, not a block.
 - Window, data folder, corners, links: as Trix Mini's `CLAUDE.md`.
 - «Brukerveiledning»: `open_guide` opens `BRUKERVEILEDNING.md`, a bundle resource (macOS: read-only, `sign.sh`), in the default app; also in the Windows zip, so a new version replaces it; the dmg holds only the app. Links to other files are web addresses; `#anchors` are GitHub's heading slugs, both held by tests.
-- No network. UI strings Norwegian Bokmål, defaults in `TEXTS`. No guidance text in the UI; format help lives in each file's top comment.
+- No network. UI strings Norwegian Bokmål, defaults in `TEXTS`. No guidance text in the UI; format help lives in each file's top comment. The line saying the sample text is sample text is content, in the templates, above the first group (`intro`).
 - Microsoft Store: `store/AppxManifest.xml`, Identity from Partner Center. `build.yml` builds `Trix.msix` (artifact `store`) and starts it on the runner; uploaded by hand, Microsoft signs it. `unvirtualizedResources` keeps the data folder at `%APPDATA%\Trix`.
 - `PERSONVERN.md`: its GitHub address is the Store's privacy policy URL.

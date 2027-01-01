@@ -3,6 +3,7 @@
 <!--
 Dette er innholdet i fanen. Endre det som du vil.
 
+- Tekst over den første gruppen: Står øverst i fanen
 - ## Navn: Gruppe
 - - Navn | taster: Like taster på Windows og Mac
 - - Navn | Windows-taster | Mac-taster: Ulike taster. Tomt felt: Vises ikke på det systemet.

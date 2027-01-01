@@ -3,6 +3,7 @@
 <!--
 Dette er innholdet i fanen. Endre det som du vil.
 
+- Tekst over den første gruppen: Står øverst i fanen
 - ## Navn: Gruppe
 - ### Navn: Oppslag
 - Linjene under oppslaget: Forklaringen. Tom linje: Nytt avsnitt.
@@ -15,6 +16,8 @@ Dette er innholdet i fanen. Endre det som du vil.
 - [tekst](Oppslag.md#dolor-sit-amet): Lenke til en annen fane eller et sted i den. Etter # står navnet på stedet, med små bokstaver og bindestrek for mellomrom.
 - Rekkefølgen i fila er rekkefølgen i fanen. A–Å sorterer alfabetisk.
 -->
+
+*Dette er bare eksempeltekst. Legg til ditt eget innhold slik brukerveiledningen beskriver.*
 
 ## Lorem ipsum
 

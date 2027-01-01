@@ -328,6 +328,18 @@ export function parseEntries(text) {
   return sections.filter(s => s.entries.length)
 }
 
+/** The paragraphs above the first group or item, shown at the top of the tab. */
+export function intro(text) {
+  const out = ['']
+  for (const line of comments(text.split(/\r?\n/))) {
+    if (line === null || /^#\s/.test(line)) continue
+    if (/^(##|[-*]\s|\||:::)/.test(line)) break
+    if (line) out.push(`${out.pop()} ${line}`.trim())
+    else out.push('')
+  }
+  return out.filter(Boolean)
+}
+
 /** A heading's anchor as GitHub makes it. */
 export const slug = text => plain(text).toLocaleLowerCase('nb').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-')
 

@@ -352,6 +352,8 @@ kbd {
   white-space: nowrap;
 }
 
+.intro { margin: 0 2px 14px; color: var(--muted); font-size: 0.93em; }
+
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
 
 .empty button { margin-top: 6px; border: 0; border-radius: 3px; background: none; color: var(--link); font-weight: 600; }

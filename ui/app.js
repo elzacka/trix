@@ -1,5 +1,5 @@
 import {
-  parseShortcuts, filterShortcuts, lookupId, lookupShortcuts, comboId, parseEntries, lead, alphabetical, sortShortcuts,
+  parseShortcuts, filterShortcuts, lookupId, lookupShortcuts, comboId, parseEntries, intro, lead, alphabetical, sortShortcuts,
   searchEntries, formatKeys, inline, moveItem, moveGroup, linkSegments, contentLink, linkedTab, findAnchor, linkProblems, plain, slug, mergeShortcuts, mergeEntries, parseSetup, fill, contrastProblems, SETUP_FILE, TOKENS,
 } from './parse.js'
 import { h, svg, grip, drag } from './dom.js'
@@ -306,6 +306,7 @@ function renderShortcuts(tab) {
     s.title && h('h2', { 'data-anchor': slug(s.title) }, s.title),
     h('div', { class: 'card' }, boxed(s.items, row, title => segments(linkSegments(title)), Boolean(query || id))))
   $('list').replaceChildren(
+    ...(query ? [] : introduction(tab)),
     ...(sections.length
       ? sections.map(group)
       : [id ? emptyState(t('ikke i lista', { taster: combo }))
@@ -338,7 +339,7 @@ function entrySections(tab) {
 
 function renderEntries(tab, sections, list) {
   const filtered = tab.query.trim() || (has(tab, 'emneknagger') && tab.tags.length)
-  $('list').replaceChildren(...(sections.length
+  $('list').replaceChildren(...(filtered ? [] : introduction(tab)), ...(sections.length
     ? sections.map(s => h('section', {}, s.title && h('h2', { 'data-anchor': slug(s.title) }, s.title), list(s.entries)))
     : [filtered ? emptyState(tab.query.trim() ? t('ingen treff', { søk: tab.query.trim() }) : t('tom'))
       : h('p', { class: 'empty' }, t('tom'))]))
@@ -359,6 +360,8 @@ function segments(list, links = true) {
 }
 
 const rich = (text, links) => segments(inline(text), links)
+
+const introduction = tab => intro(tab.text).map(text => h('p', { class: 'intro' }, rich(text)))
 
 /** The web goes to the browser; any other link goes to a tab or a place in one. */
 function follow(link, href) {

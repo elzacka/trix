@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  formatKeys, comboId, lookupId, lookupShortcuts, parseShortcuts, filterShortcuts, parseEntries, lead, alphabetical, searchEntries, inline,
+  formatKeys, comboId, lookupId, lookupShortcuts, parseShortcuts, filterShortcuts, parseEntries, intro, lead, alphabetical, searchEntries, inline,
   mergeShortcuts, mergeEntries, sortShortcuts, parseSetup, fill, contrast, contrastProblems, contentName, iconName, ICONS, TEXTS, TOKENS, MODULES,
   formatSetup, setupHeader, moveItem, moveGroup, CELL_LIMIT, slug, linkSegments, linkText, contentLink, linkedTab, findAnchor, linkProblems,
 } from '../ui/parse.js'
@@ -183,6 +183,14 @@ test('the templates parse', () => {
     assert.ok(entries.length > 1 && entries.every(e => lead(e) && e.blocks.length > 1), module)
   }
   for (const module of MODULES) assert.match(read(`../seed/maler/${module}.md`), /^# \{navn\}\n/)
+})
+
+test('text above the first group is the tab\'s introduction', () => {
+  assert.deepEqual(intro('# Navn\n\n<!--\nHjelp\n-->\n\n*En*\nlinje\n\nTo\n\n## Gruppe\n\n### A\nTekst'), ['*En* linje', 'To'])
+  assert.deepEqual(intro('Øverst\n- Kopier | ctrl C\nUnder'), ['Øverst'])
+  assert.deepEqual(intro('### A\nTekst'), [])
+  const noted = MODULES.filter(module => intro(read(`../seed/maler/${module}.md`)).length)
+  assert.deepEqual(noted, ['oppslag', 'kort', 'steg'])
 })
 
 test('the seed setup is the default setup, with every text', () => {

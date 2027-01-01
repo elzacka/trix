@@ -219,6 +219,8 @@ Datamappen er skjult som standard.
 
 - Åpne fila i et tekstprogram, for eksempel TextEdit, Notisblokk eller VS Code.
   Formatet står i kommentaren øverst i fila.
+- Tekst over den første gruppen (`##`) står øverst i fanen. Eksempelteksten som
+  følger med, har en slik linje. Slett den når du har lagt til ditt eget innhold.
 - `Oppsett.md` med feil: Appen viser et varsel med linjenummeret og hopper over linja.
 - En seksjon du sletter i `Oppsett.md`, får standardverdiene.
 - Appen lager en fil som mangler, fra malen for modulen.
